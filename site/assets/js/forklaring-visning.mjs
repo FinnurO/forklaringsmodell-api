@@ -21,7 +21,7 @@ export const VISNINGSVERSJON = 1;
 
 const ETIKETTER = {
   utfall: { Oppfylt: 'Oppfylt', IkkeOppfylt: 'Ikke oppfylt', Uaktuelt: 'Uaktuelt', IkkeVurdert: 'Ikke vurdert', Uavklart: 'Uavklart' },
-  vurderingstype: { Deterministisk: 'Deterministisk regel', GenerativKI: 'Generativ KI', Skjonn: 'Skjønn' },
+  vurderingstype: { Deterministisk: 'Deterministisk regel', GenerativKI: 'Generativ KI', Skjonn: 'Skjønn', StatistiskModell: 'Statistisk modell' },
   automatiseringsgrad: { Helautomatisert: 'Helautomatisert', DelvisAutomatisert: 'Delvis automatisert', Manuell: 'Manuell' },
   virkningstype: { Tillatelse: 'Tillatelse', Plikt: 'Plikt', OkonomiskYtelse: 'Økonomisk ytelse', Tilskudd: 'Tilskudd', Gebyr: 'Gebyr' },
   varighet: { Varig: 'Varig', Tidsbegrenset: 'Tidsbegrenset', LopendeInntilVilkarBrister: 'Løpende inntil vilkår brister' },
@@ -166,6 +166,8 @@ export function byggVisning(input, valg = {}) {
       eskalert: !!n.eskalert,
       laast: !!n.erLaast,
       konfidens: n.konfidens == null ? null : n.konfidens,
+      modellResultat: n.modellResultat == null ? null : n.modellResultat,
+      modellTerskel: n.modellTerskel == null ? null : n.modellTerskel,
       beregningsspor: n.beregningsspor || null,
       hovedhensyn: velgTekst(n.hovedhensyn, sprak),
       forkastedeUtfall: velgTekst(n.forkastedeUtfall, sprak),
@@ -351,11 +353,17 @@ function sammeRegel(n, forelder) {
   return !!(forelder && forelder.regel && n.regel && forelder.regel.teknologi === n.regel.teknologi && forelder.regel.type === n.regel.type);
 }
 
+/** Modellresultat med terskel, for eksempel «modellresultat 0,83 (terskel 0,7)». Regel 3.19. */
+function modellTekst(n) {
+  return `modellresultat ${n.modellResultat}${n.modellTerskel != null ? ` (terskel ${n.modellTerskel})` : ''}`;
+}
+
 function statuslinje(n) {
   const d = [n.type];
   if (n.eskalert) d.push('eskalert');
   d.push(n.laast ? 'låst' : 'levende');
   if (n.konfidens != null) d.push(`konfidens ${n.konfidens}`);
+  if (n.modellResultat != null) d.push(modellTekst(n));
   return d.join(' · ');
 }
 
@@ -505,7 +513,7 @@ export function tilHtml(vm, valg = {}) {
     n.faktum.forEach((f) => refs.push(`<div><b>faktum</b>${esc(f.verdi)}${f.kilde ? ` <em>(${esc(f.kilde.navn)})</em>` : ''}${f.annenSak ? ' <em>[annen sak]</em>' : ''}</div>`));
     n.hjemler.forEach((x) => refs.push(`<div><b>hjemmel</b>${esc(x.henvisning)}</div>`));
     n.siterer.forEach((s) => refs.push(`<div><b>bygger på</b>${esc(s.utfall)}${s.beregningsspor ? ` — ${esc(s.beregningsspor)}` : ''}${s.annenSak ? ' <em>[annen sak]</em>' : ''}</div>`));
-    let x = `<div class="fv-kort${rot ? ' fv-rot' : ''}"><div class="fv-hode">${pille(n.utfallTekst, PILL[n.utfall] || 'varsel')}${pille(n.type)}${n.eskalert ? pille('eskalert', 'varsel') : ''}${pille(n.laast ? 'låst' : 'levende', n.laast ? 'info' : '')}${n.konfidens != null ? pille(`konfidens ${n.konfidens}`) : ''}</div>`;
+    let x = `<div class="fv-kort${rot ? ' fv-rot' : ''}"><div class="fv-hode">${pille(n.utfallTekst, PILL[n.utfall] || 'varsel')}${pille(n.type)}${n.eskalert ? pille('eskalert', 'varsel') : ''}${pille(n.laast ? 'låst' : 'levende', n.laast ? 'info' : '')}${n.konfidens != null ? pille(`konfidens ${n.konfidens}`) : ''}${n.modellResultat != null ? pille(modellTekst(n), 'info') : ''}</div>`;
     if (n.beregningsspor) x += `<p class="fv-hovedtekst">${esc(n.beregningsspor)}</p>`;
     if (n.hovedhensyn) x += `<p class="fv-hovedtekst"><b>Hovedhensyn:</b> ${tekst(n.hovedhensyn)}</p>`;
     if (n.forkastedeUtfall) x += `<p class="fv-hovedtekst"><b>Forkastede utfall:</b> ${tekst(n.forkastedeUtfall)}</p>`;

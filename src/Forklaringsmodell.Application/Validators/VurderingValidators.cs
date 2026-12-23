@@ -6,8 +6,9 @@ namespace Forklaringsmodell.Application.Validators;
 
 /// <summary>
 /// Håndhever regel 3.2 (skjønn må alltid forklares: Hovedhensyn er obligatorisk når
-/// Type == Skjonn) og regel 3.3 (Konfidens skal være mellom 0 og 1, og bør kun være satt
-/// når Type == GenerativKI eller en annen statistisk vurderingstype).
+/// Type == Skjonn), regel 3.3 (Konfidens skal være mellom 0 og 1, og kun satt når
+/// Type == GenerativKI) og regel 3.19 (statistiske modeller har sitt resultat i
+/// ModellResultat, ikke i Konfidens).
 /// </summary>
 public class OpprettVurderingDtoValidator : AbstractValidator<OpprettVurderingDto>
 {
@@ -48,5 +49,22 @@ public class OpprettVurderingDtoValidator : AbstractValidator<OpprettVurderingDt
             .Null()
             .WithMessage("Konfidens bør kun være satt når Type == GenerativKI.")
             .When(x => x.Type != VurderingsType.GenerativKI);
+
+        // Regel 3.19: en statistisk modell skal ha resultatet sitt registrert, og bare den
+        // typen kan ha modellresultat og modellterskel. En risikoskår er ikke en konfidens.
+        RuleFor(x => x.ModellResultat)
+            .NotNull()
+            .WithMessage("ModellResultat er obligatorisk når Type == StatistiskModell.")
+            .When(x => x.Type == VurderingsType.StatistiskModell);
+
+        RuleFor(x => x.ModellResultat)
+            .Null()
+            .WithMessage("ModellResultat kan bare være satt når Type == StatistiskModell.")
+            .When(x => x.Type != VurderingsType.StatistiskModell);
+
+        RuleFor(x => x.ModellTerskel)
+            .Null()
+            .WithMessage("ModellTerskel kan bare være satt når Type == StatistiskModell.")
+            .When(x => x.Type != VurderingsType.StatistiskModell);
     }
 }

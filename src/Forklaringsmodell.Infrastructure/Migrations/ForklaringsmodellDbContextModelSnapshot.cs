@@ -570,6 +570,14 @@ namespace Forklaringsmodell.Infrastructure.Migrations
                         .HasPrecision(3, 2)
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal?>("ModellResultat")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("ModellTerskel")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid>("RegelId")
                         .HasColumnType("TEXT");
 

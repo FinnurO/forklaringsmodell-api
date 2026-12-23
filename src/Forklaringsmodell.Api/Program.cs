@@ -34,6 +34,10 @@ builder.Services.AddScoped<IForklaringsmodellRepository, ForklaringsmodellReposi
 builder.Services.Configure<KonfidensTerskelOptions>(
     builder.Configuration.GetSection(KonfidensTerskelOptions.SectionName));
 
+// Eskalering av statistiske modeller (regel 3.19, se ModellEskaleringOptions)
+builder.Services.Configure<ModellEskaleringOptions>(
+    builder.Configuration.GetSection(ModellEskaleringOptions.SectionName));
+
 // FluentValidation-validatorer. Kun FluentValidation "core"-pakken er installert (ingen
 // FluentValidation.DependencyInjectionExtensions/AspNetCore-adapter for automatisk
 // scanning eller model-binding-validering), så hver validator registreres explisitt i

@@ -157,3 +157,16 @@ test('kommandolinjen leser en fil og skriver Markdown', () => {
   assert.match(ut, /^# Søknad om rehabilitering av skorstein/);
   assert.match(ut, /Saken har ikke noe vedtak/);
 });
+
+test('statistisk modell: eget resultat og terskel, ikke konfidens (regel 3.19)', () => {
+  const x = kopi(sakB());
+  const rot = x.response.vurderingstre[0];
+  Object.assign(rot, { type: 'StatistiskModell', konfidens: null, modellResultat: 0.83, modellTerskel: 0.7 });
+  const vm = byggVisning(x);
+  const n = vm.vurderinger[0];
+  assert.equal(n.type, 'Statistisk modell');
+  assert.equal(n.modellResultat, 0.83);
+  assert.equal(n.konfidens, null);
+  assert.match(tilMarkdown(vm), /Statistisk modell · .*modellresultat 0\.83 \(terskel 0\.7\)/);
+  assert.match(tilHtml(vm), /modellresultat 0\.83 \(terskel 0\.7\)/);
+});

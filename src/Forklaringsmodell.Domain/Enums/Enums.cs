@@ -35,7 +35,13 @@ public enum VurderingsType
 {
     Deterministisk,
     GenerativKI,
-    Skjonn
+    Skjonn,
+
+    /// <summary>
+    /// Statistisk modell eller maskinlæring (for eksempel en risikomodell). Resultatet
+    /// registreres i Vurdering.ModellResultat, ikke i Konfidens (regel 3.19).
+    /// </summary>
+    StatistiskModell
 }
 
 public enum UtfallType

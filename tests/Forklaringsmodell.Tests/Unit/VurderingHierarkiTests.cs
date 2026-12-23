@@ -39,7 +39,7 @@ public class VurderingHierarkiTests : IDisposable
         db.SaveChanges();
 
         var repository = new ForklaringsmodellRepository(db);
-        _vurderingService = new VurderingService(repository, new OpprettVurderingDtoValidator(), Options.Create(new KonfidensTerskelOptions()));
+        _vurderingService = new VurderingService(repository, new OpprettVurderingDtoValidator(), Options.Create(new KonfidensTerskelOptions()), Options.Create(new ModellEskaleringOptions()));
     }
 
     [Fact]

@@ -116,6 +116,8 @@ public static class DtoMapper
         dto.Beregningsspor = v.Beregningsspor;
         dto.Konfidens = v.Konfidens;
         dto.Eskalert = v.Eskalert;
+        dto.ModellResultat = v.ModellResultat;
+        dto.ModellTerskel = v.ModellTerskel;
         dto.Hovedhensyn = FlerspraakligTekstMapper.TilDto(v.HovedhensynTekst);
         dto.ForkastedeUtfall = FlerspraakligTekstMapper.TilDto(v.ForkastedeUtfallTekst);
         dto.VilkarId = v.VilkarId;

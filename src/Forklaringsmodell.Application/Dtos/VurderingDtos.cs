@@ -12,6 +12,12 @@ public class VurderingDto
     public string? Beregningsspor { get; set; }
     public decimal? Konfidens { get; set; }
     public bool Eskalert { get; set; }
+
+    /// <summary>Resultatet fra en statistisk modell (regel 3.19). Kun for Type == StatistiskModell.</summary>
+    public decimal? ModellResultat { get; set; }
+
+    /// <summary>Terskelen modellresultatet ble sammenlignet med (regel 3.19). Valgfri.</summary>
+    public decimal? ModellTerskel { get; set; }
     public List<TekstVariantDto> Hovedhensyn { get; set; } = new();
     public List<TekstVariantDto> ForkastedeUtfall { get; set; } = new();
     public Guid? VilkarId { get; set; }
@@ -38,6 +44,12 @@ public class OpprettVurderingDto
     public string? Beregningsspor { get; set; }
     public decimal? Konfidens { get; set; }
     public bool Eskalert { get; set; }
+
+    /// <summary>Resultatet fra en statistisk modell (regel 3.19). Kun for Type == StatistiskModell.</summary>
+    public decimal? ModellResultat { get; set; }
+
+    /// <summary>Terskelen modellresultatet ble sammenlignet med (regel 3.19). Valgfri.</summary>
+    public decimal? ModellTerskel { get; set; }
     public List<TekstVariantDto> Hovedhensyn { get; set; } = new();
     public List<TekstVariantDto> ForkastedeUtfall { get; set; } = new();
     public Guid? VilkarId { get; set; }

@@ -12,6 +12,20 @@ public class Vurdering
     public string? Beregningsspor { get; set; }
     public decimal? Konfidens { get; set; }          // 0.0-1.0, kun relevant for GenerativKI
     public bool Eskalert { get; set; }
+
+    /// <summary>
+    /// Resultatet fra en statistisk modell, for eksempel en risikoskår eller en
+    /// sannsynlighet. Kun for Type == StatistiskModell, og da obligatorisk (regel 3.19).
+    /// Er selve resultatet, ikke en konfidens, og brukes aldri mot konfidensterskelen.
+    /// </summary>
+    public decimal? ModellResultat { get; set; }
+
+    /// <summary>
+    /// Terskelen ModellResultat ble sammenlignet med da modellen ga sitt utfall, for
+    /// eksempel «risiko fra 0,70 gir anbefaling om manuell kontroll». Valgfri, kun for
+    /// Type == StatistiskModell. Brukes til eskaleringsregelen i regel 3.19.
+    /// </summary>
+    public decimal? ModellTerskel { get; set; }
     public Guid? HovedhensynTekstId { get; set; }       // obligatorisk når Type == Skjonn
     public Guid? ForkastedeUtfallTekstId { get; set; }  // kontrastiv forklaring for skjønn
 

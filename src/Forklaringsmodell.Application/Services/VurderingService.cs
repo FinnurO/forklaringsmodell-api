@@ -15,15 +15,18 @@ public class VurderingService
     private readonly IForklaringsmodellRepository _repository;
     private readonly IValidator<OpprettVurderingDto> _validator;
     private readonly KonfidensTerskelOptions _terskelOptions;
+    private readonly ModellEskaleringOptions _modellEskalering;
 
     public VurderingService(
         IForklaringsmodellRepository repository,
         IValidator<OpprettVurderingDto> validator,
-        IOptions<KonfidensTerskelOptions> terskelOptions)
+        IOptions<KonfidensTerskelOptions> terskelOptions,
+        IOptions<ModellEskaleringOptions> modellEskalering)
     {
         _repository = repository;
         _validator = validator;
         _terskelOptions = terskelOptions.Value;
+        _modellEskalering = modellEskalering.Value;
     }
 
     public async Task<List<VurderingDto>> ListForSakAsync(Guid sakId, CancellationToken ct = default)
@@ -144,6 +147,15 @@ public class VurderingService
             }
         }
 
+        // Regel 3.19: en statistisk modell eskaleres aldri fordi resultatet er lavt (en lav
+        // risikoskår er ikke usikkerhet), bare når resultatet ligger innenfor den
+        // konfigurerte marginen rundt terskelen modellen brukte.
+        if (dto.Type == VurderingsType.StatistiskModell
+            && _modellEskalering.BorEskaleres(dto.RegelId, dto.ModellResultat, dto.ModellTerskel))
+        {
+            eskalert = true;
+        }
+
         var hovedhensynTekst = FlerspraakligTekstMapper.TilEntitet(dto.Hovedhensyn);
         var forkastedeUtfallTekst = FlerspraakligTekstMapper.TilEntitet(dto.ForkastedeUtfall);
 
@@ -157,6 +169,8 @@ public class VurderingService
             Beregningsspor = dto.Beregningsspor,
             Konfidens = dto.Konfidens,
             Eskalert = eskalert,
+            ModellResultat = dto.ModellResultat,
+            ModellTerskel = dto.ModellTerskel,
             HovedhensynTekstId = hovedhensynTekst?.FlerspraakligTekstId,
             HovedhensynTekst = hovedhensynTekst,
             ForkastedeUtfallTekstId = forkastedeUtfallTekst?.FlerspraakligTekstId,

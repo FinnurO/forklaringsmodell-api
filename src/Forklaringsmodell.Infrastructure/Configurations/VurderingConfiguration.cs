@@ -15,6 +15,8 @@ public class VurderingConfiguration : IEntityTypeConfiguration<Vurdering>
         builder.Property(x => x.Utfall).HasConversion<string>().HasMaxLength(50);
         builder.Property(x => x.Konfidens).HasPrecision(3, 2); // 0.00-1.00
         builder.Property(x => x.Eskalert).IsRequired();
+        builder.Property(x => x.ModellResultat).HasPrecision(18, 6); // regel 3.19: skala bestemmes av modellen
+        builder.Property(x => x.ModellTerskel).HasPrecision(18, 6);
 
         builder.Ignore(x => x.ErLaast);
 
