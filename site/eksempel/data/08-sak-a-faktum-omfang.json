@@ -3,20 +3,20 @@
   "path": "/api/saker/{sakId}/faktum",
   "status": 201,
   "request": {
-    "kildeId": "55f939a6-249c-4b66-858e-2b2f32f4edcc",
+    "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
     "type": "Raatt",
     "struktur": "Strukturert",
     "verdi": "Tiltaket er innvendig fôring (nytt skorsteinsrør) av eksisterende skorstein. Ingen endring av utvendige dimensjoner eller plassering."
   },
   "response": {
-    "faktumId": "b329b05e-01a3-4795-9ff8-251b286658ff",
-    "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-    "kildeId": "55f939a6-249c-4b66-858e-2b2f32f4edcc",
+    "faktumId": "fa6bbc76-8fea-4baa-bcad-cb9432efc98f",
+    "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+    "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
     "type": "Raatt",
     "struktur": "Strukturert",
     "verdi": "Tiltaket er innvendig fôring (nytt skorsteinsrør) av eksisterende skorstein. Ingen endring av utvendige dimensjoner eller plassering.",
     "avledetFraFaktumId": null,
-    "innhentetTidspunkt": "2026-10-07T07:48:11.8196968+00:00",
+    "innhentetTidspunkt": "2026-12-23T18:56:42.8882615+00:00",
     "rettskildeIder": [],
     "erLaast": false
   }

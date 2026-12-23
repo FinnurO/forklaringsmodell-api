@@ -8,16 +8,16 @@
     "autoritativ": true,
     "cccevReferanse": "https://www.dibk.no/sentral-godkjenning",
     "rettskildeIder": [
-      "b0374806-2edc-491f-a812-3ec94340ff55"
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
     ]
   },
   "response": {
-    "kildeId": "5be21dd2-15cd-45b6-a97b-8108a128613c",
+    "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
     "navn": "Sentral godkjenning for ansvarsrett (DiBK-registeret)",
     "type": "AutoritativtRegister",
     "autoritativ": true,
     "rettskildeIder": [
-      "b0374806-2edc-491f-a812-3ec94340ff55"
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
     ],
     "cccevReferanse": "https://www.dibk.no/sentral-godkjenning",
     "erLaast": false

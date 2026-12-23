@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/regler",
+  "status": 201,
+  "request": {
+    "rettskildeIder": [
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+    ],
+    "teknologi": "Manuell vurdering av ansvarsrett",
+    "type": "Skjonn"
+  },
+  "response": {
+    "regelId": "801325a3-e6cb-4c21-b55b-bc8677abe036",
+    "rettskildeIder": [
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+    ],
+    "teknologi": "Manuell vurdering av ansvarsrett",
+    "type": "Skjonn",
+    "cpsvRegelReferanse": null,
+    "regeldefinisjonReferanse": null,
+    "erLaast": false
+  }
+}

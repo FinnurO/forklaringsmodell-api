@@ -3,33 +3,40 @@
   "path": "/api/saker/{sakId}/vurderinger",
   "status": 201,
   "request": {
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Bygningen er ikke registrert som fredet eller verneverdig => ingen tilleggsvilkår utløses",
     "eskalert": false,
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
     "faktumIder": [
-      "35b89834-4054-4823-b3b2-04fb53dcdbcf"
+      "09ddbb76-46cd-4318-8918-e98f952c1503"
     ]
   },
   "response": {
-    "vurderingId": "982f29b8-eb41-4af0-b62d-2ae1d9b3bc4c",
-    "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "vurderingId": "84d8c29b-7f63-4430-bfe6-a1531b91de84",
+    "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Bygningen er ikke registrert som fredet eller verneverdig => ingen tilleggsvilkår utløses",
     "konfidens": null,
     "eskalert": false,
+    "modellResultat": null,
+    "modellTerskel": null,
+    "forklaringsmetode": null,
+    "faktumBidrag": [],
+    "anbefalingVurderingId": null,
+    "anbefalingFulgt": null,
+    "avvikBegrunnelse": [],
     "hovedhensyn": [],
     "forkastedeUtfall": [],
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
     "erLaast": false,
     "faktumIder": [
-      "35b89834-4054-4823-b3b2-04fb53dcdbcf"
+      "09ddbb76-46cd-4318-8918-e98f952c1503"
     ],
     "rettskildeIder": [],
     "refererteVurderingIder": [],

@@ -3,39 +3,46 @@
   "path": "/api/saker/{sakId}/vurderinger",
   "status": 201,
   "request": {
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, brannsikkerhet => vilkår oppfylt",
     "eskalert": false,
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
     "faktumIder": [
-      "7de15c8a-912c-4a5f-998e-3524f0434e25"
+      "26b5cb37-e9fe-4a31-8393-cbf4118474f3"
     ],
     "rettskildeIder": [
-      "b0374806-2edc-491f-a812-3ec94340ff55"
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
     ]
   },
   "response": {
-    "vurderingId": "7cb05304-2293-476d-84e8-e7128d95c624",
-    "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "vurderingId": "3c79a2be-bc4e-4ad2-98d3-66bedb8286b4",
+    "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, brannsikkerhet => vilkår oppfylt",
     "konfidens": null,
     "eskalert": false,
+    "modellResultat": null,
+    "modellTerskel": null,
+    "forklaringsmetode": null,
+    "faktumBidrag": [],
+    "anbefalingVurderingId": null,
+    "anbefalingFulgt": null,
+    "avvikBegrunnelse": [],
     "hovedhensyn": [],
     "forkastedeUtfall": [],
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
     "erLaast": false,
     "faktumIder": [
-      "7de15c8a-912c-4a5f-998e-3524f0434e25"
+      "26b5cb37-e9fe-4a31-8393-cbf4118474f3"
     ],
     "rettskildeIder": [
-      "b0374806-2edc-491f-a812-3ec94340ff55"
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
     ],
     "refererteVurderingIder": [],
     "delvurderingIder": []

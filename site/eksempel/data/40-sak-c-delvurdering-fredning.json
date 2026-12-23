@@ -1,0 +1,43 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/vurderinger",
+  "status": 201,
+  "request": {
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+    "type": "Deterministisk",
+    "utfall": "Oppfylt",
+    "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+    "faktumIder": [
+      "9fbf5338-4f94-49ad-bdd7-c9c38608b534"
+    ],
+    "beregningsspor": "Ikke fredet eller verneverdig => ingen tilleggsvilkår"
+  },
+  "response": {
+    "vurderingId": "085de7ee-722e-4649-afd3-53004cab3192",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+    "type": "Deterministisk",
+    "utfall": "Oppfylt",
+    "beregningsspor": "Ikke fredet eller verneverdig => ingen tilleggsvilkår",
+    "konfidens": null,
+    "eskalert": false,
+    "modellResultat": null,
+    "modellTerskel": null,
+    "forklaringsmetode": null,
+    "faktumBidrag": [],
+    "anbefalingVurderingId": null,
+    "anbefalingFulgt": null,
+    "avvikBegrunnelse": [],
+    "hovedhensyn": [],
+    "forkastedeUtfall": [],
+    "vilkarId": null,
+    "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+    "erLaast": false,
+    "faktumIder": [
+      "9fbf5338-4f94-49ad-bdd7-c9c38608b534"
+    ],
+    "rettskildeIder": [],
+    "refererteVurderingIder": [],
+    "delvurderingIder": []
+  }
+}

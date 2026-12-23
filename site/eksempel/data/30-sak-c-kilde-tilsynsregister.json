@@ -1,0 +1,24 @@
+{
+  "method": "POST",
+  "path": "/api/kilder",
+  "status": 201,
+  "request": {
+    "navn": "Kommunens tilsynsregister",
+    "type": "AutoritativtRegister",
+    "autoritativ": true,
+    "rettskildeIder": [
+      "bb777b8e-6dd5-4f50-bd48-22a00799c109"
+    ]
+  },
+  "response": {
+    "kildeId": "ba76fe5d-ee1a-4d59-ab5e-d693a2e5630c",
+    "navn": "Kommunens tilsynsregister",
+    "type": "AutoritativtRegister",
+    "autoritativ": true,
+    "rettskildeIder": [
+      "bb777b8e-6dd5-4f50-bd48-22a00799c109"
+    ],
+    "cccevReferanse": null,
+    "erLaast": false
+  }
+}

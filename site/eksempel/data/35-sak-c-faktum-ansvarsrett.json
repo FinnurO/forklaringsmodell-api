@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/faktum",
+  "status": 201,
+  "request": {
+    "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, brannsikkerhet/ildsted og skorstein. Godkjent for 14 måneder siden."
+  },
+  "response": {
+    "faktumId": "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, brannsikkerhet/ildsted og skorstein. Godkjent for 14 måneder siden.",
+    "avledetFraFaktumId": null,
+    "innhentetTidspunkt": "2026-12-23T18:56:45.8539371+00:00",
+    "rettskildeIder": [],
+    "erLaast": false
+  }
+}

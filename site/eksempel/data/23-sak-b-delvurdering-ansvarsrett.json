@@ -3,39 +3,46 @@
   "path": "/api/saker/{sakId}/vurderinger",
   "status": 201,
   "request": {
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "IkkeOppfylt",
     "beregningsspor": "Foretakets sentrale godkjenning dekker ikke tiltaksklassen/kategorien dette tiltaket krever => kan ikke automatisk bekreftes",
     "eskalert": true,
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "8cb1269a-5960-4317-974b-93849a3aebc4",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "a6a658fb-16f2-4265-a26b-ef0a7b770f5f",
     "faktumIder": [
-      "e99fa292-485c-451b-875d-3996837ed4ac"
+      "1a4bea34-3f25-4b6b-90ea-9a642eeb261d"
     ],
     "rettskildeIder": [
-      "b0374806-2edc-491f-a812-3ec94340ff55"
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
     ]
   },
   "response": {
-    "vurderingId": "219b8c3b-1b83-4272-842e-2e1a47fa5982",
-    "sakId": "79805baa-3a6d-42fa-b3ae-639e5a9f0acb",
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "vurderingId": "d08da1da-a8b2-4b63-9533-e2300a3d93cb",
+    "sakId": "de5dd47b-fb8f-4171-bd21-c85cd3267408",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "IkkeOppfylt",
     "beregningsspor": "Foretakets sentrale godkjenning dekker ikke tiltaksklassen/kategorien dette tiltaket krever => kan ikke automatisk bekreftes",
     "konfidens": null,
     "eskalert": true,
+    "modellResultat": null,
+    "modellTerskel": null,
+    "forklaringsmetode": null,
+    "faktumBidrag": [],
+    "anbefalingVurderingId": null,
+    "anbefalingFulgt": null,
+    "avvikBegrunnelse": [],
     "hovedhensyn": [],
     "forkastedeUtfall": [],
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "8cb1269a-5960-4317-974b-93849a3aebc4",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "a6a658fb-16f2-4265-a26b-ef0a7b770f5f",
     "erLaast": false,
     "faktumIder": [
-      "e99fa292-485c-451b-875d-3996837ed4ac"
+      "1a4bea34-3f25-4b6b-90ea-9a642eeb261d"
     ],
     "rettskildeIder": [
-      "b0374806-2edc-491f-a812-3ec94340ff55"
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
     ],
     "refererteVurderingIder": [],
     "delvurderingIder": []

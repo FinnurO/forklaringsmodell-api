@@ -1,0 +1,18 @@
+{
+  "method": "POST",
+  "path": "/api/rettskilder",
+  "status": 201,
+  "request": {
+    "type": "Lov",
+    "henvisning": "plan- og bygningsloven § 25-1 (kommunens plikt til tilsyn)",
+    "versjonDato": "2026-07-01T00:00:00+00:00",
+    "eliReferanse": "https://lovdata.no/lov/2008-06-27-71"
+  },
+  "response": {
+    "rettskildeId": "bb777b8e-6dd5-4f50-bd48-22a00799c109",
+    "type": "Lov",
+    "henvisning": "plan- og bygningsloven § 25-1 (kommunens plikt til tilsyn)",
+    "versjonDato": "2026-07-01T00:00:00+00:00",
+    "eliReferanse": "https://lovdata.no/lov/2008-06-27-71"
+  }
+}

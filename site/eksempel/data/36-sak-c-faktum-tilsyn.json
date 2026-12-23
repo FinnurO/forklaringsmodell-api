@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/faktum",
+  "status": 201,
+  "request": {
+    "kildeId": "ba76fe5d-ee1a-4d59-ab5e-d693a2e5630c",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Tre avvik ved kommunens tilsyn med foretaket 2023–2025, alle innen våtrom og alle lukket innen fristen."
+  },
+  "response": {
+    "faktumId": "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "kildeId": "ba76fe5d-ee1a-4d59-ab5e-d693a2e5630c",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Tre avvik ved kommunens tilsyn med foretaket 2023–2025, alle innen våtrom og alle lukket innen fristen.",
+    "avledetFraFaktumId": null,
+    "innhentetTidspunkt": "2026-12-23T18:56:45.8684489+00:00",
+    "rettskildeIder": [],
+    "erLaast": false
+  }
+}

@@ -10,9 +10,9 @@
     "grunnlagstype": "Rettslig",
     "fastsettelsesmate": "Parametrisert",
     "rettskildeIder": [
-      "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+      "d2fc2ede-fd39-4740-8c25-f03fe9134159"
     ],
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "standardTekst": [
       {
         "spraakKode": "nb",
@@ -25,7 +25,7 @@
     ]
   },
   "response": {
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
     "navn": "Automatisk godkjenning av piperehabilitering",
     "kode": "PIPEREHAB_AUTOMATISK",
     "kodeverk": "DIBK_SJEKKLISTE_BYGG",
@@ -43,9 +43,9 @@
       }
     ],
     "rettskildeIder": [
-      "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+      "d2fc2ede-fd39-4740-8c25-f03fe9134159"
     ],
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "cpsvTjenesteReferanse": null,
     "erLaast": false
   }

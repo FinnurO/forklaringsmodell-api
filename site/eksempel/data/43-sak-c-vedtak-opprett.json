@@ -1,0 +1,52 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/vedtak",
+  "status": 201,
+  "request": {
+    "utfall": "Tillatelse til rehabilitering av skorstein innvilget",
+    "faktumIder": [
+      "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+      "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+      "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+      "9fbf5338-4f94-49ad-bdd7-c9c38608b534"
+    ],
+    "vurderingIder": [
+      "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+      "085de7ee-722e-4649-afd3-53004cab3192",
+      "731b9626-b768-4ed4-afcb-57435b59a447",
+      "938d5c25-553c-4e94-b138-0e911a22e600",
+      "ae027516-0d5d-4f83-a75e-e05a52cc9693"
+    ],
+    "partsmedvirkningIder": [],
+    "virkninger": [
+      {
+        "type": "Tillatelse",
+        "beskrivelse": [
+          {
+            "spraakKode": "nb",
+            "verdi": "Tillatelse til rehabilitering av skorstein (innvendig fôring)"
+          },
+          {
+            "spraakKode": "nn",
+            "verdi": "Løyve til rehabilitering av skorstein (innvendig fôring)"
+          }
+        ],
+        "fastsettelsesmate": "Parametrisert",
+        "varighet": "Varig",
+        "vurderingIder": [
+          "9212b3b9-7a0a-496a-bb55-6ae32981cb29"
+        ],
+        "faktumIder": [
+          "5a05b128-b8df-4b12-a5eb-378a80bb2f74"
+        ]
+      }
+    ]
+  },
+  "response": {
+    "vedtakId": "4a314fda-06aa-472a-b04b-73840db67dce",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "tidspunkt": "2026-12-23T18:56:46.0629193+00:00",
+    "utfall": "Tillatelse til rehabilitering av skorstein innvilget",
+    "automatiseringsGrad": "DelvisAutomatisert"
+  }
+}

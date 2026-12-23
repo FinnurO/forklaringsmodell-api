@@ -5,11 +5,11 @@
   "request": null,
   "response": {
     "sak": {
-      "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
+      "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
       "tittel": "Søknad om rehabilitering av skorstein – Eiganesveien 12, Stavanger",
       "status": "UnderBehandling",
-      "opprettet": "2026-10-07T07:48:11.643558+00:00",
-      "sistEndret": "2026-10-07T07:48:11.643558+00:00",
+      "opprettet": "2026-12-23T18:56:42.7084169+00:00",
+      "sistEndret": "2026-12-23T18:56:42.7084169+00:00",
       "cpsvTjenesteReferanse": null,
       "utlosendeHendelse": "Soknad"
     },
@@ -18,137 +18,168 @@
       "antallVedtak": 1,
       "antallFaktum": 3,
       "antallVurderinger": 4,
-      "antallEskalerteVurderinger": 0
+      "antallEskalerteVurderinger": 0,
+      "antallAnbefalingerVurdert": 0,
+      "antallAnbefalingerFulgt": 0,
+      "antallAvvikFraAnbefaling": 0
     },
     "relasjoner": [],
     "faktum": [
       {
-        "faktumId": "b329b05e-01a3-4795-9ff8-251b286658ff",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "kildeId": "55f939a6-249c-4b66-858e-2b2f32f4edcc",
+        "faktumId": "fa6bbc76-8fea-4baa-bcad-cb9432efc98f",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
         "type": "Raatt",
         "struktur": "Strukturert",
         "verdi": "Tiltaket er innvendig fôring (nytt skorsteinsrør) av eksisterende skorstein. Ingen endring av utvendige dimensjoner eller plassering.",
         "avledetFraFaktumId": null,
-        "innhentetTidspunkt": "2026-10-07T07:48:11.8196968+00:00",
+        "innhentetTidspunkt": "2026-12-23T18:56:42.8882615+00:00",
         "rettskildeIder": [],
         "erLaast": true
       },
       {
-        "faktumId": "7de15c8a-912c-4a5f-998e-3524f0434e25",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "kildeId": "5be21dd2-15cd-45b6-a97b-8108a128613c",
+        "faktumId": "26b5cb37-e9fe-4a31-8393-cbf4118474f3",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
         "type": "Raatt",
         "struktur": "Strukturert",
         "verdi": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, for brannsikkerhet/ildsted og skorstein.",
         "avledetFraFaktumId": null,
-        "innhentetTidspunkt": "2026-10-07T07:48:11.868502+00:00",
+        "innhentetTidspunkt": "2026-12-23T18:56:42.9460535+00:00",
         "rettskildeIder": [],
         "erLaast": true
       },
       {
-        "faktumId": "35b89834-4054-4823-b3b2-04fb53dcdbcf",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "kildeId": "55f939a6-249c-4b66-858e-2b2f32f4edcc",
+        "faktumId": "09ddbb76-46cd-4318-8918-e98f952c1503",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
         "type": "Raatt",
         "struktur": "Strukturert",
         "verdi": "Bygningen er ikke registrert som fredet eller verneverdig i kommunens kulturminneregister.",
         "avledetFraFaktumId": null,
-        "innhentetTidspunkt": "2026-10-07T07:48:11.8860954+00:00",
+        "innhentetTidspunkt": "2026-12-23T18:56:42.9752048+00:00",
         "rettskildeIder": [],
         "erLaast": true
       }
     ],
     "vurderinger": [
       {
-        "vurderingId": "7cb05304-2293-476d-84e8-e7128d95c624",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+        "vurderingId": "3c79a2be-bc4e-4ad2-98d3-66bedb8286b4",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
         "type": "Deterministisk",
         "utfall": "Oppfylt",
         "beregningsspor": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, brannsikkerhet => vilkår oppfylt",
         "konfidens": null,
         "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
         "hovedhensyn": [],
         "forkastedeUtfall": [],
-        "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-        "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+        "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+        "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
         "erLaast": true,
         "faktumIder": [
-          "7de15c8a-912c-4a5f-998e-3524f0434e25"
+          "26b5cb37-e9fe-4a31-8393-cbf4118474f3"
         ],
         "rettskildeIder": [
-          "b0374806-2edc-491f-a812-3ec94340ff55"
+          "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
         ],
         "refererteVurderingIder": [],
         "delvurderingIder": []
       },
       {
-        "vurderingId": "982f29b8-eb41-4af0-b62d-2ae1d9b3bc4c",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+        "vurderingId": "84d8c29b-7f63-4430-bfe6-a1531b91de84",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
         "type": "Deterministisk",
         "utfall": "Oppfylt",
         "beregningsspor": "Bygningen er ikke registrert som fredet eller verneverdig => ingen tilleggsvilkår utløses",
         "konfidens": null,
         "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
         "hovedhensyn": [],
         "forkastedeUtfall": [],
-        "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-        "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+        "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+        "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
         "erLaast": true,
         "faktumIder": [
-          "35b89834-4054-4823-b3b2-04fb53dcdbcf"
+          "09ddbb76-46cd-4318-8918-e98f952c1503"
         ],
         "rettskildeIder": [],
         "refererteVurderingIder": [],
         "delvurderingIder": []
       },
       {
-        "vurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
-        "type": "Deterministisk",
-        "utfall": "Oppfylt",
-        "beregningsspor": "Alle tre delvilkår i DiBKs sjekkliste for piperehabilitering er oppfylt => automatisk godkjent",
-        "konfidens": null,
-        "eskalert": false,
-        "hovedhensyn": [],
-        "forkastedeUtfall": [],
-        "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-        "forelderVurderingId": null,
-        "erLaast": true,
-        "faktumIder": [],
-        "rettskildeIder": [
-          "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
-        ],
-        "refererteVurderingIder": [],
-        "delvurderingIder": [
-          "7cb05304-2293-476d-84e8-e7128d95c624",
-          "982f29b8-eb41-4af0-b62d-2ae1d9b3bc4c",
-          "df666e2a-42a3-45cf-a7f6-32765e511986"
-        ]
-      },
-      {
-        "vurderingId": "df666e2a-42a3-45cf-a7f6-32765e511986",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+        "vurderingId": "8b1311d5-c4c5-4ddd-8981-b75f127243b2",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
         "type": "Deterministisk",
         "utfall": "Oppfylt",
         "beregningsspor": "Tiltaket er begrenset til innvendig fôring, ingen utvendig dimensjonsendring => regnes som rehabilitering/reparasjon, ikke en ny installasjon, jf. § 20-1 bokstav f",
         "konfidens": null,
         "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
         "hovedhensyn": [],
         "forkastedeUtfall": [],
-        "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-        "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+        "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+        "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
         "erLaast": true,
         "faktumIder": [
-          "b329b05e-01a3-4795-9ff8-251b286658ff"
+          "fa6bbc76-8fea-4baa-bcad-cb9432efc98f"
         ],
         "rettskildeIder": [],
         "refererteVurderingIder": [],
         "delvurderingIder": []
+      },
+      {
+        "vurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+        "type": "Deterministisk",
+        "utfall": "Oppfylt",
+        "beregningsspor": "Alle tre delvilkår i DiBKs sjekkliste for piperehabilitering er oppfylt => automatisk godkjent",
+        "konfidens": null,
+        "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
+        "hovedhensyn": [],
+        "forkastedeUtfall": [],
+        "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+        "forelderVurderingId": null,
+        "erLaast": true,
+        "faktumIder": [],
+        "rettskildeIder": [
+          "d2fc2ede-fd39-4740-8c25-f03fe9134159"
+        ],
+        "refererteVurderingIder": [],
+        "delvurderingIder": [
+          "3c79a2be-bc4e-4ad2-98d3-66bedb8286b4",
+          "84d8c29b-7f63-4430-bfe6-a1531b91de84",
+          "8b1311d5-c4c5-4ddd-8981-b75f127243b2"
+        ]
       }
     ],
     "vurderingstre": [
@@ -156,45 +187,59 @@
         "delvurderinger": [
           {
             "delvurderinger": [],
-            "vurderingId": "7cb05304-2293-476d-84e8-e7128d95c624",
-            "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-            "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+            "vurderingId": "3c79a2be-bc4e-4ad2-98d3-66bedb8286b4",
+            "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+            "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
             "type": "Deterministisk",
             "utfall": "Oppfylt",
             "beregningsspor": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, brannsikkerhet => vilkår oppfylt",
             "konfidens": null,
             "eskalert": false,
+            "modellResultat": null,
+            "modellTerskel": null,
+            "forklaringsmetode": null,
+            "faktumBidrag": [],
+            "anbefalingVurderingId": null,
+            "anbefalingFulgt": null,
+            "avvikBegrunnelse": [],
             "hovedhensyn": [],
             "forkastedeUtfall": [],
-            "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-            "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+            "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+            "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
             "erLaast": true,
             "faktumIder": [
-              "7de15c8a-912c-4a5f-998e-3524f0434e25"
+              "26b5cb37-e9fe-4a31-8393-cbf4118474f3"
             ],
             "rettskildeIder": [
-              "b0374806-2edc-491f-a812-3ec94340ff55"
+              "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
             ],
             "refererteVurderingIder": [],
             "delvurderingIder": []
           },
           {
             "delvurderinger": [],
-            "vurderingId": "982f29b8-eb41-4af0-b62d-2ae1d9b3bc4c",
-            "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-            "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+            "vurderingId": "84d8c29b-7f63-4430-bfe6-a1531b91de84",
+            "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+            "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
             "type": "Deterministisk",
             "utfall": "Oppfylt",
             "beregningsspor": "Bygningen er ikke registrert som fredet eller verneverdig => ingen tilleggsvilkår utløses",
             "konfidens": null,
             "eskalert": false,
+            "modellResultat": null,
+            "modellTerskel": null,
+            "forklaringsmetode": null,
+            "faktumBidrag": [],
+            "anbefalingVurderingId": null,
+            "anbefalingFulgt": null,
+            "avvikBegrunnelse": [],
             "hovedhensyn": [],
             "forkastedeUtfall": [],
-            "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-            "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+            "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+            "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
             "erLaast": true,
             "faktumIder": [
-              "35b89834-4054-4823-b3b2-04fb53dcdbcf"
+              "09ddbb76-46cd-4318-8918-e98f952c1503"
             ],
             "rettskildeIder": [],
             "refererteVurderingIder": [],
@@ -202,49 +247,63 @@
           },
           {
             "delvurderinger": [],
-            "vurderingId": "df666e2a-42a3-45cf-a7f6-32765e511986",
-            "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-            "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+            "vurderingId": "8b1311d5-c4c5-4ddd-8981-b75f127243b2",
+            "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+            "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
             "type": "Deterministisk",
             "utfall": "Oppfylt",
             "beregningsspor": "Tiltaket er begrenset til innvendig fôring, ingen utvendig dimensjonsendring => regnes som rehabilitering/reparasjon, ikke en ny installasjon, jf. § 20-1 bokstav f",
             "konfidens": null,
             "eskalert": false,
+            "modellResultat": null,
+            "modellTerskel": null,
+            "forklaringsmetode": null,
+            "faktumBidrag": [],
+            "anbefalingVurderingId": null,
+            "anbefalingFulgt": null,
+            "avvikBegrunnelse": [],
             "hovedhensyn": [],
             "forkastedeUtfall": [],
-            "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-            "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+            "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+            "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
             "erLaast": true,
             "faktumIder": [
-              "b329b05e-01a3-4795-9ff8-251b286658ff"
+              "fa6bbc76-8fea-4baa-bcad-cb9432efc98f"
             ],
             "rettskildeIder": [],
             "refererteVurderingIder": [],
             "delvurderingIder": []
           }
         ],
-        "vurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
-        "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-        "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+        "vurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
+        "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
         "type": "Deterministisk",
         "utfall": "Oppfylt",
         "beregningsspor": "Alle tre delvilkår i DiBKs sjekkliste for piperehabilitering er oppfylt => automatisk godkjent",
         "konfidens": null,
         "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
         "hovedhensyn": [],
         "forkastedeUtfall": [],
-        "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
+        "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
         "forelderVurderingId": null,
         "erLaast": true,
         "faktumIder": [],
         "rettskildeIder": [
-          "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+          "d2fc2ede-fd39-4740-8c25-f03fe9134159"
         ],
         "refererteVurderingIder": [],
         "delvurderingIder": [
-          "7cb05304-2293-476d-84e8-e7128d95c624",
-          "982f29b8-eb41-4af0-b62d-2ae1d9b3bc4c",
-          "df666e2a-42a3-45cf-a7f6-32765e511986"
+          "3c79a2be-bc4e-4ad2-98d3-66bedb8286b4",
+          "84d8c29b-7f63-4430-bfe6-a1531b91de84",
+          "8b1311d5-c4c5-4ddd-8981-b75f127243b2"
         ]
       }
     ],
@@ -252,58 +311,58 @@
     "vedtak": [
       {
         "vedtak": {
-          "vedtakId": "fed93d5a-974d-4fa4-b7d0-f54dfaf6f010",
-          "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-          "tidspunkt": "2026-10-07T07:48:13.0558346+00:00",
+          "vedtakId": "0349f631-ee91-4004-864d-87dbae872fce",
+          "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+          "tidspunkt": "2026-12-23T18:56:44.4470324+00:00",
           "utfall": "Tillatelse til rehabilitering av skorstein innvilget",
           "automatiseringsGrad": "Helautomatisert"
         },
         "forklaringslogg": {
-          "loggId": "7809f091-0231-49d1-8a62-d1ce79046dde",
-          "vedtakId": "fed93d5a-974d-4fa4-b7d0-f54dfaf6f010",
+          "loggId": "5ae515a3-e561-42ce-a9f2-76d701c40eeb",
+          "vedtakId": "0349f631-ee91-4004-864d-87dbae872fce",
           "oppforinger": [
             {
-              "oppforingId": "01556e62-0a1f-40cb-973b-6f34d16c0925",
+              "oppforingId": "2b3469ca-02e3-49b9-bde7-20a4b73a5a30",
               "type": "Vurdering",
-              "referanseId": "982f29b8-eb41-4af0-b62d-2ae1d9b3bc4c"
+              "referanseId": "3c79a2be-bc4e-4ad2-98d3-66bedb8286b4"
             },
             {
-              "oppforingId": "1cd47105-bf83-435b-ad24-027bfbc9e6aa",
+              "oppforingId": "49299565-1305-434d-ac64-5c920a4a958f",
+              "type": "Vurdering",
+              "referanseId": "8b1311d5-c4c5-4ddd-8981-b75f127243b2"
+            },
+            {
+              "oppforingId": "93be4af0-728c-4473-8560-924ff7ec8455",
+              "type": "Vurdering",
+              "referanseId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81"
+            },
+            {
+              "oppforingId": "96b9db95-e4a4-4fc7-b350-08cf7e4697df",
               "type": "Faktum",
-              "referanseId": "b329b05e-01a3-4795-9ff8-251b286658ff"
+              "referanseId": "09ddbb76-46cd-4318-8918-e98f952c1503"
             },
             {
-              "oppforingId": "2ec611fd-8e54-4618-8010-225b75a46f49",
+              "oppforingId": "dbd7600e-cbad-4d46-91ef-bb623bc796f7",
               "type": "Faktum",
-              "referanseId": "7de15c8a-912c-4a5f-998e-3524f0434e25"
+              "referanseId": "26b5cb37-e9fe-4a31-8393-cbf4118474f3"
             },
             {
-              "oppforingId": "33b59cc8-ba94-4e97-895a-63451ec6ff7f",
+              "oppforingId": "eef28d75-f728-4e6b-8ae2-b949bf3adc3d",
+              "type": "Vurdering",
+              "referanseId": "84d8c29b-7f63-4430-bfe6-a1531b91de84"
+            },
+            {
+              "oppforingId": "f1fe2ae9-33d7-44a0-9cef-80d94d459aef",
               "type": "Faktum",
-              "referanseId": "35b89834-4054-4823-b3b2-04fb53dcdbcf"
-            },
-            {
-              "oppforingId": "bdaef1d6-86c4-4e8d-9183-ee2dc551fb85",
-              "type": "Vurdering",
-              "referanseId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6"
-            },
-            {
-              "oppforingId": "ebb3b1c3-660c-49a0-9799-1faf8dc93a4c",
-              "type": "Vurdering",
-              "referanseId": "7cb05304-2293-476d-84e8-e7128d95c624"
-            },
-            {
-              "oppforingId": "f5a9f74f-915d-4bdc-a3dd-bf547ba85413",
-              "type": "Vurdering",
-              "referanseId": "df666e2a-42a3-45cf-a7f6-32765e511986"
+              "referanseId": "fa6bbc76-8fea-4baa-bcad-cb9432efc98f"
             }
           ]
         },
         "virkninger": [
           {
-            "virkningId": "5495e137-8396-41ab-939a-416b1624ba3e",
-            "vedtakId": "fed93d5a-974d-4fa4-b7d0-f54dfaf6f010",
-            "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
+            "virkningId": "6403d0f4-1602-449d-b18a-4080223564ec",
+            "vedtakId": "0349f631-ee91-4004-864d-87dbae872fce",
+            "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
             "type": "Tillatelse",
             "fastsettelsesmate": "Parametrisert",
             "beskrivelse": [
@@ -324,10 +383,10 @@
             "rapporteringsFrekvens": null,
             "avledetFraVirkningId": null,
             "vurderingIder": [
-              "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6"
+              "b9e8aef9-a8cb-423a-bcca-07afcdea8b81"
             ],
             "faktumIder": [
-              "b329b05e-01a3-4795-9ff8-251b286658ff"
+              "fa6bbc76-8fea-4baa-bcad-cb9432efc98f"
             ]
           }
         ]
@@ -338,23 +397,23 @@
     "referansedata": {
       "kilder": [
         {
-          "kildeId": "55f939a6-249c-4b66-858e-2b2f32f4edcc",
+          "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
           "navn": "eByggesøk Proff (søknadsportal)",
           "type": "Soknad",
           "autoritativ": false,
           "rettskildeIder": [
-            "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+            "d2fc2ede-fd39-4740-8c25-f03fe9134159"
           ],
           "cccevReferanse": null,
           "erLaast": true
         },
         {
-          "kildeId": "5be21dd2-15cd-45b6-a97b-8108a128613c",
+          "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
           "navn": "Sentral godkjenning for ansvarsrett (DiBK-registeret)",
           "type": "AutoritativtRegister",
           "autoritativ": true,
           "rettskildeIder": [
-            "b0374806-2edc-491f-a812-3ec94340ff55"
+            "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
           ],
           "cccevReferanse": "https://www.dibk.no/sentral-godkjenning",
           "erLaast": true
@@ -362,14 +421,14 @@
       ],
       "rettskilder": [
         {
-          "rettskildeId": "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0",
+          "rettskildeId": "d2fc2ede-fd39-4740-8c25-f03fe9134159",
           "type": "Lov",
           "henvisning": "plan- og bygningsloven § 20-1 bokstav f (rehabilitering/endring av skorstein er et søknadspliktig tiltak)",
           "versjonDato": "2026-01-01T00:00:00+00:00",
           "eliReferanse": "https://lovdata.no/lov/2008-06-27-71"
         },
         {
-          "rettskildeId": "b0374806-2edc-491f-a812-3ec94340ff55",
+          "rettskildeId": "c5c6faf6-39e3-4e7c-a713-093f2ca3a091",
           "type": "Lov",
           "henvisning": "plan- og bygningsloven § 23-3 (ansvarlig søker) jf. § 22-1 (sentral godkjenning for ansvarsrett)",
           "versjonDato": "2026-01-01T00:00:00+00:00",
@@ -378,9 +437,9 @@
       ],
       "regler": [
         {
-          "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+          "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
           "rettskildeIder": [
-            "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+            "d2fc2ede-fd39-4740-8c25-f03fe9134159"
           ],
           "teknologi": "DiBK nasjonal sjekkliste (DMN-aktig regelsett i Elements eByggesak)",
           "type": "Deterministisk",
@@ -391,7 +450,7 @@
       ],
       "vilkar": [
         {
-          "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
+          "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
           "navn": "Automatisk godkjenning av piperehabilitering",
           "kode": "PIPEREHAB_AUTOMATISK",
           "kodeverk": "DIBK_SJEKKLISTE_BYGG",
@@ -409,9 +468,9 @@
             }
           ],
           "rettskildeIder": [
-            "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+            "d2fc2ede-fd39-4740-8c25-f03fe9134159"
           ],
-          "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+          "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
           "cpsvTjenesteReferanse": null,
           "erLaast": true
         }
