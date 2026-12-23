@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nb" data-color-scheme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Når regelmotoren leverer resultatet, og saken trenger forklaringen – Forklaringsmodellen</title>
+<meta name="description" content="Hvordan regelformatet RUML og resultatformatet .ruml-result passer med forklaringsmodellen: tre nivåer, kartlegging av status og noder, åpne spørsmål og hva RUML ikke dekker.">
+<link rel="canonical" href="https://finnuro.github.io/forklaringsmodell-api/artikler/ruml-og-forklaringsmodellen/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/vendor/designsystemet.css">
+<link rel="stylesheet" href="../../assets/css/vendor/designsystemet-theme.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta property="og:title" content="Når regelmotoren leverer resultatet, og saken trenger forklaringen – Forklaringsmodellen">
+<meta property="og:description" content="Hvordan regelformatet RUML og resultatformatet .ruml-result passer med forklaringsmodellen: tre nivåer, kartlegging av status og noder, åpne spørsmål og hva RUML ikke dekker.">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<a class="ds-link skip-to-content" href="#main">Hopp til innhold</a>
+
+<div class="disclaimer-bar">
+  <div class="wrap">
+    <span>📎 <strong>Prototype / proof of concept</strong> — ikke en produksjonstjeneste og ikke en offisiell Digdir-tjeneste. <strong>Utviklet sammen med Claude Code.</strong></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand plain" href="../../">
+      <span class="brand__mark" aria-hidden="true">FM</span>
+      <span class="brand__text">
+        <span class="brand__title">Forklaringsmodell</span>
+        <span class="brand__subtitle">API for forklarbare vedtak</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Hovedmeny">
+      <a href="../../">Forside</a>
+      <a href="../../modell/">Modell</a>
+      <a href="../../regler/">Regler</a>
+      <a href="../../eksempel/">Eksempel</a>
+      <a href="../../api/">API</a>
+      <a href="../../versjoner/">Versjoner</a>
+      <a href="../../artikler/" aria-current="page">Artikler</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <span style="font-size:var(--ds-body-xs-font-size); color:var(--ds-color-text-subtle);"><a class="ds-link" href="../../">Forside</a> / <a class="ds-link" href="../">Artikler</a> / RUML og forklaringsmodellen</span>
+    <p style="margin:var(--ds-size-4) 0 0;"><span class="pill info">Artikkel</span> <span class="footnote">23. desember 2026</span></p>
+    <h1>Når regelmotoren leverer resultatet, og saken trenger forklaringen</h1>
+    <p class="lead">RUML er et nytt, åpent filformat for kjørbar beslutningslogikk. Det har også et eget format for resultatet av én kjøring. Det resultatformatet ligger tett opp til det forklaringsmodellen registrerer om en vurdering. Her er hvor de passer sammen, hvor de ikke gjør det, og hva som mangler.</p>
+  </div>
+
+  <div class="wrap" style="padding-bottom:var(--ds-size-16);">
+    <div class="prose">
+
+      <h2>RUML i korte trekk</h2>
+      <p><a href="https://ruml.org/" target="_blank" rel="noopener">RUML (Rulemapping Logic Format)</a> er et JSON-basert format for maskinkjørbar juridisk beslutningslogikk. Versjon 1.0.0 er datert 15. november 2026. Spesifikasjonen er utgitt av Law as Code Institut GmbH. Rettighetene og varemerket RUML ligger hos Rulemapping Group GmbH, som har søkt om registrering som EU-varemerke. Spesifikasjonsteksten er lisensiert CC BY-SA 4.0, og skjemaene, testene og eksemplene Apache 2.0. Spesifikasjonen sier at det ikke trengs lisens for å lage, kjøre eller utveksle RUML-filer.</p>
+      <ul>
+        <li><strong>Regelen</strong> ligger i en <code>.ruml</code>-fil. Den beskriver vilkårene i en rettsregel eller en avgjørelse som et tre av noder med operatorer som <code>AND</code>, <code>OR</code> og <code>XOR</code>, sammen med dataene regelen trenger og lovteksten den bygger på. Lovteksten identifiseres helst med sin offisielle identifikator, for eksempel ELI eller Akoma Ntoso. Spesifikasjonen krever ikke et bestemt skjema.</li>
+        <li><strong>Resultatet av én kjøring</strong> ligger i en egen <code>.ruml-result</code>-fil. Spesifikasjonen forbyr å legge resultater inn i selve regelfilen.</li>
+        <li><strong>En node kan avgjøres</strong> med et uttrykk i JSONata (<code>ruml:query</code>) eller med en språkmodell (<code>ruml:ai-query</code>). Handlinger kan dessuten utløses av resultatet, for eksempel en forespørsel om at et menneske tar avgjørelsen.</li>
+        <li><strong>Formatet er nytt.</strong> Kodelageret ble opprettet i november 2026. Det tar imot innspill som saker, men ikke endringsforslag i kode ennå.</li>
+      </ul>
+
+      <h2>Tre nivåer: regelen, kjøringen og saken</h2>
+      <p>I <a href="../regelforvaltning-og-cprmv/">artikkelen om CPRMV</a> skilte vi mellom regelnivået og saksnivået. RUML legger til et nivå imellom: resultatet av at regelen ble kjørt på opplysningene i én sak.</p>
+    </div>
+    <div class="table-scroll" style="max-width:60rem; margin-bottom:var(--ds-size-6);">
+      <table class="ds-table">
+        <thead><tr><th scope="col"></th><th scope="col">Regelen (<code>.ruml</code>)</th><th scope="col">Kjøringen (<code>.ruml-result</code>)</th><th scope="col">Saken (forklaringsmodellen)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Svarer på</strong></td><td>Hva sier regelen, og hvilke data trenger den?</td><td>Hva ble resultatet da regelen ble kjørt?</td><td>Hva ble vurdert og avgjort i saken, og på hvilket grunnlag?</td></tr>
+          <tr><td><strong>Enheten</strong></td><td>Ett regelkart med versjon og gyldighet</td><td>Én kjøring, med status per node</td><td>Én sak med faktum, vurderinger og vedtak</td></tr>
+          <tr><td><strong>Hvem vurderer</strong></td><td>Ingen, regelen er bare beskrevet</td><td>Regelmotoren, eventuelt med språkmodell</td><td>Regel, generativ KI eller menneskelig skjønn</td></tr>
+          <tr><td><strong>Endres når</strong></td><td>Regelen får en ny versjon</td><td>Aldri, en ny kjøring gir en ny fil</td><td>Aldri etter at vedtaket er fattet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>Kjøringsnivået er der RUML og forklaringsmodellen overlapper. Begge registrerer et tre av vilkår, et utfall per vilkår og en begrunnelse. Forskjellen er at et RUML-resultat bare beskriver det regelmotoren gjorde. Forklaringsmodellen skal i tillegg vise opplysningene med kilde, den menneskelige vurderingen og vedtaket.</p>
+
+      <h2>Hvor resultatet passer inn i modellen</h2>
+      <p>Tabellen viser hvordan et RUML-resultat kan oversettes til forklaringsmodellen. Det er vår lesing. Ingenting av dette er bygget.</p>
+    </div>
+    <div class="table-scroll" style="max-width:60rem; margin-bottom:var(--ds-size-6);">
+      <table class="ds-table">
+        <thead><tr><th scope="col">I RUML-resultatet</th><th scope="col">I forklaringsmodellen</th><th scope="col">Merknad</th></tr></thead>
+        <tbody>
+          <tr><td>Status <code>true</code> og <code>false</code></td><td><code>Utfall</code> <code>Oppfylt</code> og <code>IkkeOppfylt</code></td><td>Direkte.</td></tr>
+          <tr><td>Status <code>ignored</code> med årsak <code>shortCircuit</code> eller <code>manualSkip</code></td><td><code>IkkeVurdert</code></td><td>Vilkåret ble bevisst ikke vurdert, fordi regelmotoren stoppet tidlig (kortslutning) eller fordi en bruker hoppet over det.</td></tr>
+          <tr><td>Status <code>ignored</code> med årsak <code>conditionalDeactivation</code></td><td><code>Uaktuelt</code></td><td>Noden ble slått av på grunn av forutsetninger, slik vi bruker <code>Uaktuelt</code> om vilkår som ikke er relevante i saken.</td></tr>
+          <tr><td>Status <code>undefined</code></td><td><code>Uavklart</code>, men ikke alltid</td><td>I RUML dekker <code>undefined</code> også manglende data og tekniske feil. Hos oss betyr <code>Uavklart</code> et automatisert resultat som ikke kan legges til grunn alene. Årsaken (<code>error</code> eller <code>default</code>) bør følge med i beregningssporet.</td></tr>
+          <tr><td>Nodene i treet, nøklet på sti som <code>1.2.1</code></td><td>Delvurderinger med <code>ForelderVurderingId</code></td><td>Stien gir foreldrenoden direkte. Samme node kan stå flere steder i treet og få ulike resultater, så hver forekomst blir en egen vurdering.</td></tr>
+          <tr><td><code>reason</code> og uttrykket med <code>inputs</code></td><td><code>Beregningsspor</code></td><td>Uttrykket og inndataverdiene gjør det mulig å etterprøve en node som er avgjort med et uttrykk.</td></tr>
+          <tr><td><code>rumlReference</code> med <code>id</code> og valgfri <code>hash</code></td><td><code>Regel</code> og <code>RegeldefinisjonReferanse</code></td><td>Hver regelversjon er allerede en egen <code>Regel</code>-rad hos oss. Hashen ville gitt et sterkere bevis på hvilken versjon som ble kjørt.</td></tr>
+          <tr><td><code>evaluation.caseId</code></td><td><code>Sak</code></td><td>Valgfritt i RUML. En import må kreve det, eller få saken oppgitt på annen måte.</td></tr>
+          <tr><td>Noder avgjort med <code>ruml:ai-query</code></td><td><code>Type</code> <code>GenerativKI</code></td><td>Se de åpne spørsmålene under.</td></tr>
+          <tr><td>Handlingen <code>requestDecision</code> til manuell vurdering</td><td>En vurdering av typen <code>Skjonn</code></td><td>RUML beskriver at et menneske blir bedt om å avgjøre, ikke hva mennesket la vekt på.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+
+      <h2>Det som ikke passer helt</h2>
+      <h3>Kjøremodus kan endre utfallet</h3>
+      <p>RUML har to kjøremoduser. I <code>optimized</code> stopper regelmotoren så snart utfallet er avgjort. I <code>complete</code> vurderes alle vilkår. Modusen kan gi ulikt utfall, ikke bare ulikt antall vurderte vilkår. Hvis det første vilkåret under en <code>AND</code> er uavklart, blir hele noden uavklart i <code>optimized</code>, men kan bli ikke oppfylt i <code>complete</code>. Modusen står bare i resultatet, og regelen kan ikke selv angi hvilken modus den krever. Dette er tatt opp som <a href="https://github.com/Law-as-Code-Institute/ruml/issues/2" target="_blank" rel="noopener">en åpen sak</a> i kodelageret. For oss betyr det at modusen må følge med når et resultat tas inn, ellers kan ikke utfallet etterprøves.</p>
+      <h3>Språkmodellens resultat er ikke typet</h3>
+      <p>For noder avgjort med et uttrykk krever resultatskjemaet at uttrykket og inndataene lagres. For noder avgjort med <code>ruml:ai-query</code> finnes det ikke noe tilsvarende. Resultatet kan være hvilken som helst JSON, eller ingenting. En fil kan dermed være gyldig selv om den bare sier at en språkmodell avgjorde noden, uten å si noe om hvordan. Også dette er tatt opp som <a href="https://github.com/Law-as-Code-Institute/ruml/issues/1" target="_blank" rel="noopener">en åpen sak</a>. Det henger sammen med det <a href="../innsikt-og-kontroll-med-ki/">Sivilombudet sier</a> om at forvaltningen må ha innsikt i KI-systemene den bruker.</p>
+      <h3>Vilkår som mangler i resultatet</h3>
+      <p>I RUML tas vilkår som ikke er vurdert ennå, ikke med i resultatet, og heller ikke undernodene til et vilkår som ble hoppet over. Forklaringsmodellen har motsatt regel: fravær av en rad skal aldri være den eneste dokumentasjonen på at et vilkår ikke ble vurdert (regel 3.14). En import må derfor bruke regelfilen til å lage rader for vilkårene som mangler, og merke dem <code>IkkeVurdert</code> med årsak.</p>
+
+      <h2>Det RUML ikke dekker</h2>
+      <p>RUML beskriver regelen og regelmotorens kjøring. Det beskriver ikke:</p>
+      <ul>
+        <li>faktum med kilde. Regelfilen sier om en verdi skal tastes inn, hentes fra en ekstern kilde eller regnes ut, og resultatet viser verdiene et uttrykk brukte. Vi har ikke sett at resultatet knytter verdien til et bestemt dokument, register eller hjemmel for innhenting.</li>
+        <li>skjønn, med hovedhensyn og hvilke utfall som ble forkastet</li>
+        <li>konfidens og eskalering for KI-vurderinger</li>
+        <li>vedtaket og virkningene av det</li>
+        <li>en frosset forklaringslogg for vedtaket. RUML har en valgfri protokoll som logger hva regelmotoren gjorde under kjøringen, og legger integritet til et eget containerlag med hash, signatur og kryptering. Men det finnes ingen logg over hva som ble lagt til grunn for et vedtak.</li>
+      </ul>
+      <p>RUML erstatter derfor ikke forklaringsmodellen. Det er et godt kandidatformat for det regelmotoren leverer inn.</p>
+
+      <h2>Sammen med CPRMV og Decisive</h2>
+      <p>De tre arbeidene vi har sett på dekker hvert sitt lag:</p>
+      <ul>
+        <li><a href="../rettslig-innhold-og-forklaring/">Decisive</a> beskriver systemet: spørsmålet det svarer på, reglene med hjemmel og faktaene.</li>
+        <li><a href="../regelforvaltning-og-cprmv/">CPRMV</a> beskriver hvor regelen kommer fra og hvordan den er avledet fra lovteksten.</li>
+        <li>RUML beskriver den kjørbare regelen og resultatet av én kjøring.</li>
+      </ul>
+      <p>Forklaringsmodellen knytter kjøringen til saken. Pekerne er det som holder lagene sammen. Et RUML-resultat peker til regelfilen med id og hash, regelfilen peker til lovteksten med ELI, og en <code>Regel</code> i forklaringsmodellen kan peke til regelfilen.</p>
+
+      <h2>Forslag</h2>
+      <p>Ingen av forslagene er besluttet.</p>
+      <ol>
+        <li><strong>Import i grensesnittet.</strong> Et kall eller verktøy som tar imot en <code>.ruml-result</code>-fil og gjør den om til vurderinger, etter tabellen over. Modellen beholdes som den er, og RUML-filen lagres ikke.</li>
+        <li><strong>Sporing av hash og kjøremodus.</strong> Valgfrie felt for hashen av regelartefaktet og kjøremodusen, slik at det i ettertid kan vises nøyaktig hvilken versjon som ble kjørt, og på hvilken måte.</li>
+        <li><strong>Følge de åpne sakene.</strong> Særlig typet resultat for språkmodeller, før vi lager en kartlegging for <code>ruml:ai-query</code>.</li>
+      </ol>
+      <p>Har du synspunkter, bruk «Gi tilbakemelding» nederst til høyre.</p>
+
+      <div class="callout">
+        <h3>Forbehold</h3>
+        <p>Oppsummeringen er vår og bygger på RUML-spesifikasjonen versjon 1.0.0, resultatskjemaet og de to åpne sakene i kodelageret. Kartleggingen er vårt forslag, ikke noe RUML selv definerer: spesifikasjonen sier uttrykkelig at den ikke kartlegger seg mot andre standarder. Påstandene om RUML er kontrollert mot kilden før publisering. Dette er ikke en anbefaling fra Digdir. Nettstedet er en prototype utviklet sammen med Claude Code.</p>
+        <p><strong>Kilder:</strong> <a href="https://ruml.org/" target="_blank" rel="noopener">RUML-spesifikasjonen</a> · <a href="https://ruml.org/result-format/" target="_blank" rel="noopener">Resultatformatet</a> · <a href="https://github.com/Law-as-Code-Institute/ruml" target="_blank" rel="noopener">Law-as-Code-Institute/ruml på GitHub</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h3>Om nettstedet</h3>
+      <p style="font-size:var(--ds-body-sm-font-size); color:var(--ds-color-text-subtle); max-width:32ch; margin:0;">
+        Dokumentasjon for <a href="https://github.com/FinnurO/forklaringsmodell-api" target="_blank" rel="noopener">forklaringsmodell-api</a>:
+        en prototype for en felles informasjonsmodell som forklarer vedtak. Bygget med
+        <a href="https://designsystemet.no/" target="_blank" rel="noopener">designsystemet.no</a>.
+      </p>
+    </div>
+    <div>
+      <h3>Dokumentasjon</h3>
+      <ul>
+        <li><a href="../../modell/">Modell</a></li>
+        <li><a href="../../regler/">Forretningsregler</a></li>
+        <li><a href="../../eksempel/">Eksempel: piperehabilitering</a></li>
+        <li><a href="../../api/">API</a></li>
+        <li><a href="../../versjoner/">Versjoner</a></li>
+        <li><a href="../../artikler/">Artikler</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Relatert</h3>
+      <ul>
+        <li><a href="https://github.com/FinnurO/digital-rettsstat" target="_blank" rel="noopener">Rammeverk for digital rettsstat</a></li>
+        <li><a href="https://github.com/FinnurO/regel-ide" target="_blank" rel="noopener">Regel-IDE</a></li>
+        <li><a href="https://lovdata.no/lov/1967-02-10" target="_blank" rel="noopener">Forvaltningsloven (Lovdata)</a></li>
+        <li><a href="https://data.norge.no/" target="_blank" rel="noopener">Felles datakatalog</a></li>
+        <li><a href="https://sjekkliste-bygg.ft.dibk.no/" target="_blank" rel="noopener">DiBKs sjekkliste for bygg</a></li>
+      </ul>
+    </div>
+    <p class="fine">
+      Prototype og proof of concept — ikke en offisiell nettside for Digitaliseringsdirektoratet (Digdir), og ikke en produksjonsklar tjeneste. Eksemplene bruker fiktive adresser og saker, og er utledet fra offentlig tilgjengelig informasjon.
+      Kildekode på <a href="https://github.com/FinnurO/forklaringsmodell-api" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+    <p class="fine">
+      <strong>Utviklet sammen med Claude Code</strong> (Anthropic) — kode, tester og dokumentasjon. Innholdet er ikke fasitsjekket av jurister; behandle det som et utkast og meld gjerne fra via «Gi tilbakemelding».
+    </p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
