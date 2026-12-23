@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nb" data-color-scheme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra lovtekst til regel, og fra regel til sak – Forklaringsmodellen</title>
+<meta name="description" content="Hvordan det nederlandske vokabularet CPRMV for regelforvaltning henger sammen med forklaringsmodellen: regelnivå mot saksnivå, felles pekere og hva CPRMV ikke dekker.">
+<link rel="canonical" href="https://finnuro.github.io/forklaringsmodell-api/artikler/regelforvaltning-og-cprmv/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/vendor/designsystemet.css">
+<link rel="stylesheet" href="../../assets/css/vendor/designsystemet-theme.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta property="og:title" content="Fra lovtekst til regel, og fra regel til sak – Forklaringsmodellen">
+<meta property="og:description" content="Hvordan det nederlandske vokabularet CPRMV for regelforvaltning henger sammen med forklaringsmodellen: regelnivå mot saksnivå, felles pekere og hva CPRMV ikke dekker.">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<a class="ds-link skip-to-content" href="#main">Hopp til innhold</a>
+
+<div class="disclaimer-bar">
+  <div class="wrap">
+    <span>📎 <strong>Prototype / proof of concept</strong> — ikke en produksjonstjeneste og ikke en offisiell Digdir-tjeneste. <strong>Utviklet sammen med Claude Code.</strong></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand plain" href="../../">
+      <span class="brand__mark" aria-hidden="true">FM</span>
+      <span class="brand__text">
+        <span class="brand__title">Forklaringsmodell</span>
+        <span class="brand__subtitle">API for forklarbare vedtak</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Hovedmeny">
+      <a href="../../">Forside</a>
+      <a href="../../modell/">Modell</a>
+      <a href="../../regler/">Regler</a>
+      <a href="../../eksempel/">Eksempel</a>
+      <a href="../../api/">API</a>
+      <a href="../../versjoner/">Versjoner</a>
+      <a href="../../artikler/" aria-current="page">Artikler</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <span style="font-size:var(--ds-body-xs-font-size); color:var(--ds-color-text-subtle);"><a class="ds-link" href="../../">Forside</a> / <a class="ds-link" href="../">Artikler</a> / Regelforvaltning og CPRMV</span>
+    <p style="margin:var(--ds-size-4) 0 0;"><span class="pill info">Artikkel</span> <span class="footnote">23. desember 2026</span></p>
+    <h1>Fra lovtekst til regel, og fra regel til sak</h1>
+    <p class="lead">Nederland utvikler CPRMV, et vokabular for å beskrive hvordan offentlige regler blir til: fra lovteksten, via analyse og formalisering, til kode som kjøres. Forklaringsmodellen beskriver hva som skjedde når regelen ble brukt i én sak. Her er hvordan de to henger sammen, og hva CPRMV kan gi oss.</p>
+  </div>
+
+  <div class="wrap" style="padding-bottom:var(--ds-size-16);">
+    <div class="prose">
+
+      <h2>CPRMV i korte trekk</h2>
+      <p><a href="https://cprmv.open-regels.nl/respec/" target="_blank" rel="noopener">Core Public Rule Management Vocabulary (CPRMV)</a> er et vokabular for lenkede data. Versjon 0.4.3 er et første offentlig arbeidsutkast fra november 2026. Det er merket som standard fra det nederlandske innenriksdepartementet (MinBZK), men er ikke endelig godkjent. Redaktørene kommer fra ICTU. Arbeidet hører til regels.overheid.nl og til et pilotprosjekt under GovTech4All med greske, franske og spanske partnere. Spesifikasjonen er lisensiert CC0. Under er hovedpunktene slik vi leser dem.</p>
+      <ul>
+        <li><strong>Problemet.</strong> EUs vokabular for offentlige tjenester, CPSV-AP, har en klasse for regler, men modellerer ikke reglene i detalj og sier ikke hvordan regler og rettskilder blir til. CPRMV skal fylle det hullet, som en utvidelse av CPSV-AP.</li>
+        <li><strong>Kjernen.</strong> Et <code>RuleSet</code> er en samling av nøstede <code>Rule</code>-er, og spesifikasjonen sier at det ikke binder seg til format eller struktur. Analyser og beslutningsmodeller er egne undertyper, og vokabularfilen sier at også en lovtekst (<code>eli:LegalResource</code>) er å regne som et <code>RuleSet</code>. Hvert <code>RuleSet</code> er resultatet av en offentlig tjeneste, har gyldighetsdatoer, og er laget med en bestemt metode.</li>
+        <li><strong>Metodene.</strong> Metodetypene er analyse, formalisering, serialisering, kodifisering, kjøring, forklaring, test og publisering, og under publisering også referanse. Konkrete metoder er registrert som moduler, for eksempel nederlandske lovdatabaser (BWB og CVDR), ELI, DMN 1.3 og regelmotoren Operaton, som er både kjørings- og publiseringsmetode.</li>
+        <li><strong>Sporbarheten.</strong> Egenskapen <code>isBasedOn</code> peker fra en regel til den tilsvarende regelen i regelsettet den er avledet fra. En kjede av slike koblinger kan føre en formalisert regel tilbake til kilden den bygger på.</li>
+        <li><strong>Åpenheten.</strong> Spesifikasjonen legger til grunn at det å lage regler er en del av en offentlig tjeneste, og at hvordan de lages bør være offentlig og søkbart.</li>
+        <li><strong>Et API.</strong> Prosjektets kodelager beskriver en tjeneste som henter enkeltregler fra nederlandske og europeiske rettskilder ved forespørsel og gjør dem om til RDF strukturert etter CPRMV. Spesifikasjonen omtaler API-et som et hjelpeverktøy og en referanseimplementasjon.</li>
+      </ul>
+      <p>Utgangspunktet er nederlandsk, men CPRMV bygger på EU-standarder vi også bruker: CPSV-AP 3.2.0, ELI og <code>cv:Output</code> fra Core Vocabularies. I tillegg brukes PROV-O for proveniens og FRBR.</p>
+
+      <h2>To nivåer: regelen og saken</h2>
+      <p>CPRMV beskriver <em>regelen</em>: hvor den kommer fra, hvem som har laget den, med hvilken metode, og hvilken lovtekst den bygger på. Forklaringsmodellen beskriver <em>saken</em>: hvordan regelen ble brukt på opplysningene i én sak, og hva som ble avgjort. Det er samme skille som i <a href="../rettslig-innhold-og-forklaring/">artikkelen om systemets rettslige innhold</a>, men her på formatnivå.</p>
+    </div>
+    <div class="table-scroll" style="max-width:60rem; margin-bottom:var(--ds-size-6);">
+      <table class="ds-table">
+        <thead><tr><th scope="col"></th><th scope="col">CPRMV</th><th scope="col">Forklaringsmodellen</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Spørsmålet</strong></td><td>Hvor kommer regelen fra, og hvordan er den avledet fra lovteksten?</td><td>Hvordan ble regelen brukt i denne saken, og hva ble avgjort?</td></tr>
+          <tr><td><strong>Enheten</strong></td><td>Et sett regler med gyldighetsperiode</td><td>Ett vedtak, eller én sak</td></tr>
+          <tr><td><strong>Form</strong></td><td>Vokabular for lenkede data (RDF)</td><td>Informasjonsmodell bak et REST-API (JSON)</td></tr>
+          <tr><td><strong>Endres når</strong></td><td>Loven, tolkningen eller implementasjonen endres</td><td>Aldri etter at vedtaket er fattet</td></tr>
+          <tr><td><strong>Inneholder personopplysninger</strong></td><td>Nei</td><td>Ja</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+
+      <h2>Hvor de møtes</h2>
+      <p>Forklaringsmodellen peker allerede ut av seg selv til regler, rettskilder og tjenester, og lagrer ikke regelen selv. Det er nettopp disse pekerne CPRMV kan gi et standardisert mål.</p>
+    </div>
+    <div class="table-scroll" style="max-width:60rem; margin-bottom:var(--ds-size-6);">
+      <table class="ds-table">
+        <thead><tr><th scope="col">I CPRMV</th><th scope="col">I forklaringsmodellen</th><th scope="col">Merknad</th></tr></thead>
+        <tbody>
+          <tr><td>En lovtekst (<code>eli:LegalResource</code>) regnes som et <code>RuleSet</code>, ifølge vokabularfilen</td><td><code>Rettskilde</code> med <code>EliReferanse</code></td><td>Samme ELI-referanse kan brukes begge steder.</td></tr>
+          <tr><td>Et formalisert <code>RuleSet</code>, for eksempel en beslutningsmodell i DMN</td><td><code>Regel</code>, med peker til regelartefaktet i <code>RegeldefinisjonReferanse</code></td><td>Pekeren kan være en CPRMV-identifikator i stedet for en fri adresse.</td></tr>
+          <tr><td>En enkelt <code>Rule</code> i et sett</td><td>En <code>Vurdering</code></td><td>CPRMV kan identifisere den enkelte regelen en vurdering anvendte. Vi peker i dag bare til regelsettet.</td></tr>
+          <tr><td><code>isBasedOn</code>: regel avledet fra regel, tilbake til lovteksten</td><td>Koblingen mellom <code>Regel</code> og <code>Rettskilde</code></td><td>Vi har bare den grove koblingen. Kjeden fra lovtekst til kode modellerer vi bevisst ikke.</td></tr>
+          <tr><td>Regelsettet er resultatet av en offentlig tjeneste (<code>isOutputOf</code>)</td><td><code>CpsvTjenesteReferanse</code> på <code>Sak</code> og <code>Vilkar</code></td><td>Begge peker til samme CPSV-AP-tjeneste.</td></tr>
+          <tr><td><code>Parameter</code>: en enkel verdi som en sats eller en dato</td><td>Et parametrisert <code>Vilkar</code>, eller et beløp på en <code>Vedtaksvirkning</code></td><td>Nær, men ikke det samme. CPRMV beskriver parameteren, vi registrerer verdien som ble brukt.</td></tr>
+          <tr><td><code>ExecutionMethod</code>, <code>Decision</code> og <code>Case</code></td><td><code>Regel.Teknologi</code>, <code>Vurdering</code> og <code>Sak</code></td><td>Navnene ligner, men innholdet er et annet. Se under.</td></tr>
+          <tr><td><code>Explanation</code></td><td>Forklaringen og lesevisningen</td><td>CPRMV forklarer regler. Vi forklarer en avgjørelse i en sak.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>Inndata i saken, altså opplysningene en regel bygger på, er ikke modellert i CPRMV. Et fransk prototypeprosjekt for et regelregister, regles.data.gouv.fr, har et foreslått arkitekturvedtak som deler det samme sted som vi gjør: inndata beskrives som bevis etter CCCEV (<code>cv:Evidence</code>), og CPRMV brukes for utdata og testtilfeller. Forklaringsmodellen har allerede den første halvdelen, med <code>Kilde.CccevReferanse</code>.</p>
+
+      <h2>Navnene som ligner, men betyr noe annet</h2>
+      <ul>
+        <li><strong><code>Decision</code> er ikke et vedtak.</strong> I CPRMV er en <code>Decision</code> en <code>Rule</code> laget etter en kjøringsmetode. Spesifikasjonen beskriver ingen virkninger, begrunnelse eller part for den.</li>
+        <li><strong><code>Case</code> er ikke en sak.</strong> En <code>Case</code> er en <code>Rule</code> som inneholder en liste av <code>Decision</code>-er. Undertypen <code>TestCase</code> er et testscenario. Spesifikasjonen sier ikke noe om parter, faktum med kilde eller vurderinger med utfall.</li>
+        <li><strong><code>Explanation</code> forklarer regler.</strong> Den er definert som en kort forklaring av én eller flere regler eller regelsett, ikke av hvorfor en bestemt sak fikk et bestemt utfall.</li>
+      </ul>
+      <p>Bortsett fra at en <code>Explanation</code> peker til det den forklarer (<code>explains</code>), har disse tre klassene ingen egne egenskaper i spesifikasjonen vi leste. De arver egenskapene til <code>Rule</code>, og det er der tyngden i CPRMV ligger.</p>
+
+      <h2>Hva CPRMV kan gi forklaringsmodellen</h2>
+      <h3>1. Et standardisert mål for pekeren til regelen</h3>
+      <p><code>RegeldefinisjonReferanse</code> er i dag en fri adresse. Peker den til et CPRMV-regelsett, får en leser av forklaringen en standard vei videre: hvilken versjon som gjaldt, hvilken metode regelen er laget med, og via <code>isBasedOn</code> hvilken lovtekst den bygger på. Det styrker etterprøvingen <a href="../innsikt-og-kontroll-med-ki/">Sivilombudet etterlyser</a>, uten at forklaringsmodellen må lagre noe av det selv.</p>
+      <h3>2. Sporbarheten vi bevisst lar ligge</h3>
+      <p>Forklaringsmodellen modellerer ikke kjeden fra lovtekst via analyse og formalisering til kode. Det er et prinsipp: referanse i stedet for kopi, og modellen skal ikke eie regelverket. CPRMV er en kandidat til å være standarden for nettopp det laget, og en grunn til at vi ikke bør bygge vår egen.</p>
+      <h3>3. Bekreftelse av skillet mellom inndata og utdata</h3>
+      <p>At et annet lands registerprosjekt har landet på CCCEV for inndata og CPRMV for utdata, tyder på at forklaringsmodellen har lagt skillet på et fornuftig sted. Vedtaket er bare foreslått, og vi har ikke vurdert prosjektet ut over det.</p>
+
+      <h2>Det CPRMV ikke dekker</h2>
+      <p>Spesifikasjonen beskriver ingenting som tilsvarer:</p>
+      <ul>
+        <li>faktum med kilde og hjemmel for innhenting</li>
+        <li>utfall som oppfylt, ikke oppfylt, uaktuelt, ikke vurdert og uavklart</li>
+        <li>delvurderinger i et tre for én sak</li>
+        <li>vurderingstyper for regel, KI og skjønn, med konfidens og eskalering</li>
+        <li>vedtak med virkninger</li>
+        <li>en frosset forklaringslogg</li>
+      </ul>
+      <p>CPRMV erstatter derfor ikke forklaringsmodellen, og forklaringsmodellen erstatter ikke CPRMV.</p>
+
+      <h2>Fire tilnærminger side om side</h2>
+      <p>De siste ukene har vi sett på tre arbeider som berører det samme området. De beskriver ulike lag og kan brukes sammen.</p>
+    </div>
+    <div class="table-scroll" style="max-width:60rem; margin-bottom:var(--ds-size-6);">
+      <table class="ds-table">
+        <thead><tr><th scope="col"></th><th scope="col">Hva det beskriver</th><th scope="col">Nivå</th><th scope="col">Form og status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Decisive</strong> (beslutningsbasert dokumentasjon)</td><td>Spørsmålet systemet svarer på, reglene med hjemmel og faktaene</td><td>Systemet</td><td>Metode i en fagartikkel fra et konsulentselskap</td></tr>
+          <tr><td><strong>CPRMV</strong></td><td>Hvor reglene kommer fra, og hvordan de er avledet fra lovteksten</td><td>Regelverket</td><td>Vokabular for lenkede data, utkast 0.4.3, offentlig nederlandsk og EU-pilot</td></tr>
+          <tr><td><strong>RUML</strong></td><td>Den kjørbare regelen som et tre av vilkår, og resultatet av én kjøring</td><td>Regelen og kjøringen</td><td>JSON-format, versjon 1.0.0, utgitt av et tysk selskap</td></tr>
+          <tr><td><strong>Forklaringsmodellen</strong></td><td>Hva som ble vurdert og avgjort i én sak, med faktum, regel, KI og skjønn</td><td>Saken</td><td>Informasjonsmodell og API, prototype</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>Satt sammen kan de dekke hele veien: CPRMV forteller hvor regelen kommer fra, regelmotoren kjører den, og forklaringsmodellen knytter kjøringen til saken, opplysningene, den menneskelige vurderingen og vedtaket. Det forutsetter at hvert lag peker til det neste med stabile identifikatorer, og det er derfor pekerne våre er viktigere enn innholdet vi kunne ha kopiert.</p>
+
+      <h2>Forbehold om modenhet</h2>
+      <ul>
+        <li>CPRMV er et utkast som kan endres. Navnerommet i vokabularfilene har versjonsnummeret i adressen, for eksempel <code>…/cprmv/0.4.2#</code>, så en peker følger en bestemt versjon av vokabularet.</li>
+        <li>Mange egenskapstabeller i spesifikasjonen er tomme, og vi har sett små inkonsistenser. I vokabularfilen for 0.4.2 har for eksempel <code>Explanation</code> etiketten «TestCase».</li>
+        <li>Det finnes ingen metodemodul for norske kilder som Lovdata. De fleste kildemodulene er nederlandske eller rettet mot EU-kilder, mens andre er generelle, som DMN og OpenFisca.</li>
+        <li>Veikartet varsler eksempler på fullt sporbar lov, fra parlamentet til kjøring av formaliserte regler, i første kvartal 2027.</li>
+      </ul>
+
+      <h2>Forslag</h2>
+      <p>Ingen av forslagene er besluttet.</p>
+      <ol>
+        <li><strong>La pekeren til regelen kunne være en CPRMV-identifikator</strong>, både for regelsettet i <code>Regel</code> og eventuelt for den enkelte regelen en <code>Vurdering</code> anvendte. Det krever bare at feltene dokumenteres slik, ikke nye felt.</li>
+        <li><strong>Følge CPRMV fram mot versjon 0.4.6</strong>, og særlig eksemplene på sporbar lov, før vi binder oss til et bestemt navnerom.</li>
+        <li><strong>Holde regelforvaltningen utenfor forklaringsmodellen.</strong> En norsk tilpasning av CPRMV, med metoder for norske kilder, hører hjemme der regelverket forvaltes, ikke i forklaringen av den enkelte saken.</li>
+      </ol>
+      <p>Har du synspunkter, bruk «Gi tilbakemelding» nederst til høyre.</p>
+
+      <div class="callout">
+        <h3>Forbehold</h3>
+        <p>Oppsummeringen er vår og bygger på spesifikasjonen for CPRMV 0.4.3, <a href="https://github.com/open-regels/cprmv/blob/main/rdf/0.4.2/cprmv.ttl" target="_blank" rel="noopener">vokabularfilen for 0.4.2</a>, veikartet i prosjektets kodelager og det franske arkitekturvedtaket. Påstandene om spesifikasjonen er kontrollert mot den før publisering. Dette er ikke en anbefaling fra Digdir. Nettstedet er en prototype utviklet sammen med Claude Code.</p>
+        <p><strong>Kilder:</strong> <a href="https://cprmv.open-regels.nl/respec/" target="_blank" rel="noopener">CPRMV-spesifikasjonen</a> · <a href="https://github.com/open-regels/cprmv" target="_blank" rel="noopener">open-regels/cprmv på GitHub</a> · <a href="https://github.com/ShallowRed/regles.data.gouv.fr-frontend-poc/blob/main/contrat-interface/decisions/ADR-0005-cprmv.md" target="_blank" rel="noopener">Fransk arkitekturvedtak om CPRMV</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h3>Om nettstedet</h3>
+      <p style="font-size:var(--ds-body-sm-font-size); color:var(--ds-color-text-subtle); max-width:32ch; margin:0;">
+        Dokumentasjon for <a href="https://github.com/FinnurO/forklaringsmodell-api" target="_blank" rel="noopener">forklaringsmodell-api</a>:
+        en prototype for en felles informasjonsmodell som forklarer vedtak. Bygget med
+        <a href="https://designsystemet.no/" target="_blank" rel="noopener">designsystemet.no</a>.
+      </p>
+    </div>
+    <div>
+      <h3>Dokumentasjon</h3>
+      <ul>
+        <li><a href="../../modell/">Modell</a></li>
+        <li><a href="../../regler/">Forretningsregler</a></li>
+        <li><a href="../../eksempel/">Eksempel: piperehabilitering</a></li>
+        <li><a href="../../api/">API</a></li>
+        <li><a href="../../versjoner/">Versjoner</a></li>
+        <li><a href="../../artikler/">Artikler</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Relatert</h3>
+      <ul>
+        <li><a href="https://github.com/FinnurO/digital-rettsstat" target="_blank" rel="noopener">Rammeverk for digital rettsstat</a></li>
+        <li><a href="https://github.com/FinnurO/regel-ide" target="_blank" rel="noopener">Regel-IDE</a></li>
+        <li><a href="https://lovdata.no/lov/1967-02-10" target="_blank" rel="noopener">Forvaltningsloven (Lovdata)</a></li>
+        <li><a href="https://data.norge.no/" target="_blank" rel="noopener">Felles datakatalog</a></li>
+        <li><a href="https://sjekkliste-bygg.ft.dibk.no/" target="_blank" rel="noopener">DiBKs sjekkliste for bygg</a></li>
+      </ul>
+    </div>
+    <p class="fine">
+      Prototype og proof of concept — ikke en offisiell nettside for Digitaliseringsdirektoratet (Digdir), og ikke en produksjonsklar tjeneste. Eksemplene bruker fiktive adresser og saker, og er utledet fra offentlig tilgjengelig informasjon.
+      Kildekode på <a href="https://github.com/FinnurO/forklaringsmodell-api" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+    <p class="fine">
+      <strong>Utviklet sammen med Claude Code</strong> (Anthropic) — kode, tester og dokumentasjon. Innholdet er ikke fasitsjekket av jurister; behandle det som et utkast og meld gjerne fra via «Gi tilbakemelding».
+    </p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
