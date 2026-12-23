@@ -68,7 +68,7 @@ Valg:
 Kjør fra rotmappen i repoet. Det kreves Node 20 eller nyere, og ingenting må installeres.
 
 ```bash
-node visning/cli.mjs <fil|-> [--url <adresse>] [-f md|txt|html|dokument|json] [--sprak nb|nn] [--en-sprak] [-o fil]
+node visning/cli.mjs <fil|-> [--url <adresse>] [-f md|txt|html|dokument|json] [--sprak nb|nn] [--en-sprak] [--part] [-o fil]
 ```
 
 ```bash
@@ -86,6 +86,9 @@ curl -s http://localhost:5013/api/saker/<sakId>/forklaring | node visning/cli.mj
 
 # Nynorsk som hovedspråk, uten øvrige språkvarianter
 node visning/cli.mjs svar.json --sprak nn --en-sprak
+
+# Partsvisning: for den saken gjelder, som HTML-fil
+node visning/cli.mjs svar.json --part -f dokument -o til-parten.html
 ```
 
 | Flagg | Betydning |
@@ -95,6 +98,7 @@ node visning/cli.mjs svar.json --sprak nn --en-sprak
 | `-f`, `--format` | Utformat, se under. Standard er `md`. |
 | `--sprak <kode>` | Ønsket språk. Standard er `nb`. |
 | `--en-sprak` | Viser bare ønsket språk, ikke de øvrige variantene. |
+| `--part` | Lager partsvisningen i stedet for den fulle lesevisningen. Se [Partsvisning](#partsvisning). |
 | `-o`, `--ut <fil>` | Skriver til fil i stedet for skjerm. |
 | `-h`, `--help` | Viser bruk. |
 
@@ -123,7 +127,7 @@ Alle formater har de samme seksjonene: sammendrag, merknader, vedtak med virknin
 | `sprak` | Ønsket språk. |
 | `tittel` | Sakens tittel, eller `Vedtak: <utfall>` for vedtak-endepunktet. |
 | `sak` | `{ id, status, hendelse, opprettet, tjenesteReferanse }`. `null` for vedtak-endepunktet. |
-| `tall` | `{ vedtak, faktum, faktumLaast, vurderinger, vurderingerLaast, eskalerte, rotvurderinger }`. |
+| `tall` | `{ vedtak, faktum, faktumLaast, vurderinger, vurderingerLaast, eskalerte, anbefalingerVurdert, anbefalingerFulgt, avvikFraAnbefaling, rotvurderinger }`. |
 | `vedtak` | Liste. Hvert vedtak har `id`, `utfall`, `tidspunkt`, `automatiseringsgrad`, `logg` (`{ oppforinger, faktum, vurderinger, partsmedvirkninger }`) og `virkninger`. |
 | `vedtak[].virkninger` | `type`, `varighet`, `fastsettelsesmate`, `beskrivelse`, `lopendeVilkar`, `gyldigFra`, `gyldigTil`, `belop`, `vilkar`. |
 | `vurderinger` | Rotvurderingene som tre. Se nodefeltene under. |
@@ -139,14 +143,17 @@ Hver node i `vurderinger` har:
 | Felt | Innhold |
 |---|---|
 | `id`, `utfall`, `utfallTekst` | Id, rå enumverdi og lesbar etikett. |
-| `type` | Lesbar etikett for vurderingstypen (deterministisk regel, generativ KI eller skjønn). |
+| `type`, `typeKode` | Lesbar etikett og rå enumverdi for vurderingstypen (deterministisk regel, generativ KI, statistisk modell eller skjønn). |
 | `erKonklusjon` | `true` for `Oppfylt` og `IkkeOppfylt`, ellers `false` (regel 3.14). |
 | `eskalert`, `laast`, `konfidens` | Status. `konfidens` er `null` når den ikke er satt. |
+| `modellResultat`, `modellTerskel` | Resultatet fra en statistisk modell og terskelen det ble sammenlignet med (regel 3.19), ellers `null`. |
+| `forklaringsmetode` | Metoden som ga bidragene per faktum, for eksempel SHAP (regel 3.20), ellers `null`. |
+| `anbefaling` | For en skjønnsvurdering som tok stilling til en KI- eller modellanbefaling (regel 3.21): `{ id, fulgt, begrunnelse, type, utfall, modellResultat }`, ellers `null`. |
 | `beregningsspor` | Tekst fra svaret, eller `null`. |
 | `hovedhensyn`, `forkastedeUtfall` | Flerspråklig tekst: `{ tekst, sprak, andre }`, eller `null`. |
 | `vilkar` | Katalogvilkåret vurderingen gjelder: `{ navn, kode, kodeverk, tekst }`, eller `null`. |
 | `regel` | `{ teknologi, type, referanse }`, eller `null`. |
-| `faktum` | Faktumene vurderingen bygger på (samme felt som i `faktum`). |
+| `faktum` | Faktumene vurderingen bygger på (samme felt som i `faktum`, pluss `bidrag`). Har minst ett faktum bidrag, sorteres de etter absolutt bidrag, størst først. |
 | `hjemler` | `{ henvisning, type, eli }`. |
 | `siterer` | Vurderinger i andre saker som denne bygger på: `{ id, utfall, beregningsspor, annenSak }`. |
 | `barn` | Delvurderinger, med samme felt. |
@@ -164,6 +171,7 @@ Merknader regnes ut av strukturen alene, uten kunnskap om saken. Hver merknad ko
 | Saken har ikke noe vedtak: ingenting er frosset, og alle rader kan fortsatt endres. | info | Saksvisningen har ingen vedtak. |
 | N vurdering(er) og M faktum er ikke del av noen forklaringslogg, og er derfor ikke frosset. | info | Saksvisningen har vedtak, men ikke alle vurderinger og faktum er låst. |
 | N vurdering(er) er eskalert til manuell behandling. | info | Minst én vurdering er eskalert. |
+| Saksbehandler tok stilling til N KI-anbefaling(er): X fulgt, Y ikke fulgt (regel 3.21). | info | Minst én vurdering har `anbefalingVurderingId`. |
 | Vurderinger uten konklusjon: Uavklart (1), … | info | En vurdering i treet har et annet utfall enn `Oppfylt` eller `IkkeOppfylt`. Grupperes per utfall. |
 | N skjønnsvurdering(er) mangler hovedhensyn (regel 3.2). | advarsel | En vurdering av typen skjønn har ikke hovedhensyn. |
 | N vurdering(er) i andre saker er sitert, ett nivå ut (regel 3.11). | info | Svaret har `refererteVurderinger`. |
@@ -171,10 +179,36 @@ Merknader regnes ut av strukturen alene, uten kunnskap om saken. Hver merknad ko
 
 De to første gjelder bare saksvisningen. Vedtak-endepunktet er per definisjon frosset.
 
+## Partsvisning
+
+Den fulle lesevisningen er for forvaltningen: den viser alt som er registrert, også hva som er låst, eskaleringer, konfidens og regelteknologi. Partsvisningen er skrevet for den saken gjelder, av de samme dataene. Den følger det forarbeidene til ny forvaltningslov og personvernforordningen artikkel 12 legger vekt på, slik Sivilombudet gjengir dem: forklaringen skal vise tydelig hva som er automatisert, være kortfattet og lett forståelig, og si hva som var utslagsgivende.
+
+```js
+import { byggPartsvisning, partsMarkdown, partsHtml, vis } from './forklaring-visning.mjs';
+
+const pm = byggPartsvisning(svar, { sprak: 'nb' });
+const html = partsHtml(pm);            // eller vis(svar, 'html', { part: true })
+```
+
+| Seksjon | Innhold |
+|---|---|
+| Vedtaket | Utfall, tidspunkt, virkninger, og automatiseringsgraden i vanlige ord. |
+| Hva som ble gjort automatisk | Hvor mange vurderinger som ble gjort etter faste regler, med KI eller statistisk modell, sendt videre til saksbehandler, og gjort av saksbehandler. Hvor mange KI-anbefalinger som ble fulgt og ikke fulgt. |
+| Det som var utslagsgivende | Rotvurderinger med en konklusjon: vilkår, utfall, hvem som vurderte, begrunnelse (hovedhensyn eller beregningsspor), hjemmel og opplysningene som betydde mest. Delvilkår som ikke er oppfylt under et vilkår som ikke er oppfylt, merkes som avgjørende. En KI-anbefaling som en saksbehandler tok stilling til, vises under saksbehandlerens vurdering, med om den ble fulgt og hvorfor ikke. |
+| Dine innspill | Partsmedvirkning: forhåndsvarsel, kommentarer og innsynskrav. |
+| Opplysninger vi har brukt | Faktum med kilde. |
+| Hjemmel | Rettskildene vurderingene viser til. |
+
+Partsvisningen viser ikke id-er, låsing, eskalering som flagg, konfidens, modellresultat og terskel, navnet på forklaringsmetoden, regelteknologi eller merknader om datakvalitet. Bidrag per faktum vises bare som rekkefølge og retning («økte» eller «senket» modellens resultat), ikke som tall. Når saken har vedtak, tas bare det med som vedtakene bygger på (låste rader). Uten vedtak sier visningen at ingenting er avgjort ennå.
+
+En regelvurdering som er eskalert, regnes som «sendt til saksbehandler», ikke som vurdert av saksbehandler: det er bare en skjønnsvurdering som viser at et menneske faktisk har vurdert.
+
+Partsvisningen har egne funksjoner for format: `partsMarkdown`, `partsTekst`, `partsHtml` og `partsHtmlDokument`. `partsHtml` bruker de samme `fv-*`-klassene og `visningCss`.
+
 ## Designprinsipper
 
 - **Ingen saksspesifikk tekst.** Modulen kjenner ingen bestemt sak, regel eller kommune. Den samme koden viser alle saker.
-- **All tekst kommer fra svaret.** Modulen skriver selv bare etiketter for modellens egne enumer (for eksempel `IkkeOppfylt` som «Ikke oppfylt», og ukjente verdier vises uendret) og merknadene over.
+- **All tekst kommer fra svaret.** Modulen skriver selv bare etiketter for modellens egne enumer (for eksempel `IkkeOppfylt` som «Ikke oppfylt», og ukjente verdier vises uendret), merknadene over og de faste overskriftene og forklaringene i partsvisningen.
 - **HTML escapes.** All tekst fra svaret escapes i `tilHtml` og `tilHtmlDokument`.
 - **Ren funksjon.** Samme inn gir samme ut. Ingen DOM, ingen nettverk i modulen, ingen skjult tilstand og ingen avhengigheter. Nettverkskallet for `--url` ligger i `cli.mjs`.
 - **Tre steg som kan brukes hver for seg.** Normalisering, visningsmodell og format er adskilt, så et nytt format ikke trenger å vite noe om API-svaret.
@@ -191,7 +225,7 @@ npm test
 node --test test/*.test.mjs
 ```
 
-Det er 15 tester med `node:test`. De leser de innspilte svarene fra `site/eksempel/data` (via `index.json`) og dekker blant annet sak med og uten vedtak, vedtak-endepunktet, pakket mot rått svar, merknadene, språkvalg, escaping av HTML, manglende oppslag, treet bygget fra flat liste, format-bryteren og kommandolinjen. Ingenting må installeres.
+Det er 24 tester med `node:test`. De leser de innspilte svarene fra `site/eksempel/data` (via `index.json`) og dekker blant annet sak med og uten vedtak, vedtak-endepunktet, pakket mot rått svar, merknadene, språkvalg, escaping av HTML, manglende oppslag, treet bygget fra flat liste, format-bryteren og kommandolinjen, statistisk modell, bidrag per faktum, KI-anbefalinger og partsvisningen. Ingenting må installeres.
 
 CI kjører de samme testene i [`.github/workflows/visning-test.yml`](../.github/workflows/visning-test.yml) når `visning/**`, `site/assets/js/**` eller `site/eksempel/data/**` endres.
 

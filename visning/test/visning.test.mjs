@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { normaliser, byggVisning, tilMarkdown, tilTekst, tilHtml, tilHtmlDokument, vis } from '../../site/assets/js/forklaring-visning.mjs';
+import { normaliser, byggVisning, tilMarkdown, tilTekst, tilHtml, tilHtmlDokument, vis, byggPartsvisning, partsMarkdown, partsHtml, partsTekst } from '../../site/assets/js/forklaring-visning.mjs';
 
 // Fixturene er de innspilte svarene fra et ekte API-kall (se site/eksempel/data).
 const her = dirname(fileURLToPath(import.meta.url));
@@ -220,4 +220,83 @@ test('KI-anbefaling: fulgt eller ikke, med begrunnelse og telling (regel 3.21)',
   assert.match(md, /Begrunnelse for avvik: Modellen vekter gamle avvik for tungt\./);
   assert.ok(vm.merknader.some((m) => /1 KI-anbefaling\(er\): 0 fulgt, 1 ikke fulgt/.test(m.tekst)));
   assert.match(tilHtml(vm), /fulgte ikke anbefalingen/);
+});
+
+// --- Partsvisning -------------------------------------------------------------------------
+
+/** Sak B med en modellvurdering og en saksbehandler som ikke fulgte den, og et vedtak som fryser begge. */
+function sakMedKiOgVedtak() {
+  const a = kopi(sakA());
+  const r = a.response;
+  const rot = r.vurderingstre[0];
+  const ider = r.faktum.map((f) => f.faktumId);
+  const ki = { ...kopi(rot.delvurderinger[0]), vurderingId: 'ki1', type: 'StatistiskModell', utfall: 'IkkeOppfylt', modellResultat: 0.83, modellTerskel: 0.7, konfidens: null,
+    faktumIder: ider, forklaringsmetode: 'SHAP', faktumBidrag: [{ faktumId: ider[1], bidrag: 0.3 }, { faktumId: ider[2], bidrag: -0.1 }], delvurderinger: [], erLaast: true };
+  const menneske = { ...kopi(rot.delvurderinger[0]), vurderingId: 'm1', type: 'Skjonn', utfall: 'Oppfylt', erLaast: true, delvurderinger: [],
+    hovedhensyn: [{ spraakKode: 'nb', verdi: 'Avvikene er lukket.' }], anbefalingVurderingId: 'ki1', anbefalingFulgt: false,
+    avvikBegrunnelse: [{ spraakKode: 'nb', verdi: 'Modellen vekter gamle avvik for tungt.' }] };
+  rot.delvurderinger = [menneske, ki, ...rot.delvurderinger.slice(1)];
+  r.vurderinger.push(kopi(ki), kopi(menneske));
+  return a;
+}
+
+test('partsvisning: vedtak, automatisering og utslagsgivende, uten interne opplysninger', () => {
+  const pm = byggPartsvisning(sakA());
+  assert.equal(pm.avgjort, true);
+  assert.equal(pm.vedtak[0].automatisering, 'Vedtaket ble fattet automatisk. Ingen saksbehandler vurderte saken.');
+  assert.equal(pm.automatisering.automatisk, 4);
+  assert.equal(pm.utslagsgivende.length, 1);
+  assert.equal(pm.utslagsgivende[0].delvilkar.length, 3);
+  assert.equal(pm.utslagsgivende[0].delvilkar[0].tittel, null, 'gjentar ikke vilkårsnavnet');
+  const md = partsMarkdown(pm);
+  for (const intern of [/låst/i, /levende/i, /forklaringslogg/i, /eskalert/i, /konfidens/i, /Regel:/, /DiBK nasjonal sjekkliste \(/, /[0-9a-f]{8}-[0-9a-f]{4}/]) {
+    assert.doesNotMatch(md, intern, `partsvisningen skal ikke vise ${intern}`);
+  }
+  assert.match(md, /## Det som var utslagsgivende/);
+  assert.match(md, /## Opplysninger vi har brukt/);
+});
+
+test('partsvisning: KI-anbefaling vises under saksbehandlerens vurdering, med de viktigste opplysningene', () => {
+  const pm = byggPartsvisning(sakMedKiOgVedtak());
+  const rot = pm.utslagsgivende[0];
+  assert.ok(!rot.delvilkar.some((p) => p.hvem === 'KI eller statistisk modell'), 'anbefalingen vises ikke som eget punkt');
+  const menneske = rot.delvilkar.find((p) => p.ki);
+  assert.equal(menneske.ki.fulgt, false);
+  assert.equal(menneske.ki.begrunnelse, 'Modellen vekter gamle avvik for tungt.');
+  assert.equal(menneske.ki.viktigsteOpplysninger[0].retning, 'økte');
+  assert.equal(menneske.ki.viktigsteOpplysninger[1].retning, 'senket');
+  assert.equal(pm.automatisering.kiIkkeFulgt, 1);
+  const md = partsMarkdown(pm);
+  assert.match(md, /Saksbehandleren fulgte ikke anbefalingen\./);
+  assert.match(md, /Hvorfor anbefalingen ikke ble fulgt: Modellen vekter gamle avvik for tungt\./);
+  assert.match(md, /Opplysningene som betydde mest for modellen: .*økte modellens resultat/);
+  assert.doesNotMatch(md, /0\.83|SHAP|modellresultat/i, 'tall og metode er for forvaltningen, ikke parten');
+  assert.match(partsHtml(pm), /anbefalingen ble ikke fulgt/);
+  assert.doesNotMatch(partsTekst(pm), /\*\*/);
+});
+
+test('partsvisning: avgjørende delvilkår framheves når hovedvilkåret ikke er oppfylt', () => {
+  const x = kopi(sakA());
+  const rot = x.response.vurderingstre[0];
+  rot.utfall = 'IkkeOppfylt';
+  rot.delvurderinger[1].utfall = 'IkkeOppfylt';
+  const pm = byggPartsvisning(x);
+  assert.deepEqual(pm.utslagsgivende[0].delvilkar.map((p) => p.avgjorende), [false, true, false]);
+  assert.match(partsMarkdown(pm), /Ikke oppfylt\*\* \(avgjørende\)/);
+});
+
+test('partsvisning: sak uten vedtak sier at ingenting er avgjort, og eskalerte regler er «sendt videre»', () => {
+  const pm = byggPartsvisning(sakB());
+  assert.equal(pm.avgjort, false);
+  assert.equal(pm.automatisering.sendtVidere, 2);
+  assert.equal(pm.automatisering.saksbehandler, 0);
+  assert.match(partsMarkdown(pm), /Det er ikke fattet vedtak i saken ennå/);
+});
+
+test('vis med part: true og CLI --part gir partsvisningen', () => {
+  assert.match(vis(sakA(), 'md', { part: true }), /## Det som var utslagsgivende/);
+  assert.match(vis(sakA(), 'html', { part: true }), /class="fv fv-part"/);
+  const fil = join(data, indeks.find((x) => x.path === '/api/saker/{sakId}/forklaring' && x.group.startsWith('Sak A')).file);
+  const ut = execFileSync(process.execPath, [join(her, '..', 'cli.mjs'), fil, '--part'], { encoding: 'utf8' });
+  assert.match(ut, /## Hva som ble gjort automatisk/);
 });

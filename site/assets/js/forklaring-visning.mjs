@@ -11,6 +11,10 @@
  *   1. normaliser(json)        -> felles form, uansett hvilket endepunkt svaret kommer fra
  *   2. byggVisning(json, valg) -> visningsmodellen: lesbar struktur uten noe format
  *   3. tilMarkdown / tilTekst / tilHtml / tilHtmlDokument -> utdata
+ *
+ * I tillegg finnes en partsvisning (byggPartsvisning, partsMarkdown, partsTekst, partsHtml,
+ * partsHtmlDokument): samme data, men skrevet for den saken gjelder. Den skjuler interne
+ * opplysninger, viser tydelig hva som er automatisert og framhever det som var utslagsgivende.
  */
 
 export const VISNINGSVERSJON = 1;
@@ -166,6 +170,7 @@ export function byggVisning(input, valg = {}) {
     }
     return {
       id: n.vurderingId,
+      typeKode: n.type,
       type: etikett('vurderingstype', n.type),
       utfall: n.utfall,
       utfallTekst: etikett('utfall', n.utfall),
@@ -636,8 +641,287 @@ export function tilHtmlDokument(vm, valg = {}) {
 `;
 }
 
-/** Bekvemmelighet: JSON inn, ønsket format ut. */
+// ---------------------------------------------------------------------------------------------
+// Partsvisning
+// ---------------------------------------------------------------------------------------------
+
+const AUTOMATISERING_FOR_PART = {
+  Helautomatisert: 'Vedtaket ble fattet automatisk. Ingen saksbehandler vurderte saken.',
+  DelvisAutomatisert: 'Deler av saken ble vurdert automatisk, og en saksbehandler vurderte resten.',
+  Manuell: 'En saksbehandler vurderte saken.',
+};
+
+const AUTOMATISK = 'Automatisk';
+const KI_MODELL = 'KI eller statistisk modell';
+const SAKSBEHANDLER = 'Saksbehandler';
+const SENDT_VIDERE = 'Sendt til saksbehandler';
+
+/**
+ * Hvem som gjorde vurderingen, sett fra parten. En regelvurdering som er eskalert, ble ikke
+ * avgjort automatisk, men sendt videre til et menneske. Det sier ikke at et menneske har
+ * vurdert den ennå; det gjør bare en skjønnsvurdering.
+ */
+function hvemVurderte(n) {
+  if (n.typeKode === 'Skjonn') return SAKSBEHANDLER;
+  if (n.typeKode === 'GenerativKI' || n.typeKode === 'StatistiskModell') return KI_MODELL;
+  return n.eskalert ? SENDT_VIDERE : AUTOMATISK;
+}
+
+const HVORDAN_TEKST = {
+  [AUTOMATISK]: 'Vurdert automatisk etter faste regler',
+  [KI_MODELL]: 'Vurdert med KI eller en statistisk modell',
+  [SENDT_VIDERE]: 'Kunne ikke avgjøres automatisk, sendt til saksbehandler',
+  [SAKSBEHANDLER]: 'Vurdert av en saksbehandler',
+};
+
+/**
+ * Partsvisningen: hva ble bestemt, hvorfor, hva som var automatisert og hvilke opplysninger som
+ * betydde mest. Bygger på byggVisning og velger bort det som bare er for forvaltningen: id-er,
+ * låsing, eskaleringsflagg, regelteknologi, konfidens og modellresultat, kryss-sak-referanser
+ * og merknader om datakvalitet. Når saken har vedtak, brukes bare det vedtakene bygger på.
+ *
+ * @param {object} input svar fra et forklaring-endepunkt
+ * @param {{sprak?: string}} [valg]
+ */
+export function byggPartsvisning(input, valg = {}) {
+  const vm = byggVisning(input, valg);
+  const avgjort = vm.vedtak.length > 0;
+  const brukes = (n) => !avgjort || n.laast;
+
+  const alle = [];
+  const gaa = (n) => { alle.push(n); n.barn.forEach(gaa); };
+  vm.vurderinger.forEach(gaa);
+  const perId = Object.fromEntries(alle.map((n) => [n.id, n]));
+  const anbefalinger = new Set(alle.filter((n) => n.anbefaling).map((n) => n.anbefaling.id));
+
+  const opplysning = (f) => ({
+    verdi: f.verdi,
+    kilde: f.kilde ? f.kilde.navn : null,
+    retning: f.bidrag == null ? null : f.bidrag > 0 ? 'økte' : f.bidrag < 0 ? 'senket' : null,
+  });
+  const viktigste = (n) => {
+    const medBidrag = n.faktum.filter((f) => f.bidrag != null);
+    return (medBidrag.length ? medBidrag.slice(0, 3) : n.faktum).map(opplysning);
+  };
+
+  const kiStotte = (n) => {
+    if (!n.anbefaling) return null;
+    const ki = perId[n.anbefaling.id];
+    return {
+      anbefalte: n.anbefaling.utfall,
+      fulgt: n.anbefaling.fulgt,
+      begrunnelse: n.anbefaling.begrunnelse ? n.anbefaling.begrunnelse.tekst : null,
+      viktigsteOpplysninger: ki ? viktigste(ki) : [],
+      medBidrag: !!(ki && ki.faktum.some((f) => f.bidrag != null)),
+    };
+  };
+
+  const punkt = (n, forelder) => ({
+    // Delvurderinger av samme vilkår gjentar ikke vilkårsnavnet.
+    tittel: n.vilkar && !(forelder && forelder.vilkar && forelder.vilkar.navn === n.vilkar.navn) ? n.vilkar.navn : null,
+    utfall: n.utfallTekst,
+    utfallKode: n.utfall,
+    hvem: hvemVurderte(n),
+    hvordan: HVORDAN_TEKST[hvemVurderte(n)],
+    begrunnelse: (n.hovedhensyn && n.hovedhensyn.tekst) || n.beregningsspor || null,
+    hjemler: n.hjemler.map((h) => h.henvisning),
+    viktigsteOpplysninger: viktigste(n),
+    medBidrag: n.faktum.some((f) => f.bidrag != null),
+    avgjorende: !!(forelder && forelder.utfall === 'IkkeOppfylt' && n.utfall === 'IkkeOppfylt'),
+    ki: kiStotte(n),
+    delvilkar: n.barn.filter(brukes).filter((b) => !anbefalinger.has(b.id)).map((b) => punkt(b, n)),
+  });
+
+  // Utslagsgivende: rotvurderinger med en konklusjon, uten KI-anbefalinger som et menneske
+  // har tatt stilling til (de vises under den menneskelige vurderingen).
+  const utslagsgivende = vm.vurderinger
+    .filter(brukes)
+    .filter((n) => !anbefalinger.has(n.id))
+    .filter((n) => n.erKonklusjon)
+    .map((n) => punkt(n, null));
+
+  const brukte = alle.filter(brukes);
+  const telling = { [AUTOMATISK]: 0, [KI_MODELL]: 0, [SENDT_VIDERE]: 0, [SAKSBEHANDLER]: 0 };
+  brukte.forEach((n) => { telling[hvemVurderte(n)] += 1; });
+
+  const hjemler = [...new Set(brukte.flatMap((n) => n.hjemler.map((h) => h.henvisning)))];
+  const faktumIder = new Set(brukte.flatMap((n) => n.faktum.map((f) => f.id)));
+  const opplysninger = vm.faktum.filter((f) => !avgjort || faktumIder.has(f.id)).map(opplysning).map(({ verdi, kilde }) => ({ verdi, kilde }));
+
+  return {
+    versjon: VISNINGSVERSJON,
+    sprak: vm.sprak,
+    tittel: vm.tittel,
+    sak: vm.sak ? { status: vm.sak.status, hendelse: vm.sak.hendelse, opprettet: vm.sak.opprettet } : null,
+    avgjort,
+    vedtak: vm.vedtak.map((v) => ({
+      utfall: v.utfall,
+      tidspunkt: v.tidspunkt,
+      automatisering: AUTOMATISERING_FOR_PART[Object.keys(ETIKETTER.automatiseringsgrad).find((k) => ETIKETTER.automatiseringsgrad[k] === v.automatiseringsgrad)] || v.automatiseringsgrad,
+      virkninger: v.virkninger.map((x) => ({ type: x.type, varighet: x.varighet, beskrivelse: x.beskrivelse ? x.beskrivelse.tekst : '', detaljer: virkningslinjer(x) })),
+    })),
+    automatisering: {
+      automatisk: telling[AUTOMATISK],
+      kiModell: telling[KI_MODELL],
+      sendtVidere: telling[SENDT_VIDERE],
+      saksbehandler: telling[SAKSBEHANDLER],
+      kiFulgt: brukte.filter((n) => n.anbefaling && n.anbefaling.fulgt).length,
+      kiIkkeFulgt: brukte.filter((n) => n.anbefaling && !n.anbefaling.fulgt).length,
+    },
+    utslagsgivende,
+    opplysninger,
+    dineInnspill: vm.partsmedvirkninger.map((p) => ({ type: p.type, tidspunkt: p.tidspunkt, innhold: p.innhold })),
+    hjemler,
+  };
+}
+
+function automatiseringslinjer(a) {
+  const l = [];
+  if (a.automatisk) l.push(`${a.automatisk} vurdering(er) ble gjort automatisk etter faste regler.`);
+  if (a.kiModell) l.push(`${a.kiModell} vurdering(er) ble gjort med KI eller en statistisk modell.`);
+  if (a.sendtVidere) l.push(`${a.sendtVidere} vurdering(er) kunne ikke avgjøres automatisk og ble sendt til en saksbehandler.`);
+  if (a.saksbehandler) l.push(`${a.saksbehandler} vurdering(er) ble gjort av en saksbehandler.`);
+  if (a.kiFulgt || a.kiIkkeFulgt) l.push(`Saksbehandleren fulgte ${a.kiFulgt} og fulgte ikke ${a.kiIkkeFulgt} av anbefalingene fra KI eller modell.`);
+  return l;
+}
+
+const opplysningTekst = (o) => `${o.verdi}${o.kilde ? ` (kilde: ${o.kilde})` : ''}${o.retning ? ` — ${o.retning} modellens resultat` : ''}`;
+
+/** Partsvisning som Markdown. */
+export function partsMarkdown(pm) {
+  const o = [];
+  o.push(`# ${pm.tittel}`, '');
+  if (!pm.avgjort) o.push('Det er ikke fattet vedtak i saken ennå. Det som står under, kan fortsatt endre seg.', '');
+
+  pm.vedtak.forEach((v) => {
+    o.push(`## Vedtaket: ${v.utfall}`, '');
+    o.push(`Fattet ${dato(v.tidspunkt)}. ${v.automatisering}`, '');
+    v.virkninger.forEach((x) => o.push(`- **${x.type}** (${x.varighet.toLowerCase()}): ${x.beskrivelse}${x.detaljer.length ? ` — ${x.detaljer.join(', ')}` : ''}`));
+    if (v.virkninger.length) o.push('');
+  });
+
+  o.push('## Hva som ble gjort automatisk', '');
+  automatiseringslinjer(pm.automatisering).forEach((l) => o.push(`- ${l}`));
+  o.push('');
+
+  o.push('## Det som var utslagsgivende', '');
+  if (!pm.utslagsgivende.length) o.push('Ingen vurderinger har konkludert ennå.', '');
+  const skriv = (p, dyp) => {
+    const inn = '  '.repeat(dyp);
+    o.push(`${inn}- **${p.tittel ? `${p.tittel}: ` : ''}${p.utfall}**${p.avgjorende ? ' (avgjørende)' : ''} — ${p.hvordan.toLowerCase()}`);
+    if (p.begrunnelse) o.push(`${inn}  Begrunnelse: ${p.begrunnelse}`);
+    if (p.ki) {
+      o.push(`${inn}  KI eller en statistisk modell anbefalte «${p.ki.anbefalte}». Saksbehandleren ${p.ki.fulgt ? 'fulgte anbefalingen' : 'fulgte ikke anbefalingen'}.`);
+      if (p.ki.begrunnelse) o.push(`${inn}  Hvorfor anbefalingen ikke ble fulgt: ${p.ki.begrunnelse}`);
+      if (p.ki.viktigsteOpplysninger.length) o.push(`${inn}  ${p.ki.medBidrag ? 'Opplysningene som betydde mest for modellen' : 'Opplysninger modellen brukte'}: ${p.ki.viktigsteOpplysninger.map(opplysningTekst).join('; ')}`);
+    }
+    if (dyp === 0 && p.viktigsteOpplysninger.length) o.push(`${inn}  ${p.medBidrag ? 'Opplysningene som betydde mest' : 'Bygger på'}: ${p.viktigsteOpplysninger.map(opplysningTekst).join('; ')}`);
+    if (p.hjemler.length) o.push(`${inn}  Hjemmel: ${p.hjemler.join('; ')}`);
+    p.delvilkar.forEach((b) => skriv(b, dyp + 1));
+  };
+  pm.utslagsgivende.forEach((p) => skriv(p, 0));
+  o.push('');
+
+  if (pm.dineInnspill.length) {
+    o.push('## Dine innspill', '');
+    pm.dineInnspill.forEach((p) => o.push(`- ${p.type}${p.tidspunkt ? ` (${dato(p.tidspunkt)})` : ''}: ${p.innhold}`));
+    o.push('');
+  }
+
+  o.push('## Opplysninger vi har brukt', '');
+  if (!pm.opplysninger.length) o.push('Ingen.');
+  pm.opplysninger.forEach((x) => o.push(`- ${opplysningTekst(x)}`));
+  o.push('');
+
+  if (pm.hjemler.length) {
+    o.push('## Hjemmel', '');
+    pm.hjemler.forEach((h) => o.push(`- ${h}`));
+    o.push('');
+  }
+
+  return o.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+}
+
+/** Partsvisning som ren tekst. */
+export function partsTekst(pm) {
+  return partsMarkdown(pm).replace(/^#{1,3} /gm, '').replace(/\*\*(.+?)\*\*/g, '$1');
+}
+
+/** Partsvisning som HTML-fragment, med de samme `fv-*`-klassene som `tilHtml`. */
+export function partsHtml(pm) {
+  const pille = (txt, k = '') => `<span class="fv-pille${k ? ` fv-${k}` : ''}">${esc(txt)}</span>`;
+  const HVEM_PILLE = { [AUTOMATISK]: 'info', [KI_MODELL]: 'varsel', [SENDT_VIDERE]: 'varsel', [SAKSBEHANDLER]: '' };
+  const h = [];
+  h.push('<article class="fv fv-part">');
+  h.push(`<header class="fv-topp"><h2>${esc(pm.tittel)}</h2>`);
+  if (!pm.avgjort) h.push('<p class="fv-under">Det er ikke fattet vedtak i saken ennå. Det som står under, kan fortsatt endre seg.</p>');
+  h.push('</header>');
+
+  pm.vedtak.forEach((v) => {
+    h.push(`<section class="fv-seksjon"><h3>Vedtaket</h3><div class="fv-kort fv-rot"><p class="fv-hovedtekst"><strong>${esc(v.utfall)}</strong></p>`);
+    h.push(`<p class="fv-liten">Fattet ${esc(dato(v.tidspunkt))}. ${esc(v.automatisering)}</p>`);
+    v.virkninger.forEach((x) => h.push(`<p class="fv-virkning"><b>${esc(x.type)}</b> (${esc(x.varighet.toLowerCase())}): ${esc(x.beskrivelse)}${x.detaljer.length ? ` <span class="fv-liten">${esc(x.detaljer.join(', '))}</span>` : ''}</p>`));
+    h.push('</div></section>');
+  });
+
+  h.push('<section class="fv-seksjon"><h3>Hva som ble gjort automatisk</h3><ul class="fv-merknader">');
+  automatiseringslinjer(pm.automatisering).forEach((l) => h.push(`<li class="fv-merknad">${esc(l)}</li>`));
+  h.push('</ul></section>');
+
+  h.push('<section class="fv-seksjon"><h3>Det som var utslagsgivende</h3>');
+  if (!pm.utslagsgivende.length) h.push('<p class="fv-tom">Ingen vurderinger har konkludert ennå.</p>');
+  const liste = (rader) => `<ul>${rader.map((x) => `<li>${esc(opplysningTekst(x))}</li>`).join('')}</ul>`;
+  const kort = (p, rot) => {
+    let x = `<div class="fv-kort${rot ? ' fv-rot' : ''}"><div class="fv-hode">${pille(p.utfall, PILL[p.utfallKode] || 'varsel')}${pille(p.hvordan, HVEM_PILLE[p.hvem])}${p.avgjorende ? pille('avgjørende', 'bad') : ''}</div>`;
+    if (p.tittel) x += `<p class="fv-hovedtekst"><strong>${esc(p.tittel)}</strong></p>`;
+    if (p.begrunnelse) x += `<p class="fv-hovedtekst">${esc(p.begrunnelse)}</p>`;
+    if (p.ki) {
+      x += `<p class="fv-hovedtekst">${pille(p.ki.fulgt ? 'anbefalingen ble fulgt' : 'anbefalingen ble ikke fulgt', p.ki.fulgt ? 'info' : 'varsel')} KI eller en statistisk modell anbefalte «${esc(p.ki.anbefalte)}».</p>`;
+      if (p.ki.begrunnelse) x += `<p class="fv-hovedtekst"><b>Hvorfor anbefalingen ikke ble fulgt:</b> ${esc(p.ki.begrunnelse)}</p>`;
+      if (p.ki.viktigsteOpplysninger.length) x += `<div class="fv-refs"><b>${p.ki.medBidrag ? 'betydde mest for modellen' : 'modellen brukte'}</b>${liste(p.ki.viktigsteOpplysninger)}</div>`;
+    }
+    if (rot && p.viktigsteOpplysninger.length) x += `<div class="fv-refs"><b>${p.medBidrag ? 'betydde mest' : 'bygger på'}</b>${liste(p.viktigsteOpplysninger)}</div>`;
+    if (p.hjemler.length) x += `<div class="fv-refs"><b>hjemmel</b>${esc(p.hjemler.join('; '))}</div>`;
+    x += '</div>';
+    if (p.delvilkar.length) x += `<div class="fv-barn">${p.delvilkar.map((b) => kort(b, false)).join('')}</div>`;
+    return x;
+  };
+  h.push(`<div class="fv-tre">${pm.utslagsgivende.map((p) => kort(p, true)).join('')}</div></section>`);
+
+  if (pm.dineInnspill.length) {
+    h.push('<section class="fv-seksjon"><h3>Dine innspill</h3><ul>');
+    pm.dineInnspill.forEach((p) => h.push(`<li>${esc(p.type)}${p.tidspunkt ? ` (${esc(dato(p.tidspunkt))})` : ''}: ${esc(p.innhold)}</li>`));
+    h.push('</ul></section>');
+  }
+
+  h.push(`<section class="fv-seksjon"><h3>Opplysninger vi har brukt</h3>${pm.opplysninger.length ? liste(pm.opplysninger) : '<p class="fv-tom">Ingen.</p>'}</section>`);
+  if (pm.hjemler.length) h.push(`<section class="fv-seksjon"><h3>Hjemmel</h3><ul>${pm.hjemler.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`);
+  h.push('</article>');
+  return h.join('\n');
+}
+
+/** Frittstående HTML-dokument med partsvisningen. */
+export function partsHtmlDokument(pm) {
+  return `<!doctype html>
+<html lang="${esc(pm.sprak)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(pm.tittel)}</title><style>body{margin:0;padding:1.5rem 1rem;font-family:system-ui,sans-serif;background:#fff;color:#1b1d1f}${visningCss}</style></head>
+<body>${partsHtml(pm)}</body></html>
+`;
+}
+
+/** Bekvemmelighet: JSON inn, ønsket format ut. Med `{ part: true }` lages partsvisningen. */
 export function vis(input, format = 'md', valg = {}) {
+  if (valg.part) {
+    const pm = byggPartsvisning(input, valg);
+    switch (format) {
+      case 'md': case 'markdown': return partsMarkdown(pm);
+      case 'txt': case 'tekst': return partsTekst(pm);
+      case 'html': return partsHtml(pm);
+      case 'dokument': case 'htmldoc': return partsHtmlDokument(pm);
+      case 'json': case 'visning': return JSON.stringify(pm, null, 2) + '\n';
+      default: throw new Error(`Ukjent format «${format}». Bruk md, txt, html, dokument eller json.`);
+    }
+  }
   const vm = byggVisning(input, valg);
   switch (format) {
     case 'md': case 'markdown': return tilMarkdown(vm, valg);
