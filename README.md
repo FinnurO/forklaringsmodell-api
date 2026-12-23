@@ -60,7 +60,7 @@ erDiagram
 
 ## Forretningsregler (utvalg)
 
-Alle 18 regler er beskrevet i spesifikasjonen (og forklart på [nettstedet](https://finnuro.github.io/forklaringsmodell-api/regler/)); de viktigste prinsippene:
+Alle 21 regler er beskrevet i spesifikasjonen (og forklart på [nettstedet](https://finnuro.github.io/forklaringsmodell-api/regler/)); de viktigste prinsippene:
 
 - **Append-only etter frysing** — ingen `PUT`/`DELETE` på `Vedtak`, `Forklaringslogg` eller `Vedtaksvirkning`. Alt som refereres i en frosset forklaringslogg blir skrivebeskyttet.
 - **Skjønn må forklares** — `Hovedhensyn` er obligatorisk når `Vurdering.Type == Skjonn`.
@@ -69,6 +69,7 @@ Alle 18 regler er beskrevet i spesifikasjonen (og forklart på [nettstedet](http
 - **Referansedata (`Regel`, `Vilkar`) er append-only** når de er tatt i bruk — nye versjoner opprettes som nye rader.
 - **Hele beslutningstreet kan gjengis** — en `Vurdering` kan ha delvurderinger i samme sak (`ForelderVurderingId`) og merkes med hvilket katalogvilkår den gjelder (`VilkarId`). Modellen foreskriver ingen fast nedbryting; den gjengir det kallende systemet faktisk gjorde.
 - **Forklaringstekster er flerspråklige** (bokmål, nynorsk og flere) via `FlerspraakligTekst`/`TekstVariant`, uten skjemaendring per nytt språk.
+- **KI kan kontrolleres i ettertid** — statistiske modeller har eget modellresultat og egne eskaleringsregler, adskilt fra konfidens; en vurdering kan oppgi bidrag per faktum med forklaringsmetode; og en skjønnsvurdering registrerer om en KI-anbefaling ble fulgt, med begrunnelse når den ikke ble det (regel 3.19–3.21).
 
 ## Arkitektur
 

@@ -78,6 +78,9 @@
       <div class="nums">
         <a href="#regel-3" data-anchor="regel-3" aria-label="Regel 3">3</a>
         <a href="#regel-5" data-anchor="regel-5" aria-label="Regel 5">5</a>
+        <a href="#regel-19" data-anchor="regel-19" aria-label="Regel 19">19</a>
+        <a href="#regel-20" data-anchor="regel-20" aria-label="Regel 20">20</a>
+        <a href="#regel-21" data-anchor="regel-21" aria-label="Regel 21">21</a>
       </div>
       <a href="#hjemler" data-anchor="hjemler">Hjemler og referanser</a>
       <div class="nums">
@@ -104,10 +107,10 @@
 
       <section id="oversikt">
         <span class="section-num">Oversikt</span>
-        <h2>Seks temaer, atten regler</h2>
+        <h2>Seks temaer, tjueen regler</h2>
         <p class="intro">Reglene henger tett sammen. Noen sikrer at en forklaring ikke kan endres i ettertid, noen at den faktisk forklarer noe, og noen at den peker på riktig hjemmel.</p>
         <div class="fact-row">
-          <div class="fact"><span class="big">18</span><span class="lbl">forretningsregler i spesifikasjonens punkt 3</span></div>
+          <div class="fact"><span class="big">21</span><span class="lbl">forretningsregler i spesifikasjonens punkt 3</span></div>
           <div class="fact"><span class="big">Append-only</span><span class="lbl">etter frysing: vedtaket har kun GET og POST, PUT/DELETE gir 405</span></div>
           <div class="fact"><span class="big">Serverberegnet</span><span class="lbl">automatiseringsgrad — klienten kan ikke sette den selv</span></div>
           <div class="fact"><span class="big">0,7</span><span class="lbl">standard konfidensterskel, i konfigurasjon og ikke hardkodet i vurderingen</span></div>
@@ -191,15 +194,15 @@
       </section>
 
       <section id="automatisering">
-        <span class="section-num">Tema 3 · regel 3 og 5</span>
+        <span class="section-num">Tema 3 · regel 3, 5, 19, 20 og 21</span>
         <h2>Automatisering og KI</h2>
-        <p class="intro">Hvor automatisk et vedtak var, og hvor sikker en KI-vurdering var, er opplysninger som ikke skal kunne pyntes på av klienten.</p>
+        <p class="intro">Hvor automatisk et vedtak var, og hvor sikker en KI-vurdering var, er opplysninger som ikke skal kunne pyntes på av klienten. Fra v1.9.0 skilles statistiske modeller fra generativ KI, og det registreres om saksbehandleren fulgte anbefalingen.</p>
 
         <div class="rule-card" id="regel-3">
           <span class="n">3</span>
           <div>
             <h3>Konfidens er domenevalidert</h3>
-            <p><strong>Regelen.</strong> Konfidens skal ligge mellom 0 og 1 og hører til KI-vurderinger. Terskelen for å eskalere til et menneske er ikke en konstant i koden, men leses fra konfigurasjon per regel.</p>
+            <p><strong>Regelen.</strong> Konfidens skal ligge mellom 0 og 1 og hører bare til generativ KI. En statistisk modells resultat er ikke en konfidens (regel 19). Terskelen for å eskalere til et menneske er ikke en konstant i koden, men leses fra konfigurasjon per regel.</p>
             <p class="why"><strong>Hvorfor:</strong> Terskelen er en forvaltningsbeslutning, og må kunne justeres uten kodeendring.<br><strong>Håndheves:</strong> <code>OpprettVurderingDtoValidator</code> avviser konfidens utenfor 0–1, og avviser konfidens på alt annet enn <code>GenerativKI</code> (<code>VurderingValidatorTests</code>). <code>VurderingService</code> setter <code>Eskalert</code> automatisk når en KI-vurdering ligger under terskelen. Terskelen kommer fra <code>KonfidensTerskelOptions</code> (seksjonen «KonfidensTerskler»: en standardverdi på 0,7 og eventuelle overstyringer per regel-ID).</p>
           </div>
         </div>
@@ -212,6 +215,34 @@
             <p class="why"><strong>Hvorfor:</strong> Påstanden «helautomatisert» skal kunne etterprøves mot vurderingene bak.<br><strong>Håndheves:</strong> Opprett-vedtak-forespørselen har ikke noe felt for graden; <code>VedtakService.BeregnAutomatiseringsGrad</code> regner den ut. En vurdering telles som manuell hvis den er skjønn <em>eller</em> eskalert. Ingen manuelle gir «Helautomatisert», alle manuelle (eller ingen vurderinger) gir «Manuell», ellers «DelvisAutomatisert» (<code>VedtakServiceTests</code>).</p>
           </div>
         </div>
+
+        <div class="rule-card" id="regel-19">
+          <span class="n">19</span>
+          <div>
+            <h3>En statistisk modell har eget resultat og egne eskaleringsregler</h3>
+            <p><strong>Regelen.</strong> Vurderingstypen <code>StatistiskModell</code> brukes for maskinlæring og andre statistiske modeller, for eksempel en risikoskår. Resultatet lagres i <code>ModellResultat</code>, og terskelen det ble sammenlignet med i <code>ModellTerskel</code>. Konfidens kan ikke settes. Vurderingen eskaleres automatisk når resultatet ligger nærmere terskelen enn en konfigurert margin.</p>
+            <p class="why"><strong>Hvorfor:</strong> En risikoskår sier noe om saken, ikke om hvor sikker modellen er. Blir den lagret som konfidens, vil en lav risiko feilaktig utløse eskalering, og en høy risiko se ut som stor sikkerhet.<br><strong>Håndheves:</strong> <code>OpprettVurderingDtoValidator</code> krever <code>ModellResultat</code> for <code>StatistiskModell</code>, og avviser modellresultat og terskel på andre typer og konfidens på alt annet enn <code>GenerativKI</code>. <code>VurderingService</code> setter <code>Eskalert</code> når |resultat − terskel| er mindre enn marginen fra <code>ModellEskaleringOptions</code> (seksjonen «ModellEskalering»: <code>Margin</code> 0,05 i <code>appsettings.json</code>, overstyring per regel-ID). Uten terskel eller med margin 0 eskaleres ingenting automatisk (<code>StatistiskModellTests</code>, <code>KiKontrollScenarioTests</code>).</p>
+          </div>
+        </div>
+
+        <div class="rule-card" id="regel-20">
+          <span class="n">20</span>
+          <div>
+            <h3>Bidrag per faktum, med metoden som ga det</h3>
+            <p><strong>Regelen.</strong> En vurdering kan oppgi hvor mye hvert faktum bidro til resultatet (<code>FaktumBidrag</code>), og hvilken forklaringsmetode som ga tallene (<code>Forklaringsmetode</code>, for eksempel SHAP). Bidrag kan bare gis for faktum vurderingen bygger på, ett per faktum. Bidraget fryses sammen med koblingen mellom vurderingen og faktumet.</p>
+            <p class="why"><strong>Hvorfor:</strong> En part og en kontrollinstans må kunne se hvilke opplysninger som trakk resultatet i hvilken retning. Vi lagrer forklaringen for denne saken, ikke modellen.<br><strong>Håndheves:</strong> <code>OpprettVurderingDtoValidator</code> avviser bidrag for faktum som ikke er i <code>FaktumIder</code>, samme faktum to ganger, bidrag uten metode og metode uten bidrag (<code>FaktumBidragTests</code>). Bidraget lagres som <code>VurderingFaktum.Bidrag</code> og vises i lesevisningen sortert etter størrelse. Tallenes riktighet kontrolleres ikke.</p>
+          </div>
+        </div>
+
+        <div class="rule-card" id="regel-21">
+          <span class="n">21</span>
+          <div>
+            <h3>Om en KI-anbefaling ble fulgt, og hvorfor ikke</h3>
+            <p><strong>Regelen.</strong> En skjønnsvurdering kan peke til KI- eller modellvurderingen i samme sak som saksbehandleren tok stilling til (<code>AnbefalingVurderingId</code>), og si om anbefalingen ble fulgt (<code>AnbefalingFulgt</code>). Ble den ikke fulgt, er en flerspråklig begrunnelse påkrevd (<code>AvvikBegrunnelse</code>). Et vedtak som fryser vurderingen, må også fryse anbefalingen. Sak-forklaringen teller anbefalinger og avvik.</p>
+            <p class="why"><strong>Hvorfor:</strong> Kontroll med KI forutsetter at det er synlig når mennesket faktisk overprøvde maskinen, og hvorfor. Tellingen gir forvaltningens egne rutiner data, men erstatter dem ikke.<br><strong>Håndheves:</strong> <code>OpprettVurderingDtoValidator</code> krever at feltene settes sammen, bare på <code>Skjonn</code>, og begrunnelse når anbefalingen ikke ble fulgt (<code>KiAnbefalingValidatorTests</code>). <code>VurderingService</code> gir 404 hvis anbefalingen ikke finnes eller er i en annen sak, og 400 hvis den ikke er <code>GenerativKI</code> eller <code>StatistiskModell</code>. <code>VedtakService</code> gir 400 hvis anbefalingen ikke fryses sammen med vurderingen. <code>ForklaringService</code> teller i <code>oppsummering</code> (<code>KiKontrollScenarioTests</code>).</p>
+          </div>
+        </div>
+
       </section>
 
       <section id="hjemler">

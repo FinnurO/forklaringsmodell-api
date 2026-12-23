@@ -110,14 +110,17 @@
       <h3>1. Modellen kjenner bare generativ KI</h3>
       <p>Uttalelsen handler om maskinlæring og statistiske modeller, og vurderer ikke generativ KI som egen kategori. Forklaringsmodellen har tre vurderingstyper: deterministisk regel, generativ KI og skjønn. En risikoscore fra en maskinlæringsmodell må i dag registreres som generativ KI, og den eneste plassen for et tall er <code>Konfidens</code>, som bare er tillatt for den typen.</p>
       <p>En risikoscore er ikke en konfidens. Den er selve resultatet. Med dagens regel blir en vurdering eskalert når konfidensen er under terskelen, så en lav risikoscore lagt inn som konfidens ville blitt sendt til manuell behandling. Det er det motsatte av det som er meningen.</p>
+      <p><span class="pill ok">Løst i v1.9.0</span> Vurderingstypen <code>StatistiskModell</code> har eget <code>ModellResultat</code> og <code>ModellTerskel</code>, og eskaleres når resultatet ligger nær terskelen, ikke etter konfidens (<a href="../../regler/#regel-19">regel 19</a>). Beskrivelsen over gjelder versjon 1.8.0.</p>
 
       <h3>2. Modellen viser hvilke opplysninger, ikke hvor mye de betydde</h3>
       <p>Koblingen mellom en vurdering og faktumene den bygger på har ingen vekt. Ombudet mener forvaltningen noen ganger må kunne se hvilke opplysninger som påvirket det konkrete resultatet. Skatteetaten bruker Shapley-verdier, en metode som viser hvor mye hver opplysning betydde for en prediksjon. Ombudet sier at slike verdier ikke alltid er påkrevd. Til parten bør forklaringen ifølge forarbeidene omfatte hvordan opplysningene er vektlagt, og hva som var utslagsgivende.</p>
       <p>I dag kan dette bare skrives som tekst i <code>Beregningsspor</code>, som lesevisningen ikke kan tolke eller vise strukturert.</p>
+      <p><span class="pill ok">Løst i v1.9.0</span> En vurdering kan oppgi bidrag per faktum, med forklaringsmetoden, og lesevisningen viser dem sortert etter størrelse (<a href="../../regler/#regel-20">regel 20</a>).</p>
 
       <h3>3. Modellen viser ikke om den menneskelige kontrollen var reell</h3>
       <p>Vi registrerer at en vurdering ble eskalert og at et menneske utøvde skjønn. Vi registrerer ikke hva saksbehandleren gjorde med KI-anbefalingen: om den ble fulgt, overstyrt eller ikke brukt, og hvorfor. <code>AutomatiseringsGrad</code> teller vurderingstyper og sier ingenting om dette.</p>
       <p>Ombudet mener forvaltningen må ha rutiner som sikrer at kontrollmulighetene faktisk brukes. Slike rutiner trenger data. Blir anbefalingene nesten alltid fulgt, kan det være et tegn på automatiseringsbias, men det kan bare oppdages hvis avvik registreres. I dag kan en skjønnsvurdering ha KI-vurderingen som delvurdering og beskrive et avvik som fritekst i <code>ForkastedeUtfall</code>, men det kan ikke telles.</p>
+      <p><span class="pill ok">Løst i v1.9.0</span> En skjønnsvurdering kan peke til anbefalingen den tok stilling til, si om den ble fulgt og begrunne avvik. Sak-forklaringen teller avvikene (<a href="../../regler/#regel-21">regel 21</a>). Om anbefalingen ikke ble brukt i det hele tatt, registreres fortsatt ikke.</p>
 
       <h3>4. Utplukk til kontroll er ikke et vedtak</h3>
       <p>Utvelgelse til kontroll er et hovedtema i uttalelsen. Når KI får vesentlig betydning for utvelgelsen, skjerpes kravet om at den kan etterprøves. Forklaringsmodellen er bygget rundt vedtak, men en sak kan finnes uten vedtak, og utløsende hendelse kan være <code>Kontroll</code>. Utplukket kan derfor registreres som den første vurderingen i kontrollsaken, med modellversjon, resultat og opplysninger.</p>
@@ -125,6 +128,7 @@
 
       <h3>5. Lesevisningen er ikke en forklaring til parten</h3>
       <p>Lesevisningen viser alt som er registrert, også interne opplysninger som om en rad er låst. Ifølge forarbeidene, slik uttalelsen gjengir dem, skal forklaringen til den saken gjelder tilpasses avgjørelsens betydning og vise tydelig hvilke deler som er automatisert. Personvernforordningen artikkel 12 krever at informasjonen er kortfattet og lett forståelig. Det gjør ikke lesevisningen i dag.</p>
+      <p><span class="pill ok">Løst i v1.9.0</span> Lesevisningen har fått en partsvisning som skjuler interne opplysninger og viser hva som ble automatisert. Se <a href="../../eksempel/#sak-c">Sak C på eksempelsiden</a>.</p>
 
       <h3>6. Usaklige hensyn kan skjule seg i opplysningene</h3>
       <p>Ombudet peker på at bruk av opplysninger som virker som stedfortreder for et diskrimineringsgrunnlag kan reise spørsmål etter likestillings- og diskrimineringsloven § 6, selv om grunnlaget ikke selv er en opplysning i modellen. Forklaringsmodellen viser hvilke opplysninger hver vurdering bygget på, så slike mønstre kan undersøkes i ettertid på tvers av saker. Den markerer ikke slike opplysninger, og vi foreslår ingen endring her nå.</p>
@@ -141,13 +145,13 @@
       </ul>
 
       <h2>Forslag til endringer i modellen og API-et</h2>
-      <p>Ingen av forslagene er besluttet. Alle kan legges til uten å bryte dagens API.</p>
+      <p>Forslag 1–4 er gjennomført i <a href="../../versjoner/#v1-9-0">v1.9.0</a>, uten å bryte API-et. Forslag 5 er fortsatt åpent.</p>
       <ol>
-        <li><strong>En egen vurderingstype for statistiske modeller og maskinlæring</strong>, med et eget felt for modellens resultat, atskilt fra <code>Konfidens</code>, og egne regler for når slike vurderinger eskaleres.</li>
-        <li><strong>Et valgfritt bidrag per faktum i en vurdering</strong>, med hvilken forklaringsmetode som ga det, og visning av det i lesevisningen. Det følger prinsippet om referanse i stedet for kopi: vi lagrer resultatet av forklaringen for denne saken, ikke modellen.</li>
-        <li><strong>Registrering av om en KI-anbefaling ble fulgt</strong>, med begrunnelse når den ikke ble det, og en telling av avvik i sak-forklaringen. Modellen gir da data til forvaltningens rutiner, men erstatter dem ikke.</li>
-        <li><strong>En partsvisning i lesevisningen</strong>, laget av de samme dataene, som skjuler interne opplysninger, viser tydelig hva som er automatisert og framhever det som var utslagsgivende.</li>
-        <li><strong>En avklaring av om utplukk til kontroll hører hjemme i modellen</strong>, og i så fall hvordan, uten at modellen blir en prosessmotor.</li>
+        <li><span class="pill ok">Gjennomført i v1.9.0</span> <strong>En egen vurderingstype for statistiske modeller og maskinlæring</strong>, med et eget felt for modellens resultat, atskilt fra <code>Konfidens</code>, og egne regler for når slike vurderinger eskaleres. Se <a href="../../regler/#regel-19">regel 19</a>.</li>
+        <li><span class="pill ok">Gjennomført i v1.9.0</span> <strong>Et valgfritt bidrag per faktum i en vurdering</strong>, med hvilken forklaringsmetode som ga det, og visning av det i lesevisningen. Det følger prinsippet om referanse i stedet for kopi: vi lagrer resultatet av forklaringen for denne saken, ikke modellen. Se <a href="../../regler/#regel-20">regel 20</a>.</li>
+        <li><span class="pill ok">Gjennomført i v1.9.0</span> <strong>Registrering av om en KI-anbefaling ble fulgt</strong>, med begrunnelse når den ikke ble det, og en telling av avvik i sak-forklaringen. Modellen gir da data til forvaltningens rutiner, men erstatter dem ikke. Se <a href="../../regler/#regel-21">regel 21</a>.</li>
+        <li><span class="pill ok">Gjennomført i v1.9.0</span> <strong>En partsvisning i lesevisningen</strong>, laget av de samme dataene, som skjuler interne opplysninger, viser tydelig hva som er automatisert og framhever det som var utslagsgivende. Se <a href="../../eksempel/#sak-c">Sak C på eksempelsiden</a>.</li>
+        <li><span class="pill">Åpent</span> <strong>En avklaring av om utplukk til kontroll hører hjemme i modellen</strong>, og i så fall hvordan, uten at modellen blir en prosessmotor.</li>
       </ol>
       <p>Nettstedet viser i dag til begrunnelsesplikten i forvaltningsloven § 25. Uttalelsen viser til ny forvaltningslov § 12 for forklaring av automatiserte avgjørelser. Henvisningene bør gjennomgås når det er klart når den nye loven trer i kraft.</p>
 

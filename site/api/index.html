@@ -175,7 +175,7 @@ dotnet run --project src/Forklaringsmodell.Api</code></pre>
               <tr><td>Regel</td><td><code>teknologi</code> påkrevd, og minst én <code>rettskildeIder</code>.</td></tr>
               <tr><td>Vilkår</td><td><code>navn</code> påkrevd. Minst én <code>rettskildeIder</code> når <code>grunnlagstype</code> er <code>Rettslig</code>.</td></tr>
               <tr><td>Faktum</td><td><code>kildeId</code> og <code>verdi</code> påkrevd (transformer: <code>verdi</code>).</td></tr>
-              <tr><td>Vurdering</td><td><code>regelId</code> påkrevd. <code>hovedhensyn</code> er påkrevd når <code>type</code> er <code>Skjonn</code>. <code>konfidens</code> skal være mellom 0 og 1 og kan bare settes når <code>type</code> er <code>GenerativKI</code>.</td></tr>
+              <tr><td>Vurdering</td><td><code>regelId</code> påkrevd. <code>hovedhensyn</code> er påkrevd når <code>type</code> er <code>Skjonn</code>. <code>konfidens</code> skal være mellom 0 og 1 og kan bare settes når <code>type</code> er <code>GenerativKI</code>. <code>modellResultat</code> er påkrevd og bare tillatt for <code>StatistiskModell</code>, sammen med valgfri <code>modellTerskel</code>. <code>faktumBidrag</code> må gjelde faktum i <code>faktumIder</code> og krever <code>forklaringsmetode</code>. <code>anbefalingVurderingId</code> og <code>anbefalingFulgt</code> settes sammen og bare på <code>Skjonn</code>; <code>avvikBegrunnelse</code> er påkrevd når anbefalingen ikke ble fulgt.</td></tr>
               <tr><td>Partsmedvirkning</td><td><code>innhold</code> påkrevd.</td></tr>
               <tr><td>Saksrelasjon</td><td><code>relatertSakId</code> påkrevd.</td></tr>
               <tr><td>Vedtak</td><td><code>utfall</code> påkrevd. Hver virkning trenger <code>beskrivelse</code>; <code>gyldigTil</code> må være utelatt ved <code>varighet: "Varig"</code>; <code>rapporteringsFrekvens</code> kan bare settes ved <code>type: "Plikt"</code>.</td></tr>
@@ -491,7 +491,7 @@ dotnet run --project src/Forklaringsmodell.Api</code></pre>
             <thead><tr><th scope="col">Felt</th><th scope="col">Innhold</th></tr></thead>
             <tbody>
               <tr><td><code>sak</code></td><td>Selve saksmappen.</td></tr>
-              <tr><td><code>oppsummering</code></td><td>Tellere: <code>harVedtak</code>, <code>antallVedtak</code>, <code>antallFaktum</code>, <code>antallVurderinger</code> og <code>antallEskalerteVurderinger</code>.</td></tr>
+              <tr><td><code>oppsummering</code></td><td>Tellere: <code>harVedtak</code>, <code>antallVedtak</code>, <code>antallFaktum</code>, <code>antallVurderinger</code>, <code>antallEskalerteVurderinger</code>, <code>antallAnbefalingerVurdert</code>, <code>antallAnbefalingerFulgt</code> og <code>antallAvvikFraAnbefaling</code>.</td></tr>
               <tr><td><code>relasjoner</code></td><td>Saksrelasjonene.</td></tr>
               <tr><td><code>faktum</code></td><td>Alle faktum i saken.</td></tr>
               <tr><td><code>vurderinger</code></td><td>Alle vurderinger i saken, flatt.</td></tr>
@@ -591,6 +591,7 @@ curl -s http://localhost:5013/api/saker/&lt;sakId&gt;/forklaring | node visning/
           <li>Er <code>type</code> <code>GenerativKI</code> og <code>konfidens</code> satt, og <code>konfidens</code> er <strong>lavere enn</strong> terskelen, settes <code>eskalert</code> til <code>true</code> av serveren. En konfidens lik terskelen eskalerer ikke.</li>
           <li>Setter klienten selv <code>eskalert: true</code>, beholdes det. Serveren kan bare skru eskalering på, aldri av.</li>
           <li>For andre vurderingstyper brukes terskelen ikke, og <code>konfidens</code> avvises med 400 hvis den er satt.</li>
+          <li>For <code>StatistiskModell</code> brukes i stedet seksjonen <code>ModellEskalering</code> (<code>ModellEskaleringOptions</code>): <code>Margin</code> (0,05 i <code>appsettings.json</code>, 0 i koden, som slår automatikken av) og <code>PerRegel</code>. Serveren setter <code>eskalert</code> når |<code>modellResultat</code> − <code>modellTerskel</code>| er mindre enn marginen (regel 3.19).</li>
         </ul>
         <span class="code-label">POST /api/saker/{sakId}/vurderinger – konfidens 0,62 mot terskel 0,7</span>
         <pre class="code"><code>{
