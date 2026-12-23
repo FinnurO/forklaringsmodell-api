@@ -39,6 +39,15 @@ public class SakOppsummeringDto
     public int AntallFaktum { get; set; }
     public int AntallVurderinger { get; set; }
     public int AntallEskalerteVurderinger { get; set; }
+
+    /// <summary>Menneskelige vurderinger som tok stilling til en KI- eller modellanbefaling (regel 3.21).</summary>
+    public int AntallAnbefalingerVurdert { get; set; }
+
+    /// <summary>Av disse: anbefalingen ble fulgt.</summary>
+    public int AntallAnbefalingerFulgt { get; set; }
+
+    /// <summary>Av disse: anbefalingen ble ikke fulgt. Grunnlag for forvaltningens egne rutiner mot automatiseringsbias.</summary>
+    public int AntallAvvikFraAnbefaling { get; set; }
 }
 
 /// <summary>

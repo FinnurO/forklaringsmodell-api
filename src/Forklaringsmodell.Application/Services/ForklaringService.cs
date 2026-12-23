@@ -102,7 +102,10 @@ public class ForklaringService
                 AntallVedtak = vedtakListe.Count,
                 AntallFaktum = faktum.Count,
                 AntallVurderinger = vurderinger.Count,
-                AntallEskalerteVurderinger = vurderinger.Count(v => v.Eskalert)
+                AntallEskalerteVurderinger = vurderinger.Count(v => v.Eskalert),
+                AntallAnbefalingerVurdert = vurderinger.Count(v => v.AnbefalingVurderingId.HasValue),
+                AntallAnbefalingerFulgt = vurderinger.Count(v => v.AnbefalingVurderingId.HasValue && v.AnbefalingFulgt == true),
+                AntallAvvikFraAnbefaling = vurderinger.Count(v => v.AnbefalingVurderingId.HasValue && v.AnbefalingFulgt == false)
             },
             Relasjoner = relasjoner.Select(DtoMapper.TilDto).ToList(),
             Faktum = faktum.Select(f => DtoMapper.TilDto(f, frosneFaktum.Contains(f.FaktumId))).ToList(),

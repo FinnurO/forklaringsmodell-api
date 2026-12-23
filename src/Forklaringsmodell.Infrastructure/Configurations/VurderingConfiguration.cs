@@ -25,6 +25,18 @@ public class VurderingConfiguration : IEntityTypeConfiguration<Vurdering>
         builder.HasIndex(x => x.RegelId);
         builder.HasIndex(x => x.VilkarId);
         builder.HasIndex(x => x.ForelderVurderingId);
+        builder.HasIndex(x => x.AnbefalingVurderingId);
+
+        builder.HasOne(x => x.AvvikBegrunnelseTekst)
+            .WithMany()
+            .HasForeignKey(x => x.AvvikBegrunnelseTekstId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Regel 3.21: menneskelig vurdering -> KI-/modellanbefalingen den tok stilling til, i samme sak.
+        builder.HasOne(x => x.AnbefalingVurdering)
+            .WithMany()
+            .HasForeignKey(x => x.AnbefalingVurderingId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(x => x.HovedhensynTekst)
             .WithMany()

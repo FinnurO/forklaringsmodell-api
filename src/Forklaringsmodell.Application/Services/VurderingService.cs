@@ -6,6 +6,7 @@ using Forklaringsmodell.Application.Repositories;
 using Forklaringsmodell.Domain.Entities;
 using Forklaringsmodell.Domain.Enums;
 using FluentValidation;
+using FluentValidation.Results;
 using Microsoft.Extensions.Options;
 
 namespace Forklaringsmodell.Application.Services;
@@ -129,6 +130,26 @@ public class VurderingService
             }
         }
 
+        // Regel 3.21: anbefalingen må være en KI- eller modellvurdering i samme sak.
+        if (dto.AnbefalingVurderingId.HasValue)
+        {
+            var anbefaling = await _repository.GetVurderingAsync(dto.AnbefalingVurderingId.Value, ct)
+                ?? throw new NotFoundException($"Vurdering {dto.AnbefalingVurderingId} finnes ikke.");
+            if (anbefaling.SakId != sakId)
+            {
+                throw new NotFoundException(
+                    $"Vurdering {dto.AnbefalingVurderingId} finnes ikke i sak {sakId} — AnbefalingVurderingId kan ikke peke på tvers av saker.");
+            }
+            if (anbefaling.Type is not (VurderingsType.GenerativKI or VurderingsType.StatistiskModell))
+            {
+                throw new AppValidationException(new[]
+                {
+                    new ValidationFailure(nameof(OpprettVurderingDto.AnbefalingVurderingId),
+                        $"Vurdering {anbefaling.VurderingId} har Type == {anbefaling.Type}. En anbefaling må være GenerativKI eller StatistiskModell.")
+                });
+            }
+        }
+
         var eskalert = dto.Eskalert;
 
         // Pragmatisk tolkning av regel 3.3: terskelen for eskalering leses fra
@@ -158,6 +179,7 @@ public class VurderingService
 
         var hovedhensynTekst = FlerspraakligTekstMapper.TilEntitet(dto.Hovedhensyn);
         var forkastedeUtfallTekst = FlerspraakligTekstMapper.TilEntitet(dto.ForkastedeUtfall);
+        var avvikBegrunnelseTekst = FlerspraakligTekstMapper.TilEntitet(dto.AvvikBegrunnelse);
 
         var vurdering = new Vurdering
         {
@@ -177,7 +199,11 @@ public class VurderingService
             ForkastedeUtfallTekstId = forkastedeUtfallTekst?.FlerspraakligTekstId,
             ForkastedeUtfallTekst = forkastedeUtfallTekst,
             VilkarId = dto.VilkarId,
-            ForelderVurderingId = dto.ForelderVurderingId
+            ForelderVurderingId = dto.ForelderVurderingId,
+            AnbefalingVurderingId = dto.AnbefalingVurderingId,
+            AnbefalingFulgt = dto.AnbefalingFulgt,
+            AvvikBegrunnelseTekstId = avvikBegrunnelseTekst?.FlerspraakligTekstId,
+            AvvikBegrunnelseTekst = avvikBegrunnelseTekst
         };
 
         // Regel 3.20: validatoren har sikret at hvert bidrag gjelder et faktum i FaktumIder.

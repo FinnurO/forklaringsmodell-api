@@ -54,6 +54,23 @@ public class VedtakService
             throw new NotFoundException($"Vurdering {string.Join(", ", manglendeVurdering)} finnes ikke.");
         }
 
+        // Regel 3.21: et avvik fra (eller samsvar med) en KI-anbefaling gir bare mening sammen
+        // med anbefalingen. Fryses den menneskelige vurderingen, må anbefalingen fryses også.
+        var valgteVurderinger = vurderingRader.Select(v => v.VurderingId).ToHashSet();
+        var manglendeAnbefalinger = vurderingRader
+            .Where(v => v.AnbefalingVurderingId.HasValue && !valgteVurderinger.Contains(v.AnbefalingVurderingId.Value))
+            .Select(v => v.AnbefalingVurderingId!.Value)
+            .Distinct()
+            .ToList();
+        if (manglendeAnbefalinger.Count > 0)
+        {
+            throw new AppValidationException(new[]
+            {
+                new FluentValidation.Results.ValidationFailure(nameof(OpprettVedtakDto.VurderingIder),
+                    $"Vurdering {string.Join(", ", manglendeAnbefalinger)} er anbefalingen en valgt vurdering tok stilling til, og må også være med i VurderingIder.")
+            });
+        }
+
         var partsmedvirkningRader = dto.PartsmedvirkningIder.Count > 0
             ? await _repository.GetPartsmedvirkningerByIderAsync(dto.PartsmedvirkningIder, ct)
             : new List<Partsmedvirkning>();

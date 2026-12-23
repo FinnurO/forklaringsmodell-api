@@ -24,6 +24,15 @@ public class VurderingDto
 
     /// <summary>Bidrag per faktum (regel 3.20). Hvert FaktumId må også stå i FaktumIder.</summary>
     public List<FaktumBidragDto> FaktumBidrag { get; set; } = new();
+
+    /// <summary>KI- eller modellvurderingen i samme sak denne menneskelige vurderingen tok stilling til (regel 3.21).</summary>
+    public Guid? AnbefalingVurderingId { get; set; }
+
+    /// <summary>Om anbefalingen ble fulgt (regel 3.21). Obligatorisk når AnbefalingVurderingId er satt.</summary>
+    public bool? AnbefalingFulgt { get; set; }
+
+    /// <summary>Begrunnelse for avviket, obligatorisk når AnbefalingFulgt == false (regel 3.21).</summary>
+    public List<TekstVariantDto> AvvikBegrunnelse { get; set; } = new();
     public List<TekstVariantDto> Hovedhensyn { get; set; } = new();
     public List<TekstVariantDto> ForkastedeUtfall { get; set; } = new();
     public Guid? VilkarId { get; set; }
@@ -62,6 +71,15 @@ public class OpprettVurderingDto
 
     /// <summary>Bidrag per faktum (regel 3.20). Hvert FaktumId må også stå i FaktumIder.</summary>
     public List<FaktumBidragDto> FaktumBidrag { get; set; } = new();
+
+    /// <summary>KI- eller modellvurderingen i samme sak denne menneskelige vurderingen tok stilling til (regel 3.21).</summary>
+    public Guid? AnbefalingVurderingId { get; set; }
+
+    /// <summary>Om anbefalingen ble fulgt (regel 3.21). Obligatorisk når AnbefalingVurderingId er satt.</summary>
+    public bool? AnbefalingFulgt { get; set; }
+
+    /// <summary>Begrunnelse for avviket, obligatorisk når AnbefalingFulgt == false (regel 3.21).</summary>
+    public List<TekstVariantDto> AvvikBegrunnelse { get; set; } = new();
     public List<TekstVariantDto> Hovedhensyn { get; set; } = new();
     public List<TekstVariantDto> ForkastedeUtfall { get; set; } = new();
     public Guid? VilkarId { get; set; }

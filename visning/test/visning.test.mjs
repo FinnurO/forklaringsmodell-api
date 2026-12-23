@@ -24,7 +24,7 @@ test('sak med vedtak: tall, tre og ingen advarsler', () => {
   const vm = byggVisning(sakA());
   assert.equal(vm.endepunkt, 'sak');
   assert.match(vm.tittel, /Eiganesveien/);
-  assert.deepEqual(vm.tall, { vedtak: 1, faktum: 3, faktumLaast: 3, vurderinger: 4, vurderingerLaast: 4, eskalerte: 0, rotvurderinger: 1 });
+  assert.deepEqual(vm.tall, { vedtak: 1, faktum: 3, faktumLaast: 3, vurderinger: 4, vurderingerLaast: 4, eskalerte: 0, anbefalingerVurdert: 0, anbefalingerFulgt: 0, avvikFraAnbefaling: 0, rotvurderinger: 1 });
   assert.equal(vm.vurderinger[0].barn.length, 3);
   assert.equal(vm.vedtak[0].automatiseringsgrad, 'Helautomatisert');
   assert.equal(vm.vedtak[0].virkninger[0].beskrivelse.andre.length, 1, 'nb som hovedspråk og nn som annen variant');
@@ -196,4 +196,28 @@ test('bidrag: faktum med størst absolutt bidrag kommer først', () => {
   rot.faktumBidrag = [{ faktumId: ider[0], bidrag: 0.05 }, { faktumId: ider[1], bidrag: -0.4 }];
   const n = byggVisning(x).vurderinger[0];
   assert.deepEqual(n.faktum.map((f) => f.bidrag), [-0.4, 0.05, null]);
+});
+
+test('KI-anbefaling: fulgt eller ikke, med begrunnelse og telling (regel 3.21)', () => {
+  const x = kopi(sakB());
+  const r = x.response;
+  const rot = r.vurderingstre[0];
+  const ki = rot.delvurderinger[0];
+  const flatKi = r.vurderinger.find((v) => v.vurderingId === ki.vurderingId);
+  for (const v of [ki, flatKi]) Object.assign(v, { type: 'StatistiskModell', modellResultat: 0.83, modellTerskel: 0.7, utfall: 'IkkeOppfylt' });
+  const menneske = { ...kopi(rot), vurderingId: 'm1', type: 'Skjonn', utfall: 'Oppfylt', delvurderinger: [], hovedhensyn: [{ spraakKode: 'nb', verdi: 'Lukkede avvik' }],
+    anbefalingVurderingId: ki.vurderingId, anbefalingFulgt: false, avvikBegrunnelse: [{ spraakKode: 'nb', verdi: 'Modellen vekter gamle avvik for tungt.' }] };
+  r.vurderingstre.push(menneske);
+  r.vurderinger.push({ ...menneske });
+  const vm = byggVisning(x);
+  assert.equal(vm.tall.anbefalingerVurdert, 1);
+  assert.equal(vm.tall.avvikFraAnbefaling, 1);
+  const n = vm.vurderinger.find((v) => v.id === 'm1');
+  assert.equal(n.anbefaling.fulgt, false);
+  assert.equal(n.anbefaling.type, 'Statistisk modell');
+  const md = tilMarkdown(vm);
+  assert.match(md, /Fulgte ikke anbefalingen \(Statistisk modell: Ikke oppfylt, modellresultat 0\.83\)/);
+  assert.match(md, /Begrunnelse for avvik: Modellen vekter gamle avvik for tungt\./);
+  assert.ok(vm.merknader.some((m) => /1 KI-anbefaling\(er\): 0 fulgt, 1 ikke fulgt/.test(m.tekst)));
+  assert.match(tilHtml(vm), /fulgte ikke anbefalingen/);
 });

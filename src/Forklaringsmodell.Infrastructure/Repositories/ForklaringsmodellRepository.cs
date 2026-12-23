@@ -100,6 +100,7 @@ public class ForklaringsmodellRepository : IForklaringsmodellRepository
         _db.Vurderinger.Include(v => v.VurderingFaktum).Include(v => v.VurderingRettskilde).Include(v => v.RefererteVurderinger)
             .Include(v => v.HovedhensynTekst).ThenInclude(t => t!.Varianter)
             .Include(v => v.ForkastedeUtfallTekst).ThenInclude(t => t!.Varianter)
+            .Include(v => v.AvvikBegrunnelseTekst).ThenInclude(t => t!.Varianter)
             .Include(v => v.Delvurderinger)
             .FirstOrDefaultAsync(v => v.VurderingId == vurderingId, ct);
 
@@ -107,6 +108,7 @@ public class ForklaringsmodellRepository : IForklaringsmodellRepository
         _db.Vurderinger.Include(v => v.VurderingFaktum).Include(v => v.VurderingRettskilde).Include(v => v.RefererteVurderinger)
             .Include(v => v.HovedhensynTekst).ThenInclude(t => t!.Varianter)
             .Include(v => v.ForkastedeUtfallTekst).ThenInclude(t => t!.Varianter)
+            .Include(v => v.AvvikBegrunnelseTekst).ThenInclude(t => t!.Varianter)
             .Include(v => v.Delvurderinger)
             .Where(v => v.SakId == sakId).ToListAsync(ct);
 
@@ -114,6 +116,7 @@ public class ForklaringsmodellRepository : IForklaringsmodellRepository
         _db.Vurderinger.Include(v => v.VurderingFaktum).Include(v => v.VurderingRettskilde).Include(v => v.RefererteVurderinger)
             .Include(v => v.HovedhensynTekst).ThenInclude(t => t!.Varianter)
             .Include(v => v.ForkastedeUtfallTekst).ThenInclude(t => t!.Varianter)
+            .Include(v => v.AvvikBegrunnelseTekst).ThenInclude(t => t!.Varianter)
             .Include(v => v.Delvurderinger)
             .Where(v => vurderingIder.Contains(v.VurderingId)).ToListAsync(ct);
 

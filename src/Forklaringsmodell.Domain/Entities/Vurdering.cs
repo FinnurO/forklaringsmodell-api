@@ -34,6 +34,21 @@ public class Vurdering
     /// (regel 3.20).
     /// </summary>
     public string? Forklaringsmetode { get; set; }
+
+    /// <summary>
+    /// KI- eller modellvurderingen i samme sak som denne menneskelige vurderingen tok
+    /// stilling til (Type GenerativKI eller StatistiskModell). Regel 3.21.
+    /// </summary>
+    public Guid? AnbefalingVurderingId { get; set; }
+
+    /// <summary>
+    /// Om saksbehandleren fulgte anbefalingen i AnbefalingVurderingId. Obligatorisk når
+    /// AnbefalingVurderingId er satt, og bare tillatt da (regel 3.21).
+    /// </summary>
+    public bool? AnbefalingFulgt { get; set; }
+
+    /// <summary>Begrunnelse for å ikke følge anbefalingen. Obligatorisk når AnbefalingFulgt == false (regel 3.21).</summary>
+    public Guid? AvvikBegrunnelseTekstId { get; set; }
     public Guid? HovedhensynTekstId { get; set; }       // obligatorisk når Type == Skjonn
     public Guid? ForkastedeUtfallTekstId { get; set; }  // kontrastiv forklaring for skjønn
 
@@ -60,6 +75,8 @@ public class Vurdering
     public Vilkar? Vilkar { get; set; }
     public FlerspraakligTekst? HovedhensynTekst { get; set; }
     public FlerspraakligTekst? ForkastedeUtfallTekst { get; set; }
+    public FlerspraakligTekst? AvvikBegrunnelseTekst { get; set; }
+    public Vurdering? AnbefalingVurdering { get; set; }
     public Vurdering? ForelderVurdering { get; set; }
     public ICollection<Vurdering> Delvurderinger { get; set; } = new List<Vurdering>();
     public ICollection<VurderingFaktum> VurderingFaktum { get; set; } = new List<VurderingFaktum>();

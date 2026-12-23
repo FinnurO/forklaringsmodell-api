@@ -551,6 +551,15 @@ namespace Forklaringsmodell.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool?>("AnbefalingFulgt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("AnbefalingVurderingId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("AvvikBegrunnelseTekstId")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Beregningsspor")
                         .HasColumnType("TEXT");
 
@@ -602,6 +611,10 @@ namespace Forklaringsmodell.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("VurderingId");
+
+                    b.HasIndex("AnbefalingVurderingId");
+
+                    b.HasIndex("AvvikBegrunnelseTekstId");
 
                     b.HasIndex("ForelderVurderingId");
 
@@ -940,6 +953,16 @@ namespace Forklaringsmodell.Infrastructure.Migrations
 
             modelBuilder.Entity("Forklaringsmodell.Domain.Entities.Vurdering", b =>
                 {
+                    b.HasOne("Forklaringsmodell.Domain.Entities.Vurdering", "AnbefalingVurdering")
+                        .WithMany()
+                        .HasForeignKey("AnbefalingVurderingId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Forklaringsmodell.Domain.Entities.FlerspraakligTekst", "AvvikBegrunnelseTekst")
+                        .WithMany()
+                        .HasForeignKey("AvvikBegrunnelseTekstId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Forklaringsmodell.Domain.Entities.Vurdering", "ForelderVurdering")
                         .WithMany("Delvurderinger")
                         .HasForeignKey("ForelderVurderingId")
@@ -971,6 +994,10 @@ namespace Forklaringsmodell.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("VilkarId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AnbefalingVurdering");
+
+                    b.Navigation("AvvikBegrunnelseTekst");
 
                     b.Navigation("ForelderVurdering");
 

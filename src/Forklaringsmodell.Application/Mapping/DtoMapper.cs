@@ -119,6 +119,9 @@ public static class DtoMapper
         dto.ModellResultat = v.ModellResultat;
         dto.ModellTerskel = v.ModellTerskel;
         dto.Forklaringsmetode = v.Forklaringsmetode;
+        dto.AnbefalingVurderingId = v.AnbefalingVurderingId;
+        dto.AnbefalingFulgt = v.AnbefalingFulgt;
+        dto.AvvikBegrunnelse = FlerspraakligTekstMapper.TilDto(v.AvvikBegrunnelseTekst);
         dto.FaktumBidrag = v.VurderingFaktum
             .Where(vf => vf.Bidrag.HasValue)
             .Select(vf => new FaktumBidragDto { FaktumId = vf.FaktumId, Bidrag = vf.Bidrag!.Value })

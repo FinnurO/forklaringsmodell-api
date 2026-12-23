@@ -182,6 +182,7 @@ export function byggVisning(input, valg = {}) {
       regel: rg ? { teknologi: rg.teknologi, type: etikett('vurderingstype', rg.type), referanse: rg.regeldefinisjonReferanse || null } : null,
       faktum: faktumListe,
       forklaringsmetode: n.forklaringsmetode || null,
+      anbefaling: anbefaling(n),
       hjemler: liste(n.rettskildeIder).map(hjemmel).filter(Boolean),
       siterer: liste(n.refererteVurderingIder).map((id) => {
         const r = slaaOpp(vurderingPerId, id, 'vurdering');
@@ -190,6 +191,20 @@ export function byggVisning(input, valg = {}) {
       barn: liste(n.delvurderinger).map(noder),
     };
   };
+
+  /** Regel 3.21: den menneskelige vurderingens forhold til en KI- eller modellanbefaling. */
+  function anbefaling(n) {
+    if (!n.anbefalingVurderingId) return null;
+    const a = slaaOpp(vurderingPerId, n.anbefalingVurderingId, 'anbefaling');
+    return {
+      id: n.anbefalingVurderingId,
+      fulgt: n.anbefalingFulgt === true,
+      begrunnelse: velgTekst(n.avvikBegrunnelse, sprak),
+      type: a ? etikett('vurderingstype', a.type) : null,
+      utfall: a ? etikett('utfall', a.utfall) : null,
+      modellResultat: a && a.modellResultat != null ? a.modellResultat : null,
+    };
+  }
 
   function vilkarId(id) {
     const v = slaaOpp(vilkar, id, 'vilkår');
@@ -237,6 +252,9 @@ export function byggVisning(input, valg = {}) {
     vurderinger: d.vurderinger.length,
     vurderingerLaast: antallLaastVurd,
     eskalerte: d.vurderinger.filter((v) => v.eskalert).length,
+    anbefalingerVurdert: d.vurderinger.filter((v) => v.anbefalingVurderingId).length,
+    anbefalingerFulgt: d.vurderinger.filter((v) => v.anbefalingVurderingId && v.anbefalingFulgt === true).length,
+    avvikFraAnbefaling: d.vurderinger.filter((v) => v.anbefalingVurderingId && v.anbefalingFulgt === false).length,
     rotvurderinger: vurderinger.length,
   };
 
@@ -306,6 +324,10 @@ function lagMerknader(d, v, alleNoder, manglende) {
     m.push({ niva: 'info', tekst: `${t.eskalerte} vurdering(er) er eskalert til manuell behandling.` });
   }
 
+  if (t.anbefalingerVurdert > 0) {
+    m.push({ niva: 'info', tekst: `Saksbehandler tok stilling til ${t.anbefalingerVurdert} KI-anbefaling(er): ${t.anbefalingerFulgt} fulgt, ${t.avvikFraAnbefaling} ikke fulgt (regel 3.21).` });
+  }
+
   const ikkeAvgjort = alleNoder.filter((n) => !n.erKonklusjon);
   if (ikkeAvgjort.length) {
     const grupper = {};
@@ -369,6 +391,12 @@ function modellTekst(n) {
 /** Bidrag med fortegn, for eksempel «+0.31» eller «-0.04». Regel 3.20. */
 const bidragTekst = (b) => `${b > 0 ? '+' : ''}${b}`;
 
+/** «Fulgte KI-anbefalingen (Generativ KI: Ikke oppfylt)» eller «Fulgte ikke …». Regel 3.21. */
+function anbefalingTekst(a) {
+  const hva = [a.type, a.utfall].filter(Boolean).join(': ');
+  return `${a.fulgt ? 'Fulgte' : 'Fulgte ikke'} anbefalingen${hva ? ` (${hva}${a.modellResultat != null ? `, modellresultat ${a.modellResultat}` : ''})` : ''}`;
+}
+
 function statuslinje(n) {
   const d = [n.type];
   if (n.eskalert) d.push('eskalert');
@@ -390,7 +418,9 @@ export function tilMarkdown(vm, valg = {}) {
   o.push('## Sammendrag', '');
   o.push(`- Vedtak: ${vm.tall.vedtak}`);
   o.push(`- Faktum: ${vm.tall.faktum} (${vm.tall.faktumLaast} låst)`);
-  o.push(`- Vurderinger: ${vm.tall.vurderinger} (${vm.tall.vurderingerLaast} låst, ${vm.tall.eskalerte} eskalert)`, '');
+  o.push(`- Vurderinger: ${vm.tall.vurderinger} (${vm.tall.vurderingerLaast} låst, ${vm.tall.eskalerte} eskalert)`);
+  if (vm.tall.anbefalingerVurdert) o.push(`- KI-anbefalinger vurdert av saksbehandler: ${vm.tall.anbefalingerVurdert} (${vm.tall.anbefalingerFulgt} fulgt, ${vm.tall.avvikFraAnbefaling} ikke fulgt)`);
+  o.push('');
 
   if (vm.merknader.length) {
     o.push('## Merknader', '');
@@ -421,6 +451,8 @@ export function tilMarkdown(vm, valg = {}) {
     if (n.beregningsspor) o.push(`${inn}  ${n.beregningsspor}`);
     if (n.hovedhensyn) o.push(`${inn}  Hovedhensyn: ${tekstMedSprak(n.hovedhensyn, alle)}`);
     if (n.forkastedeUtfall) o.push(`${inn}  Forkastede utfall: ${tekstMedSprak(n.forkastedeUtfall, alle)}`);
+    if (n.anbefaling) o.push(`${inn}  ${anbefalingTekst(n.anbefaling)}`);
+    if (n.anbefaling && n.anbefaling.begrunnelse) o.push(`${inn}  Begrunnelse for avvik: ${tekstMedSprak(n.anbefaling.begrunnelse, alle)}`);
     if (n.vilkar && dyp === 0) o.push(`${inn}  Vilkår: ${n.vilkar.navn}${n.vilkar.kode ? ` (${n.vilkar.kode})` : ''}`);
     if (n.regel && !sammeRegel(n, forelder)) o.push(`${inn}  Regel: ${n.regel.teknologi} (${n.regel.type})`);
     n.faktum.forEach((f) => o.push(`${inn}  Faktum: ${f.verdi}${f.kilde ? ` (${f.kilde.navn})` : ''}${f.annenSak ? ' [annen sak]' : ''}${f.bidrag != null ? ` — bidrag ${bidragTekst(f.bidrag)}` : ''}`));
@@ -494,7 +526,7 @@ export function tilHtml(vm, valg = {}) {
   h.push('</header>');
 
   h.push('<div class="fv-tall">');
-  [[vm.tall.vedtak, 'vedtak'], [vm.tall.faktum, `faktum, ${vm.tall.faktumLaast} låst`], [vm.tall.vurderinger, `vurderinger, ${vm.tall.vurderingerLaast} låst`], [vm.tall.eskalerte, 'eskalerte']]
+  [[vm.tall.vedtak, 'vedtak'], [vm.tall.faktum, `faktum, ${vm.tall.faktumLaast} låst`], [vm.tall.vurderinger, `vurderinger, ${vm.tall.vurderingerLaast} låst`], [vm.tall.eskalerte, 'eskalerte'], ...(vm.tall.anbefalingerVurdert ? [[vm.tall.avvikFraAnbefaling, `av ${vm.tall.anbefalingerVurdert} KI-anbefalinger ikke fulgt`]] : [])]
     .forEach(([n, l]) => h.push(`<div class="fv-tall-rute"><strong>${n}</strong><span>${esc(l)}</span></div>`));
   h.push('</div>');
 
@@ -530,6 +562,8 @@ export function tilHtml(vm, valg = {}) {
     if (n.beregningsspor) x += `<p class="fv-hovedtekst">${esc(n.beregningsspor)}</p>`;
     if (n.hovedhensyn) x += `<p class="fv-hovedtekst"><b>Hovedhensyn:</b> ${tekst(n.hovedhensyn)}</p>`;
     if (n.forkastedeUtfall) x += `<p class="fv-hovedtekst"><b>Forkastede utfall:</b> ${tekst(n.forkastedeUtfall)}</p>`;
+    if (n.anbefaling) x += `<p class="fv-hovedtekst">${pille(n.anbefaling.fulgt ? 'fulgte anbefalingen' : 'fulgte ikke anbefalingen', n.anbefaling.fulgt ? 'info' : 'varsel')} ${esc(anbefalingTekst(n.anbefaling))}</p>`;
+    if (n.anbefaling && n.anbefaling.begrunnelse) x += `<p class="fv-hovedtekst"><b>Begrunnelse for avvik:</b> ${tekst(n.anbefaling.begrunnelse)}</p>`;
     if (refs.length) x += `<div class="fv-refs">${refs.join('')}</div>`;
     x += '</div>';
     if (n.barn.length) x += `<div class="fv-barn">${n.barn.map((b) => node(b, false, n)).join('')}</div>`;
