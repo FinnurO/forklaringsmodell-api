@@ -1,0 +1,657 @@
+{
+  "method": "GET",
+  "path": "/api/saker/{sakId}/forklaring",
+  "status": 200,
+  "request": null,
+  "response": {
+    "sak": {
+      "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+      "tittel": "Søknad om rehabilitering av skorstein – Madlaveien 7, Stavanger (tenkt eksempel med risikomodell)",
+      "status": "UnderBehandling",
+      "opprettet": "2026-12-23T18:56:45.8280303+00:00",
+      "sistEndret": "2026-12-23T18:56:45.8280303+00:00",
+      "cpsvTjenesteReferanse": null,
+      "utlosendeHendelse": "Soknad"
+    },
+    "oppsummering": {
+      "harVedtak": true,
+      "antallVedtak": 1,
+      "antallFaktum": 4,
+      "antallVurderinger": 5,
+      "antallEskalerteVurderinger": 2,
+      "antallAnbefalingerVurdert": 1,
+      "antallAnbefalingerFulgt": 0,
+      "antallAvvikFraAnbefaling": 1
+    },
+    "relasjoner": [],
+    "faktum": [
+      {
+        "faktumId": "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
+        "type": "Raatt",
+        "struktur": "Strukturert",
+        "verdi": "Tiltaket er innvendig fôring av eksisterende skorstein. Ingen endring av utvendige dimensjoner.",
+        "avledetFraFaktumId": null,
+        "innhentetTidspunkt": "2026-12-23T18:56:45.8414146+00:00",
+        "rettskildeIder": [],
+        "erLaast": true
+      },
+      {
+        "faktumId": "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
+        "type": "Raatt",
+        "struktur": "Strukturert",
+        "verdi": "Ansvarlig foretak har gyldig sentral godkjenning for ansvarsrett, tiltaksklasse 1, brannsikkerhet/ildsted og skorstein. Godkjent for 14 måneder siden.",
+        "avledetFraFaktumId": null,
+        "innhentetTidspunkt": "2026-12-23T18:56:45.8539371+00:00",
+        "rettskildeIder": [],
+        "erLaast": true
+      },
+      {
+        "faktumId": "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "kildeId": "ba76fe5d-ee1a-4d59-ab5e-d693a2e5630c",
+        "type": "Raatt",
+        "struktur": "Strukturert",
+        "verdi": "Tre avvik ved kommunens tilsyn med foretaket 2023–2025, alle innen våtrom og alle lukket innen fristen.",
+        "avledetFraFaktumId": null,
+        "innhentetTidspunkt": "2026-12-23T18:56:45.8684489+00:00",
+        "rettskildeIder": [],
+        "erLaast": true
+      },
+      {
+        "faktumId": "9fbf5338-4f94-49ad-bdd7-c9c38608b534",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
+        "type": "Raatt",
+        "struktur": "Strukturert",
+        "verdi": "Bygningen er ikke registrert som fredet eller verneverdig i kommunens kulturminneregister.",
+        "avledetFraFaktumId": null,
+        "innhentetTidspunkt": "2026-12-23T18:56:45.8810115+00:00",
+        "rettskildeIder": [],
+        "erLaast": true
+      }
+    ],
+    "vurderinger": [
+      {
+        "vurderingId": "085de7ee-722e-4649-afd3-53004cab3192",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+        "type": "Deterministisk",
+        "utfall": "Oppfylt",
+        "beregningsspor": "Ikke fredet eller verneverdig => ingen tilleggsvilkår",
+        "konfidens": null,
+        "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
+        "hovedhensyn": [],
+        "forkastedeUtfall": [],
+        "vilkarId": null,
+        "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+        "erLaast": true,
+        "faktumIder": [
+          "9fbf5338-4f94-49ad-bdd7-c9c38608b534"
+        ],
+        "rettskildeIder": [],
+        "refererteVurderingIder": [],
+        "delvurderingIder": []
+      },
+      {
+        "vurderingId": "731b9626-b768-4ed4-afcb-57435b59a447",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+        "type": "Deterministisk",
+        "utfall": "Oppfylt",
+        "beregningsspor": "Innvendig fôring uten utvendig dimensjonsendring => rehabilitering, jf. § 20-1 bokstav f",
+        "konfidens": null,
+        "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
+        "hovedhensyn": [],
+        "forkastedeUtfall": [],
+        "vilkarId": null,
+        "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+        "erLaast": true,
+        "faktumIder": [
+          "5a05b128-b8df-4b12-a5eb-378a80bb2f74"
+        ],
+        "rettskildeIder": [
+          "d2fc2ede-fd39-4740-8c25-f03fe9134159"
+        ],
+        "refererteVurderingIder": [],
+        "delvurderingIder": []
+      },
+      {
+        "vurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+        "type": "Deterministisk",
+        "utfall": "Oppfylt",
+        "beregningsspor": "Omfang og fredning oppfylt automatisk. Ansvarsrett ble sendt til saksbehandler etter risikomodellens anbefaling, og saksbehandler fant vilkåret oppfylt => alle tre delvilkår oppfylt",
+        "konfidens": null,
+        "eskalert": true,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
+        "hovedhensyn": [],
+        "forkastedeUtfall": [],
+        "vilkarId": null,
+        "forelderVurderingId": null,
+        "erLaast": true,
+        "faktumIder": [],
+        "rettskildeIder": [
+          "d2fc2ede-fd39-4740-8c25-f03fe9134159"
+        ],
+        "refererteVurderingIder": [],
+        "delvurderingIder": [
+          "085de7ee-722e-4649-afd3-53004cab3192",
+          "731b9626-b768-4ed4-afcb-57435b59a447",
+          "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+          "938d5c25-553c-4e94-b138-0e911a22e600"
+        ]
+      },
+      {
+        "vurderingId": "938d5c25-553c-4e94-b138-0e911a22e600",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "regelId": "801325a3-e6cb-4c21-b55b-bc8677abe036",
+        "type": "Skjonn",
+        "utfall": "Oppfylt",
+        "beregningsspor": null,
+        "konfidens": null,
+        "eskalert": false,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+        "anbefalingFulgt": false,
+        "avvikBegrunnelse": [
+          {
+            "spraakKode": "nb",
+            "verdi": "Modellen legger stor vekt på tilsynsavvik fra et annet fagområde. De sier lite om kompetansen på skorstein, som den sentrale godkjenningen dokumenterer."
+          },
+          {
+            "spraakKode": "nn",
+            "verdi": "Modellen legg stor vekt på tilsynsavvik frå eit anna fagområde. Dei seier lite om kompetansen på skorstein, som den sentrale godkjenninga dokumenterer."
+          }
+        ],
+        "hovedhensyn": [
+          {
+            "spraakKode": "nb",
+            "verdi": "Foretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvikene ved tidligere tilsyn gjaldt våtrom, ikke skorstein, og er lukket."
+          },
+          {
+            "spraakKode": "nn",
+            "verdi": "Føretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvika ved tidlegare tilsyn galdt våtrom, ikkje skorstein, og er lukka."
+          }
+        ],
+        "forkastedeUtfall": [
+          {
+            "spraakKode": "nb",
+            "verdi": "Å be om tilleggsdokumentasjon ble vurdert, men ville ikke gitt mer enn den sentrale godkjenningen allerede viser."
+          }
+        ],
+        "vilkarId": null,
+        "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+        "erLaast": true,
+        "faktumIder": [
+          "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+          "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+        ],
+        "rettskildeIder": [
+          "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+        ],
+        "refererteVurderingIder": [],
+        "delvurderingIder": []
+      },
+      {
+        "vurderingId": "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "regelId": "0479b75d-2313-433c-91a6-12583e2a1144",
+        "type": "StatistiskModell",
+        "utfall": "IkkeOppfylt",
+        "beregningsspor": "Risiko for mangelfull utførelse 0,83 er over terskelen 0,70 => modellen anbefaler at ansvarsretten ikke godkjennes uten manuell kontroll",
+        "konfidens": null,
+        "eskalert": true,
+        "modellResultat": 0.83,
+        "modellTerskel": 0.7,
+        "forklaringsmetode": "SHAP (TreeExplainer)",
+        "faktumBidrag": [
+          {
+            "faktumId": "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+            "bidrag": -0.12
+          },
+          {
+            "faktumId": "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+            "bidrag": 0.04
+          },
+          {
+            "faktumId": "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+            "bidrag": 0.31
+          }
+        ],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
+        "hovedhensyn": [],
+        "forkastedeUtfall": [],
+        "vilkarId": null,
+        "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+        "erLaast": true,
+        "faktumIder": [
+          "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+          "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+          "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+        ],
+        "rettskildeIder": [],
+        "refererteVurderingIder": [],
+        "delvurderingIder": []
+      }
+    ],
+    "vurderingstre": [
+      {
+        "delvurderinger": [
+          {
+            "delvurderinger": [],
+            "vurderingId": "085de7ee-722e-4649-afd3-53004cab3192",
+            "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+            "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+            "type": "Deterministisk",
+            "utfall": "Oppfylt",
+            "beregningsspor": "Ikke fredet eller verneverdig => ingen tilleggsvilkår",
+            "konfidens": null,
+            "eskalert": false,
+            "modellResultat": null,
+            "modellTerskel": null,
+            "forklaringsmetode": null,
+            "faktumBidrag": [],
+            "anbefalingVurderingId": null,
+            "anbefalingFulgt": null,
+            "avvikBegrunnelse": [],
+            "hovedhensyn": [],
+            "forkastedeUtfall": [],
+            "vilkarId": null,
+            "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+            "erLaast": true,
+            "faktumIder": [
+              "9fbf5338-4f94-49ad-bdd7-c9c38608b534"
+            ],
+            "rettskildeIder": [],
+            "refererteVurderingIder": [],
+            "delvurderingIder": []
+          },
+          {
+            "delvurderinger": [],
+            "vurderingId": "731b9626-b768-4ed4-afcb-57435b59a447",
+            "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+            "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+            "type": "Deterministisk",
+            "utfall": "Oppfylt",
+            "beregningsspor": "Innvendig fôring uten utvendig dimensjonsendring => rehabilitering, jf. § 20-1 bokstav f",
+            "konfidens": null,
+            "eskalert": false,
+            "modellResultat": null,
+            "modellTerskel": null,
+            "forklaringsmetode": null,
+            "faktumBidrag": [],
+            "anbefalingVurderingId": null,
+            "anbefalingFulgt": null,
+            "avvikBegrunnelse": [],
+            "hovedhensyn": [],
+            "forkastedeUtfall": [],
+            "vilkarId": null,
+            "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+            "erLaast": true,
+            "faktumIder": [
+              "5a05b128-b8df-4b12-a5eb-378a80bb2f74"
+            ],
+            "rettskildeIder": [
+              "d2fc2ede-fd39-4740-8c25-f03fe9134159"
+            ],
+            "refererteVurderingIder": [],
+            "delvurderingIder": []
+          },
+          {
+            "delvurderinger": [],
+            "vurderingId": "938d5c25-553c-4e94-b138-0e911a22e600",
+            "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+            "regelId": "801325a3-e6cb-4c21-b55b-bc8677abe036",
+            "type": "Skjonn",
+            "utfall": "Oppfylt",
+            "beregningsspor": null,
+            "konfidens": null,
+            "eskalert": false,
+            "modellResultat": null,
+            "modellTerskel": null,
+            "forklaringsmetode": null,
+            "faktumBidrag": [],
+            "anbefalingVurderingId": "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+            "anbefalingFulgt": false,
+            "avvikBegrunnelse": [
+              {
+                "spraakKode": "nb",
+                "verdi": "Modellen legger stor vekt på tilsynsavvik fra et annet fagområde. De sier lite om kompetansen på skorstein, som den sentrale godkjenningen dokumenterer."
+              },
+              {
+                "spraakKode": "nn",
+                "verdi": "Modellen legg stor vekt på tilsynsavvik frå eit anna fagområde. Dei seier lite om kompetansen på skorstein, som den sentrale godkjenninga dokumenterer."
+              }
+            ],
+            "hovedhensyn": [
+              {
+                "spraakKode": "nb",
+                "verdi": "Foretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvikene ved tidligere tilsyn gjaldt våtrom, ikke skorstein, og er lukket."
+              },
+              {
+                "spraakKode": "nn",
+                "verdi": "Føretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvika ved tidlegare tilsyn galdt våtrom, ikkje skorstein, og er lukka."
+              }
+            ],
+            "forkastedeUtfall": [
+              {
+                "spraakKode": "nb",
+                "verdi": "Å be om tilleggsdokumentasjon ble vurdert, men ville ikke gitt mer enn den sentrale godkjenningen allerede viser."
+              }
+            ],
+            "vilkarId": null,
+            "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+            "erLaast": true,
+            "faktumIder": [
+              "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+              "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+            ],
+            "rettskildeIder": [
+              "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+            ],
+            "refererteVurderingIder": [],
+            "delvurderingIder": []
+          },
+          {
+            "delvurderinger": [],
+            "vurderingId": "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+            "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+            "regelId": "0479b75d-2313-433c-91a6-12583e2a1144",
+            "type": "StatistiskModell",
+            "utfall": "IkkeOppfylt",
+            "beregningsspor": "Risiko for mangelfull utførelse 0,83 er over terskelen 0,70 => modellen anbefaler at ansvarsretten ikke godkjennes uten manuell kontroll",
+            "konfidens": null,
+            "eskalert": true,
+            "modellResultat": 0.83,
+            "modellTerskel": 0.7,
+            "forklaringsmetode": "SHAP (TreeExplainer)",
+            "faktumBidrag": [
+              {
+                "faktumId": "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+                "bidrag": -0.12
+              },
+              {
+                "faktumId": "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+                "bidrag": 0.04
+              },
+              {
+                "faktumId": "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+                "bidrag": 0.31
+              }
+            ],
+            "anbefalingVurderingId": null,
+            "anbefalingFulgt": null,
+            "avvikBegrunnelse": [],
+            "hovedhensyn": [],
+            "forkastedeUtfall": [],
+            "vilkarId": null,
+            "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+            "erLaast": true,
+            "faktumIder": [
+              "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+              "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+              "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+            ],
+            "rettskildeIder": [],
+            "refererteVurderingIder": [],
+            "delvurderingIder": []
+          }
+        ],
+        "vurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+        "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+        "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+        "type": "Deterministisk",
+        "utfall": "Oppfylt",
+        "beregningsspor": "Omfang og fredning oppfylt automatisk. Ansvarsrett ble sendt til saksbehandler etter risikomodellens anbefaling, og saksbehandler fant vilkåret oppfylt => alle tre delvilkår oppfylt",
+        "konfidens": null,
+        "eskalert": true,
+        "modellResultat": null,
+        "modellTerskel": null,
+        "forklaringsmetode": null,
+        "faktumBidrag": [],
+        "anbefalingVurderingId": null,
+        "anbefalingFulgt": null,
+        "avvikBegrunnelse": [],
+        "hovedhensyn": [],
+        "forkastedeUtfall": [],
+        "vilkarId": null,
+        "forelderVurderingId": null,
+        "erLaast": true,
+        "faktumIder": [],
+        "rettskildeIder": [
+          "d2fc2ede-fd39-4740-8c25-f03fe9134159"
+        ],
+        "refererteVurderingIder": [],
+        "delvurderingIder": [
+          "085de7ee-722e-4649-afd3-53004cab3192",
+          "731b9626-b768-4ed4-afcb-57435b59a447",
+          "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+          "938d5c25-553c-4e94-b138-0e911a22e600"
+        ]
+      }
+    ],
+    "partsmedvirkninger": [],
+    "vedtak": [
+      {
+        "vedtak": {
+          "vedtakId": "4a314fda-06aa-472a-b04b-73840db67dce",
+          "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+          "tidspunkt": "2026-12-23T18:56:46.0629193+00:00",
+          "utfall": "Tillatelse til rehabilitering av skorstein innvilget",
+          "automatiseringsGrad": "DelvisAutomatisert"
+        },
+        "forklaringslogg": {
+          "loggId": "dab4fdd7-f59c-409d-a604-f2b891ff012f",
+          "vedtakId": "4a314fda-06aa-472a-b04b-73840db67dce",
+          "oppforinger": [
+            {
+              "oppforingId": "389158ea-5974-4d07-aba3-e09c8e74c539",
+              "type": "Vurdering",
+              "referanseId": "731b9626-b768-4ed4-afcb-57435b59a447"
+            },
+            {
+              "oppforingId": "558b500a-7427-47c8-be97-c05c95d1b720",
+              "type": "Vurdering",
+              "referanseId": "938d5c25-553c-4e94-b138-0e911a22e600"
+            },
+            {
+              "oppforingId": "74974ebb-dd0a-46c1-8678-7d1ccdd356b6",
+              "type": "Faktum",
+              "referanseId": "20c0c13d-e94e-4f6a-9024-5f2d2126f282"
+            },
+            {
+              "oppforingId": "aa2ec970-1861-415f-9a03-90f86952e2b4",
+              "type": "Faktum",
+              "referanseId": "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+            },
+            {
+              "oppforingId": "ae1b1570-7a87-4e0d-b235-122108842e63",
+              "type": "Vurdering",
+              "referanseId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29"
+            },
+            {
+              "oppforingId": "b782ba4e-241c-4392-ade8-94eea32ee36d",
+              "type": "Faktum",
+              "referanseId": "5a05b128-b8df-4b12-a5eb-378a80bb2f74"
+            },
+            {
+              "oppforingId": "d3e26d8a-9197-4d24-8def-daece339d49b",
+              "type": "Vurdering",
+              "referanseId": "ae027516-0d5d-4f83-a75e-e05a52cc9693"
+            },
+            {
+              "oppforingId": "e1e1b76e-294d-4f93-8f39-da583941d1a1",
+              "type": "Vurdering",
+              "referanseId": "085de7ee-722e-4649-afd3-53004cab3192"
+            },
+            {
+              "oppforingId": "fa1bc32d-1f11-40a9-9a00-a4ec150083d4",
+              "type": "Faktum",
+              "referanseId": "9fbf5338-4f94-49ad-bdd7-c9c38608b534"
+            }
+          ]
+        },
+        "virkninger": [
+          {
+            "virkningId": "938c4c88-4d8f-4557-aa05-774e5faa97c6",
+            "vedtakId": "4a314fda-06aa-472a-b04b-73840db67dce",
+            "vilkarId": null,
+            "type": "Tillatelse",
+            "fastsettelsesmate": "Parametrisert",
+            "beskrivelse": [
+              {
+                "spraakKode": "nb",
+                "verdi": "Tillatelse til rehabilitering av skorstein (innvendig fôring)"
+              },
+              {
+                "spraakKode": "nn",
+                "verdi": "Løyve til rehabilitering av skorstein (innvendig fôring)"
+              }
+            ],
+            "varighet": "Varig",
+            "gyldigFra": null,
+            "gyldigTil": null,
+            "belop": null,
+            "lopendeVilkar": [],
+            "rapporteringsFrekvens": null,
+            "avledetFraVirkningId": null,
+            "vurderingIder": [
+              "9212b3b9-7a0a-496a-bb55-6ae32981cb29"
+            ],
+            "faktumIder": [
+              "5a05b128-b8df-4b12-a5eb-378a80bb2f74"
+            ]
+          }
+        ]
+      }
+    ],
+    "refererteVurderinger": [],
+    "andreFaktum": [],
+    "referansedata": {
+      "kilder": [
+        {
+          "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
+          "navn": "eByggesøk Proff (søknadsportal)",
+          "type": "Soknad",
+          "autoritativ": false,
+          "rettskildeIder": [
+            "d2fc2ede-fd39-4740-8c25-f03fe9134159"
+          ],
+          "cccevReferanse": null,
+          "erLaast": true
+        },
+        {
+          "kildeId": "ba76fe5d-ee1a-4d59-ab5e-d693a2e5630c",
+          "navn": "Kommunens tilsynsregister",
+          "type": "AutoritativtRegister",
+          "autoritativ": true,
+          "rettskildeIder": [
+            "bb777b8e-6dd5-4f50-bd48-22a00799c109"
+          ],
+          "cccevReferanse": null,
+          "erLaast": true
+        },
+        {
+          "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
+          "navn": "Sentral godkjenning for ansvarsrett (DiBK-registeret)",
+          "type": "AutoritativtRegister",
+          "autoritativ": true,
+          "rettskildeIder": [
+            "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+          ],
+          "cccevReferanse": "https://www.dibk.no/sentral-godkjenning",
+          "erLaast": true
+        }
+      ],
+      "rettskilder": [
+        {
+          "rettskildeId": "d2fc2ede-fd39-4740-8c25-f03fe9134159",
+          "type": "Lov",
+          "henvisning": "plan- og bygningsloven § 20-1 bokstav f (rehabilitering/endring av skorstein er et søknadspliktig tiltak)",
+          "versjonDato": "2026-01-01T00:00:00+00:00",
+          "eliReferanse": "https://lovdata.no/lov/2008-06-27-71"
+        },
+        {
+          "rettskildeId": "c5c6faf6-39e3-4e7c-a713-093f2ca3a091",
+          "type": "Lov",
+          "henvisning": "plan- og bygningsloven § 23-3 (ansvarlig søker) jf. § 22-1 (sentral godkjenning for ansvarsrett)",
+          "versjonDato": "2026-01-01T00:00:00+00:00",
+          "eliReferanse": "https://lovdata.no/lov/2008-06-27-71"
+        },
+        {
+          "rettskildeId": "bb777b8e-6dd5-4f50-bd48-22a00799c109",
+          "type": "Lov",
+          "henvisning": "plan- og bygningsloven § 25-1 (kommunens plikt til tilsyn)",
+          "versjonDato": "2026-07-01T00:00:00+00:00",
+          "eliReferanse": "https://lovdata.no/lov/2008-06-27-71"
+        }
+      ],
+      "regler": [
+        {
+          "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
+          "rettskildeIder": [
+            "d2fc2ede-fd39-4740-8c25-f03fe9134159"
+          ],
+          "teknologi": "DiBK nasjonal sjekkliste (DMN-aktig regelsett i Elements eByggesak)",
+          "type": "Deterministisk",
+          "cpsvRegelReferanse": null,
+          "regeldefinisjonReferanse": "https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste",
+          "erLaast": true
+        },
+        {
+          "regelId": "801325a3-e6cb-4c21-b55b-bc8677abe036",
+          "rettskildeIder": [
+            "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+          ],
+          "teknologi": "Manuell vurdering av ansvarsrett",
+          "type": "Skjonn",
+          "cpsvRegelReferanse": null,
+          "regeldefinisjonReferanse": null,
+          "erLaast": true
+        },
+        {
+          "regelId": "0479b75d-2313-433c-91a6-12583e2a1144",
+          "rettskildeIder": [
+            "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+          ],
+          "teknologi": "Risikomodell for ansvarsrett v2 (gradient boosting)",
+          "type": "StatistiskModell",
+          "cpsvRegelReferanse": null,
+          "regeldefinisjonReferanse": "https://modellregister.example.test/ansvarsrett/v2",
+          "erLaast": true
+        }
+      ],
+      "vilkar": []
+    }
+  }
+}

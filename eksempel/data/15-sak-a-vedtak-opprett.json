@@ -5,15 +5,15 @@
   "request": {
     "utfall": "Tillatelse til rehabilitering av skorstein innvilget",
     "faktumIder": [
-      "b329b05e-01a3-4795-9ff8-251b286658ff",
-      "7de15c8a-912c-4a5f-998e-3524f0434e25",
-      "35b89834-4054-4823-b3b2-04fb53dcdbcf"
+      "fa6bbc76-8fea-4baa-bcad-cb9432efc98f",
+      "26b5cb37-e9fe-4a31-8393-cbf4118474f3",
+      "09ddbb76-46cd-4318-8918-e98f952c1503"
     ],
     "vurderingIder": [
-      "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
-      "7cb05304-2293-476d-84e8-e7128d95c624",
-      "df666e2a-42a3-45cf-a7f6-32765e511986",
-      "982f29b8-eb41-4af0-b62d-2ae1d9b3bc4c"
+      "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
+      "3c79a2be-bc4e-4ad2-98d3-66bedb8286b4",
+      "8b1311d5-c4c5-4ddd-8981-b75f127243b2",
+      "84d8c29b-7f63-4430-bfe6-a1531b91de84"
     ],
     "partsmedvirkningIder": [],
     "virkninger": [
@@ -30,21 +30,21 @@
           }
         ],
         "fastsettelsesmate": "Parametrisert",
-        "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
+        "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
         "varighet": "Varig",
         "vurderingIder": [
-          "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6"
+          "b9e8aef9-a8cb-423a-bcca-07afcdea8b81"
         ],
         "faktumIder": [
-          "b329b05e-01a3-4795-9ff8-251b286658ff"
+          "fa6bbc76-8fea-4baa-bcad-cb9432efc98f"
         ]
       }
     ]
   },
   "response": {
-    "vedtakId": "fed93d5a-974d-4fa4-b7d0-f54dfaf6f010",
-    "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-    "tidspunkt": "2026-10-07T07:48:13.0558346+00:00",
+    "vedtakId": "0349f631-ee91-4004-864d-87dbae872fce",
+    "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+    "tidspunkt": "2026-12-23T18:56:44.4470324+00:00",
     "utfall": "Tillatelse til rehabilitering av skorstein innvilget",
     "automatiseringsGrad": "Helautomatisert"
   }

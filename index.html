@@ -52,7 +52,7 @@
       <div>
         <span class="eyebrow">Forvaltningsloven § 25 · digital rettsstat</span>
         <h1>Forklar hvorfor et vedtak ble som det ble</h1>
-        <p class="lead">Forklaringsmodellen er et API og en informasjonsmodell som lar en saksbehandlingsløsning dokumentere hva som lå til grunn for et vedtak — fakta, kilder, hjemler, regler og vurderinger — uavhengig av om vurderingen bak var en regel, en KI eller et menneskelig skjønn.</p>
+        <p class="lead">Forklaringsmodellen er et API og en informasjonsmodell som lar en saksbehandlingsløsning dokumentere hva som lå til grunn for et vedtak — fakta, kilder, hjemler, regler og vurderinger — uavhengig av om vurderingen bak var en regel, en KI, en statistisk modell eller et menneskelig skjønn.</p>
         <div class="cta-row">
           <a class="ds-button" data-color="accent" href="eksempel/">Se et konkret eksempel</a>
           <a class="ds-button" data-variant="secondary" data-color="accent" href="modell/">Utforsk modellen</a>
@@ -62,7 +62,7 @@
       <aside class="hero-panel">
         <h2>Kort fortalt</h2>
         <ul class="source-list">
-          <li><span class="dot" aria-hidden="true"></span><span><strong>Én modell, tre vurderingstyper</strong><span class="desc">Deterministisk regelanvendelse, generativ KI og skjønn dokumenteres likt.</span></span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><strong>Én modell, fire vurderingstyper</strong><span class="desc">Deterministisk regel, generativ KI, statistisk modell og skjønn dokumenteres likt.</span></span></li>
           <li><span class="dot" aria-hidden="true"></span><span><strong>Frosset etter vedtak</strong><span class="desc">Alt som forklarer vedtaket blir skrivebeskyttet. Rettelser er nye rader.</span></span></li>
           <li><span class="dot" aria-hidden="true"></span><span><strong>Hele beslutningstreet</strong><span class="desc">Også delvilkår, og hvorfor et vilkår ikke var aktuelt eller ikke slo til.</span></span></li>
         </ul>
@@ -77,7 +77,7 @@
         <h2>Vedtak skal kunne begrunnes — også når en maskin har vurdert</h2>
         <p>Forvaltningsloven § 25 gir parten rett til en begrunnelse for vedtaket. Når vurderingene gjøres av regelmotorer, KI-modeller eller en blanding av maskin og saksbehandler, blir det vanskelig å vise i ettertid hvilke fakta, hvilke regler og hvilken hjemmel som faktisk avgjorde utfallet. Forklaringsmodellen er et forslag til en felles måte å lagre akkurat det på.</p>
       </div>
-      <div class="card-grid">
+      <div class="card-grid cols-2">
         <div class="ds-card">
           <div class="pillar">
             <span class="num">01</span>
@@ -97,9 +97,17 @@
         <div class="ds-card">
           <div class="pillar">
             <span class="num">03</span>
+            <h3>Statistisk modell</h3>
+            <p>En risikoskår eller annen modellberegning har eget modellresultat og egen terskel, atskilt fra konfidens. Bidraget fra hvert faktum kan oppgis, med hvilken forklaringsmetode som ga det.</p>
+            <div class="tag-row"><span class="ds-tag" data-color="accent">Modellresultat</span><span class="ds-tag" data-color="accent">Bidrag per faktum</span></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <span class="num">04</span>
             <h3>Menneskelig skjønn</h3>
-            <p>Skjønn må alltid forklares: hovedhensynet er obligatorisk, og de alternativene som ble forkastet kan angis, på bokmål, nynorsk og flere språk.</p>
-            <div class="tag-row"><span class="ds-tag" data-color="accent">Hovedhensyn</span><span class="ds-tag" data-color="accent">Forkastede utfall</span></div>
+            <p>Skjønn må alltid forklares: hovedhensynet er obligatorisk, og de alternativene som ble forkastet kan angis. Bygger skjønnet på en KI-anbefaling, registreres det om den ble fulgt, og hvorfor ikke.</p>
+            <div class="tag-row"><span class="ds-tag" data-color="accent">Hovedhensyn</span><span class="ds-tag" data-color="accent">Fulgt anbefaling</span></div>
           </div>
         </div>
       </div>
@@ -193,7 +201,7 @@
           </div>
         </div>
       </div>
-      <p class="footnote" style="margin-top:var(--ds-size-6);">Status: prototype, versjon 1.8.0, bygget på .NET 10 med SQLite lokalt. Se <a href="versjoner/">versjonshistorikken</a> for hva som er med.</p>
+      <p class="footnote" style="margin-top:var(--ds-size-6);">Status: prototype, versjon 1.9.0, bygget på .NET 10 med SQLite lokalt. Se <a href="versjoner/">versjonshistorikken</a> for hva som er med.</p>
     </div>
   </section>
 </main>

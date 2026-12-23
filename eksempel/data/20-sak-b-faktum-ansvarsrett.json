@@ -3,20 +3,20 @@
   "path": "/api/saker/{sakId}/faktum",
   "status": 201,
   "request": {
-    "kildeId": "5be21dd2-15cd-45b6-a97b-8108a128613c",
+    "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
     "type": "Raatt",
     "struktur": "Strukturert",
     "verdi": "Ansvarlig foretak har sentral godkjenning kun for tiltaksklasse 1 ildsted – ikke registrert for kategorien brannsikkerhet/skorstein som dette tiltaket krever."
   },
   "response": {
-    "faktumId": "e99fa292-485c-451b-875d-3996837ed4ac",
-    "sakId": "79805baa-3a6d-42fa-b3ae-639e5a9f0acb",
-    "kildeId": "5be21dd2-15cd-45b6-a97b-8108a128613c",
+    "faktumId": "1a4bea34-3f25-4b6b-90ea-9a642eeb261d",
+    "sakId": "de5dd47b-fb8f-4171-bd21-c85cd3267408",
+    "kildeId": "88ba6624-b4b6-42de-9dd6-fc081a19fb50",
     "type": "Raatt",
     "struktur": "Strukturert",
     "verdi": "Ansvarlig foretak har sentral godkjenning kun for tiltaksklasse 1 ildsted – ikke registrert for kategorien brannsikkerhet/skorstein som dette tiltaket krever.",
     "avledetFraFaktumId": null,
-    "innhentetTidspunkt": "2026-10-07T07:48:14.0069918+00:00",
+    "innhentetTidspunkt": "2026-12-23T18:56:45.5968862+00:00",
     "rettskildeIder": [],
     "erLaast": false
   }

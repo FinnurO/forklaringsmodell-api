@@ -60,7 +60,7 @@
     "method": "POST",
     "path": "/api/saker",
     "status": 201,
-    "bytes": 608
+    "bytes": 610
   },
   {
     "file": "08-sak-a-faktum-omfang.json",
@@ -78,7 +78,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/faktum",
     "status": 201,
-    "bytes": 863
+    "bytes": 864
   },
   {
     "file": "10-sak-a-faktum-fredning.json",
@@ -96,7 +96,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1220
+    "bytes": 1422
   },
   {
     "file": "12-sak-a-delvurdering-ansvarsrett.json",
@@ -105,7 +105,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1485
+    "bytes": 1687
   },
   {
     "file": "13-sak-a-delvurdering-omfang.json",
@@ -114,7 +114,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1457
+    "bytes": 1659
   },
   {
     "file": "14-sak-a-delvurdering-fredning.json",
@@ -123,7 +123,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1309
+    "bytes": 1511
   },
   {
     "file": "15-sak-a-vedtak-opprett.json",
@@ -141,7 +141,7 @@
     "method": "GET",
     "path": "/api/vedtak/{vedtakId}/forklaring",
     "status": 200,
-    "bytes": 15690
+    "bytes": 17615
   },
   {
     "file": "17-sak-a-sak-forklaring.json",
@@ -150,7 +150,7 @@
     "method": "GET",
     "path": "/api/saker/{sakId}/forklaring",
     "status": 200,
-    "bytes": 16621
+    "bytes": 18659
   },
   {
     "file": "18-sak-b-opprett.json",
@@ -168,7 +168,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/faktum",
     "status": 201,
-    "bytes": 809
+    "bytes": 810
   },
   {
     "file": "20-sak-b-faktum-ansvarsrett.json",
@@ -195,7 +195,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1304
+    "bytes": 1506
   },
   {
     "file": "23-sak-b-delvurdering-ansvarsrett.json",
@@ -204,7 +204,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1507
+    "bytes": 1709
   },
   {
     "file": "24-sak-b-delvurdering-omfang.json",
@@ -213,7 +213,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1361
+    "bytes": 1563
   },
   {
     "file": "25-sak-b-delvurdering-fredning.json",
@@ -222,7 +222,7 @@
     "method": "POST",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 201,
-    "bytes": 1309
+    "bytes": 1511
   },
   {
     "file": "26-sak-b-vurderinger-liste.json",
@@ -231,7 +231,7 @@
     "method": "GET",
     "path": "/api/saker/{sakId}/vurderinger",
     "status": 200,
-    "bytes": 3564
+    "bytes": 4428
   },
   {
     "file": "27-sak-b-faktum-liste.json",
@@ -240,7 +240,7 @@
     "method": "GET",
     "path": "/api/saker/{sakId}/faktum",
     "status": 200,
-    "bytes": 1686
+    "bytes": 1687
   },
   {
     "file": "28-sak-b-sak-forklaring.json",
@@ -249,6 +249,159 @@
     "method": "GET",
     "path": "/api/saker/{sakId}/forklaring",
     "status": 200,
-    "bytes": 13555
+    "bytes": 15591
+  },
+  {
+    "file": "29-sak-c-rettskilde-tilsyn.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Rettskilde: kommunens tilsyn (pbl § 25-1)",
+    "method": "POST",
+    "path": "/api/rettskilder",
+    "status": 201,
+    "bytes": 585
+  },
+  {
+    "file": "30-sak-c-kilde-tilsynsregister.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Kilde: kommunens tilsynsregister (autoritativt)",
+    "method": "POST",
+    "path": "/api/kilder",
+    "status": 201,
+    "bytes": 565
+  },
+  {
+    "file": "31-sak-c-regel-risikomodell.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Regel: statistisk risikomodell for ansvarsrett (ny type, regel 3.19)",
+    "method": "POST",
+    "path": "/api/regler",
+    "status": 201,
+    "bytes": 745
+  },
+  {
+    "file": "32-sak-c-regel-manuell.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Regel: saksbehandlers vurdering av ansvarsrett (skjønn)",
+    "method": "POST",
+    "path": "/api/regler",
+    "status": 201,
+    "bytes": 553
+  },
+  {
+    "file": "33-sak-c-opprett.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Opprett sak C",
+    "method": "POST",
+    "path": "/api/saker",
+    "status": 201,
+    "bytes": 672
+  },
+  {
+    "file": "34-sak-c-faktum-omfang.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Faktum: tiltakets omfang",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/faktum",
+    "status": 201,
+    "bytes": 810
+  },
+  {
+    "file": "35-sak-c-faktum-ansvarsrett.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Faktum: sentral godkjenning (gyldig, riktig kategori)",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/faktum",
+    "status": 201,
+    "bytes": 920
+  },
+  {
+    "file": "36-sak-c-faktum-tilsyn.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Faktum: tilsynshistorikk",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/faktum",
+    "status": 201,
+    "bytes": 830
+  },
+  {
+    "file": "37-sak-c-faktum-fredning.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Faktum: fredningsstatus",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/faktum",
+    "status": 201,
+    "bytes": 798
+  },
+  {
+    "file": "38-sak-c-vurdering-rot.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Vurdering: rot, oppfylt etter manuell vurdering av ansvarsrett",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/vurderinger",
+    "status": 201,
+    "bytes": 1506
+  },
+  {
+    "file": "39-sak-c-delvurdering-omfang.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Delvurdering: tiltakets omfang",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/vurderinger",
+    "status": 201,
+    "bytes": 1522
+  },
+  {
+    "file": "40-sak-c-delvurdering-fredning.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Delvurdering: fredning",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/vurderinger",
+    "status": 201,
+    "bytes": 1324
+  },
+  {
+    "file": "41-sak-c-delvurdering-risikomodell.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Delvurdering: risikomodellen, med modellresultat og bidrag per faktum (regel 3.19 og 3.20)",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/vurderinger",
+    "status": 201,
+    "bytes": 2461
+  },
+  {
+    "file": "42-sak-c-delvurdering-saksbehandler.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Delvurdering: saksbehandler fulgte ikke anbefalingen (regel 3.21)",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/vurderinger",
+    "status": 201,
+    "bytes": 3709
+  },
+  {
+    "file": "43-sak-c-vedtak-opprett.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Opprett vedtak (fryser også modellvurderingen saksbehandleren tok stilling til)",
+    "method": "POST",
+    "path": "/api/saker/{sakId}/vedtak",
+    "status": 201,
+    "bytes": 1606
+  },
+  {
+    "file": "44-sak-c-forklaring.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Hent hydrert forklaring for vedtaket",
+    "method": "GET",
+    "path": "/api/vedtak/{vedtakId}/forklaring",
+    "status": 200,
+    "bytes": 24186
+  },
+  {
+    "file": "45-sak-c-sak-forklaring.json",
+    "group": "Sak C – risikomodell, saksbehandler fulgte ikke anbefalingen",
+    "desc": "Hent hele saken samlet: modellresultat, bidrag og avvik fra anbefalingen",
+    "method": "GET",
+    "path": "/api/saker/{sakId}/forklaring",
+    "status": 200,
+    "bytes": 25301
   }
 ]

@@ -3,33 +3,40 @@
   "path": "/api/saker/{sakId}/vurderinger",
   "status": 201,
   "request": {
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Tiltaket er begrenset til innvendig fôring, ingen utvendig dimensjonsendring => regnes som rehabilitering/reparasjon, ikke en ny installasjon, jf. § 20-1 bokstav f",
     "eskalert": false,
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
     "faktumIder": [
-      "b329b05e-01a3-4795-9ff8-251b286658ff"
+      "fa6bbc76-8fea-4baa-bcad-cb9432efc98f"
     ]
   },
   "response": {
-    "vurderingId": "df666e2a-42a3-45cf-a7f6-32765e511986",
-    "sakId": "c019f847-2622-47b1-8a76-9aa03ba47442",
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "vurderingId": "8b1311d5-c4c5-4ddd-8981-b75f127243b2",
+    "sakId": "b570721c-7424-4c4e-8e8f-286e00029c38",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Tiltaket er begrenset til innvendig fôring, ingen utvendig dimensjonsendring => regnes som rehabilitering/reparasjon, ikke en ny installasjon, jf. § 20-1 bokstav f",
     "konfidens": null,
     "eskalert": false,
+    "modellResultat": null,
+    "modellTerskel": null,
+    "forklaringsmetode": null,
+    "faktumBidrag": [],
+    "anbefalingVurderingId": null,
+    "anbefalingFulgt": null,
+    "avvikBegrunnelse": [],
     "hovedhensyn": [],
     "forkastedeUtfall": [],
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "dce2863b-9bd8-4b81-be29-0a9fbb30f9f6",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "b9e8aef9-a8cb-423a-bcca-07afcdea8b81",
     "erLaast": false,
     "faktumIder": [
-      "b329b05e-01a3-4795-9ff8-251b286658ff"
+      "fa6bbc76-8fea-4baa-bcad-cb9432efc98f"
     ],
     "rettskildeIder": [],
     "refererteVurderingIder": [],

@@ -1,0 +1,78 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/vurderinger",
+  "status": 201,
+  "request": {
+    "regelId": "0479b75d-2313-433c-91a6-12583e2a1144",
+    "type": "StatistiskModell",
+    "utfall": "IkkeOppfylt",
+    "eskalert": true,
+    "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+    "modellResultat": 0.83,
+    "modellTerskel": 0.7,
+    "beregningsspor": "Risiko for mangelfull utførelse 0,83 er over terskelen 0,70 => modellen anbefaler at ansvarsretten ikke godkjennes uten manuell kontroll",
+    "faktumIder": [
+      "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+      "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+      "5a05b128-b8df-4b12-a5eb-378a80bb2f74"
+    ],
+    "forklaringsmetode": "SHAP (TreeExplainer)",
+    "faktumBidrag": [
+      {
+        "faktumId": "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+        "bidrag": 0.31
+      },
+      {
+        "faktumId": "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+        "bidrag": -0.12
+      },
+      {
+        "faktumId": "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+        "bidrag": 0.04
+      }
+    ]
+  },
+  "response": {
+    "vurderingId": "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "regelId": "0479b75d-2313-433c-91a6-12583e2a1144",
+    "type": "StatistiskModell",
+    "utfall": "IkkeOppfylt",
+    "beregningsspor": "Risiko for mangelfull utførelse 0,83 er over terskelen 0,70 => modellen anbefaler at ansvarsretten ikke godkjennes uten manuell kontroll",
+    "konfidens": null,
+    "eskalert": true,
+    "modellResultat": 0.83,
+    "modellTerskel": 0.7,
+    "forklaringsmetode": "SHAP (TreeExplainer)",
+    "faktumBidrag": [
+      {
+        "faktumId": "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+        "bidrag": -0.12
+      },
+      {
+        "faktumId": "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+        "bidrag": 0.04
+      },
+      {
+        "faktumId": "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9",
+        "bidrag": 0.31
+      }
+    ],
+    "anbefalingVurderingId": null,
+    "anbefalingFulgt": null,
+    "avvikBegrunnelse": [],
+    "hovedhensyn": [],
+    "forkastedeUtfall": [],
+    "vilkarId": null,
+    "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+    "erLaast": false,
+    "faktumIder": [
+      "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+      "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+      "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+    ],
+    "rettskildeIder": [],
+    "refererteVurderingIder": [],
+    "delvurderingIder": []
+  }
+}

@@ -4,16 +4,16 @@
   "status": 201,
   "request": {
     "rettskildeIder": [
-      "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+      "d2fc2ede-fd39-4740-8c25-f03fe9134159"
     ],
     "teknologi": "DiBK nasjonal sjekkliste (DMN-aktig regelsett i Elements eByggesak)",
     "type": "Deterministisk",
     "regeldefinisjonReferanse": "https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste"
   },
   "response": {
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "rettskildeIder": [
-      "6431ec7e-3c61-41f3-ad36-4bdec4dff1e0"
+      "d2fc2ede-fd39-4740-8c25-f03fe9134159"
     ],
     "teknologi": "DiBK nasjonal sjekkliste (DMN-aktig regelsett i Elements eByggesak)",
     "type": "Deterministisk",

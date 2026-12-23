@@ -1,0 +1,24 @@
+{
+  "method": "POST",
+  "path": "/api/regler",
+  "status": 201,
+  "request": {
+    "rettskildeIder": [
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+    ],
+    "teknologi": "Risikomodell for ansvarsrett v2 (gradient boosting)",
+    "type": "StatistiskModell",
+    "regeldefinisjonReferanse": "https://modellregister.example.test/ansvarsrett/v2"
+  },
+  "response": {
+    "regelId": "0479b75d-2313-433c-91a6-12583e2a1144",
+    "rettskildeIder": [
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+    ],
+    "teknologi": "Risikomodell for ansvarsrett v2 (gradient boosting)",
+    "type": "StatistiskModell",
+    "cpsvRegelReferanse": null,
+    "regeldefinisjonReferanse": "https://modellregister.example.test/ansvarsrett/v2",
+    "erLaast": false
+  }
+}

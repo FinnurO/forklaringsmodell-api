@@ -80,7 +80,7 @@
     <div class="page-head">
       <span class="kicker" style="font-size:var(--ds-body-xs-font-size);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-color-accent-text-subtle);">Eksempel</span>
       <h1>Automatisk piperehabilitering</h1>
-      <p class="lead">Stavanger kommune gir byggetillatelse til rehabilitering av piper helt automatisk. Vi har lagt to søknader inn i forklaringsmodellen — én som ble godkjent, én som ble rutet til en saksbehandler — og viser hele beslutningstreet bak begge.</p>
+      <p class="lead">Stavanger kommune gir byggetillatelse til rehabilitering av piper helt automatisk. Vi har lagt to søknader inn i forklaringsmodellen — én som ble godkjent, én som ble rutet til en saksbehandler — og viser hele beslutningstreet bak begge. En tredje, tenkt søknad viser en risikomodell og en saksbehandler som ikke fulgte anbefalingen, og hvordan det forklares til parten.</p>
     </div>
 
     <div class="guide-layout">
@@ -90,6 +90,7 @@
         <a href="#vilkaret" data-anchor="vilkaret">Vilkåret</a>
         <a href="#sak-a" data-anchor="sak-a">Sak A</a>
         <a href="#sak-b" data-anchor="sak-b">Sak B</a>
+        <a href="#sak-c" data-anchor="sak-c">Sak C: KI-støtte</a>
         <a href="#hele-saken" data-anchor="hele-saken">Hele saken i ett kall</a>
         <a href="#parseren" data-anchor="parseren">Parseren</a>
         <a href="#lese-treet" data-anchor="lese-treet">Slik leser du treet</a>
@@ -171,31 +172,49 @@
           <div id="b-root"><p class="footnote">Laster saken …</p></div>
         </section>
 
+        <section id="sak-c">
+          <span class="section-num">6 · Sak C: KI-støtte</span>
+          <h2>Sak C</h2>
+          <p class="intro" id="c-intro"></p>
+          <div class="callout">
+            <h3>Et tenkt eksempel</h3>
+            <p>Stavanger bruker ikke noen risikomodell, så Sak C er laget for å vise hva versjon 1.9.0 av modellen kan forklare, etter <a href="../artikler/innsikt-og-kontroll-med-ki/">Sivilombudets uttalelse om innsikt i og kontroll med KI</a>. En statistisk modell vurderer ansvarsretten og gir et <code>modellResultat</code> på 0,83 mot en terskel på 0,70, med bidrag per faktum. Saksbehandleren følger ikke anbefalingen, og begrunner hvorfor. Begge vurderingene fryses i vedtaket. Dataene er en ekte kjøring av API-et.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Velg visning" id="c-visning">
+            <button type="button" class="ds-button" data-visning="full" data-color="accent" aria-pressed="true">Forvaltningens visning</button>
+            <button type="button" class="ds-button" data-visning="part" data-color="accent" data-variant="secondary" aria-pressed="false">Partsvisning</button>
+          </div>
+          <p class="hint" id="c-hint">Alt som er registrert, også låsing, eskalering, modellresultat og bidrag som tall.</p>
+          <div id="c-root" aria-live="polite"><p class="footnote">Laster saken …</p></div>
+        </section>
+
         <section id="hele-saken">
-          <span class="section-num">6 · Hele saken i ett kall</span>
+          <span class="section-num">7 · Hele saken i ett kall</span>
           <h2>Sak-forklaringen</h2>
-          <p class="intro">Sak A og Sak B over er hver tegnet fra ett eneste svar fra <code>GET /api/saker/{sakId}/forklaring</code>: en visning får alt i ett kall, også når saken ikke har noe vedtak, uten andre oppslag. Her ser du svaret fra innsiden, og den samme visningsmodellen i fire utdataformater.</p>
+          <p class="intro">Sak A, B og C over er hver tegnet fra ett eneste svar fra <code>GET /api/saker/{sakId}/forklaring</code>: en visning får alt i ett kall, også når saken ikke har noe vedtak, uten andre oppslag. Her ser du svaret fra innsiden, og den samme visningsmodellen i fire utdataformater, pluss partsvisningen.</p>
           <div class="seg" role="group" aria-label="Velg sak" id="sf-tabs">
             <button type="button" class="ds-button" data-sak="a" data-color="accent" aria-pressed="true">Sak A: med vedtak</button>
             <button type="button" class="ds-button" data-sak="b" data-color="accent" data-variant="secondary" aria-pressed="false">Sak B: uten vedtak</button>
+            <button type="button" class="ds-button" data-sak="c" data-color="accent" data-variant="secondary" aria-pressed="false">Sak C: KI-støtte</button>
           </div>
           <div class="sf" id="sf-panel" aria-live="polite"><p class="footnote">Laster svaret …</p></div>
           <div class="sf">
             <h3>Samme svar i flere formater</h3>
-            <p class="hint">Alle fire er laget av samme visningsmodell. Markdown og ren tekst kan kopieres eller lastes ned.</p>
+            <p class="hint">Alle er laget av samme svar. Markdown og ren tekst kan kopieres eller lastes ned. Partsvisningen er skrevet for den saken gjelder, og viser ikke interne opplysninger.</p>
             <div class="seg" role="group" aria-label="Velg format" id="sf-format">
               <button type="button" class="ds-button" data-format="lese" data-color="accent" aria-pressed="true">Lesevisning</button>
               <button type="button" class="ds-button" data-format="md" data-color="accent" data-variant="secondary" aria-pressed="false">Markdown</button>
               <button type="button" class="ds-button" data-format="tekst" data-color="accent" data-variant="secondary" aria-pressed="false">Ren tekst</button>
               <button type="button" class="ds-button" data-format="json" data-color="accent" data-variant="secondary" aria-pressed="false">Visningsmodell (JSON)</button>
+              <button type="button" class="ds-button" data-format="part" data-color="accent" data-variant="secondary" aria-pressed="false">Partsvisning</button>
             </div>
             <div id="sf-ut" aria-live="polite"></div>
           </div>
-          <noscript><p>Uten JavaScript: se svarene som <a href="data/17-sak-a-sak-forklaring.json">Sak A</a> og <a href="data/28-sak-b-sak-forklaring.json">Sak B</a>.</p></noscript>
+          <noscript><p>Uten JavaScript: se svarene som <a href="data/17-sak-a-sak-forklaring.json">Sak A</a> og <a href="data/28-sak-b-sak-forklaring.json">Sak B</a> og <a href="data/45-sak-c-sak-forklaring.json">Sak C</a>.</p></noscript>
         </section>
 
         <section id="parseren">
-          <span class="section-num">7 · Parseren</span>
+          <span class="section-num">8 · Parseren</span>
           <h2>Lesevisningen er generert, ikke skrevet</h2>
           <p class="intro">Beskrivelsene av sakene på denne siden er ikke håndskrevne. De lages av en liten modul, <a href="https://github.com/FinnurO/forklaringsmodell-api/blob/master/site/assets/js/forklaring-visning.mjs" target="_blank" rel="noopener"><code>forklaring-visning.mjs</code></a>, direkte fra JSON-svaret.</p>
           <p>Modulen har tre steg, og hvert steg kan brukes for seg:</p>
@@ -207,45 +226,46 @@
           <p>All tekst som vises kommer fra svaret. Det modulen skriver selv, er etiketter for modellens egne enumer (for eksempel «Ikke oppfylt») og merknader som regnes ut av strukturen, for eksempel at en sak mangler vedtak eller at en vurdering er eskalert. Modulen har ingen kunnskap om en bestemt sak, ingen DOM og ingen avhengigheter, så den kjører likt i nettleseren og i Node.</p>
           <p>Kildekoden ligger på GitHub: <a href="https://github.com/FinnurO/forklaringsmodell-api/blob/master/site/assets/js/forklaring-visning.mjs" target="_blank" rel="noopener">forklaring-visning.mjs</a>, med en beskrivelse i <a href="https://github.com/FinnurO/forklaringsmodell-api/blob/master/visning/README.md" target="_blank" rel="noopener">visning/README.md</a>.</p>
           <span class="code-label">Fra kommandolinjen</span>
-          <pre class="code"><code>node visning/cli.mjs site/eksempel/data/28-sak-b-sak-forklaring.json -f md</code></pre>
+          <pre class="code"><code>node visning/cli.mjs site/eksempel/data/28-sak-b-sak-forklaring.json -f md
+node visning/cli.mjs site/eksempel/data/45-sak-c-sak-forklaring.json --part</code></pre>
         </section>
 
         <section id="lese-treet">
-          <span class="section-num">8 · Slik leser du treet</span>
+          <span class="section-num">9 · Slik leser du treet</span>
           <h2>Tre felt som bærer strukturen</h2>
           <p class="intro">Treet er ikke noe eget objekt. Det er vanlige <code>Vurdering</code>-rader som peker på hverandre.</p>
           <ul>
             <li><code>ForelderVurderingId</code> peker oppover. Er den tom, er vurderingen roten, altså den samlede vurderingen av vilkåret. Delvurderingene peker på roten. Det omvendte oppslaget, <code>delvurderingIder</code>, er det treet over er bygget fra.</li>
-            <li><code>VilkarId</code> sier hvilket katalogvilkår raden gjelder. Alle vurderingene i begge sakene har samme verdi.</li>
+            <li><code>VilkarId</code> sier hvilket katalogvilkår raden gjelder. Alle vurderingene i Sak A og Sak B har samme verdi. Sak C er ikke merket med vilkår.</li>
             <li><code>Utfall</code> er resultatet for akkurat denne raden: <span class="pill ok">Oppfylt</span> <span class="pill bad">IkkeOppfylt</span> eller <span class="pill warn">Uavklart</span> (modellen har også <code>Uaktuelt</code> og <code>IkkeVurdert</code>). Roten har sitt eget utfall og beregningsspor. Det er ikke utledet av barna.</li>
           </ul>
           <p>Modellen gjengir bare hvordan kallende system faktisk delte opp vurderingen. Den foreskriver ingen mal og validerer ikke at oppdelingen er «riktig». Se <a href="../modell/">modellsiden</a> for <code>Vurdering</code> og resten av entitetene.</p>
         </section>
 
         <section id="json-filer">
-          <span class="section-num">9 · De faktiske JSON-filene</span>
+          <span class="section-num">10 · De faktiske JSON-filene</span>
           <h2>Hvert kall, slik det gikk over streken</h2>
-          <p class="intro">Dataene over kommer fra 28 virkelige kall mot API-et, i rekkefølgen de ble gjort, og hvert kall er lagret som en egen fil. Filen har metode, sti (med plassholdere for id-er), statuskode, forespørselen som ble sendt og svaret som kom tilbake. Forespørsel og svar er uendret, bare pent formatert. Åpne en fil for å lese den, last den ned, eller bruk den som mal for en egen integrasjon.</p>
+          <p class="intro">Dataene over kommer fra 45 virkelige kall mot API-et, i rekkefølgen de ble gjort, og hvert kall er lagret som en egen fil. Filen har metode, sti (med plassholdere for id-er), statuskode, forespørselen som ble sendt og svaret som kom tilbake. Forespørsel og svar er uendret, bare pent formatert. Åpne en fil for å lese den, last den ned, eller bruk den som mal for en egen integrasjon.</p>
           <div class="callout">
-            <h3>Én side, to parsede filer</h3>
-            <p>Sidens seksjoner tegnes av parseren fra bare to av filene: <code>17</code> og <code>28</code>, hele Sak A og hele Sak B samlet med <code>GET /api/saker/{sakId}/forklaring</code>. Fil <code>16</code> er forklaringen for vedtaket i Sak A, et frosset øyeblikksbilde, og vises bare som rådata her. Ingen enkeltoppslag av kilder, regler, vilkår eller rettskilder, for de følger med som <code>referansedata</code>. Sak B har ikke noe vedtak, men kan likevel vises fullt ut.</p>
+            <h3>Én side, tre parsede filer</h3>
+            <p>Sidens seksjoner tegnes av parseren fra bare tre av filene: <code>17</code>, <code>28</code> og <code>45</code>, hele Sak A, B og C samlet med <code>GET /api/saker/{sakId}/forklaring</code>. Filene <code>16</code> og <code>44</code> er forklaringene for vedtakene i Sak A og C, frosne øyeblikksbilder, og vises bare som rådata her. Ingen enkeltoppslag av kilder, regler, vilkår eller rettskilder, for de følger med som <code>referansedata</code>. Sak B har ikke noe vedtak, men kan likevel vises fullt ut.</p>
           </div>
           <div class="callout">
             <h3>Forespørsel og svar</h3>
-            <p><code>request</code> er det et kallende system sender. <code>response</code> er det API-et lagrer og returnerer, med id-er og beregnede felt (som <code>automatiseringsGrad</code>, <code>erLaast</code> og <code>delvurderingIder</code>) som API-et selv setter. Id-ene genereres av API-et og blir nye ved hver kjøring.</p>
+            <p><code>request</code> er det et kallende system sender. <code>response</code> er det API-et lagrer og returnerer, med id-er og beregnede felt (som <code>automatiseringsGrad</code>, <code>erLaast</code> og <code>delvurderingIder</code>) som API-et selv setter. Id-ene genereres av API-et og blir nye ved hver kjøring. Filene spilles inn på nytt med <a href="https://github.com/FinnurO/forklaringsmodell-api/blob/master/visning/spill-inn-eksempel.mjs" target="_blank" rel="noopener"><code>visning/spill-inn-eksempel.mjs</code></a>, som leser forespørslene for Sak A og B fra filene selv.</p>
           </div>
           <div id="json-files"><p class="footnote">Laster filoversikten …</p></div>
           <noscript><p>Uten JavaScript: se <a href="data/index.json">oversikten over alle filene</a>.</p></noscript>
         </section>
 
         <section id="kjor-selv">
-          <span class="section-num">10 · Kjør det selv</span>
+          <span class="section-num">11 · Kjør det selv</span>
           <h2>Scenarioene er integrasjonstester</h2>
-          <p class="intro">Sak A kjøres fra start til slutt av testen <a href="https://github.com/FinnurO/forklaringsmodell-api/blob/master/tests/Forklaringsmodell.Tests/Integration/PiperehabiliteringScenarioTests.cs" target="_blank" rel="noopener"><code>PiperehabiliteringScenarioTests</code></a>, med de samme tre delvilkårene, og testen kontrollerer treet. Sak B-testen er en forenklet variant med ett delvilkår. JSON-filene og dataene på siden kommer fra en egen kjøring mot API-et med samme flyt, og er ikke testens egen utskrift.</p>
+          <p class="intro">Sak A kjøres fra start til slutt av testen <a href="https://github.com/FinnurO/forklaringsmodell-api/blob/master/tests/Forklaringsmodell.Tests/Integration/PiperehabiliteringScenarioTests.cs" target="_blank" rel="noopener"><code>PiperehabiliteringScenarioTests</code></a>, med de samme tre delvilkårene, og testen kontrollerer treet. Sak B-testen er en forenklet variant med ett delvilkår. Flyten i Sak C, med modellresultat, bidrag per faktum og en anbefaling som ikke ble fulgt, kjøres av <a href="https://github.com/FinnurO/forklaringsmodell-api/blob/master/tests/Forklaringsmodell.Tests/Integration/KiKontrollScenarioTests.cs" target="_blank" rel="noopener"><code>KiKontrollScenarioTests</code></a>. JSON-filene og dataene på siden kommer fra en egen kjøring mot API-et med samme flyt, og er ikke testens egen utskrift.</p>
           <span class="code-label">Kjør bare piperehabilitering-scenarioene</span>
           <pre class="code"><code>git clone https://github.com/FinnurO/forklaringsmodell-api
 cd forklaringsmodell-api
-dotnet test --filter "FullyQualifiedName~Piperehabilitering"</code></pre>
+dotnet test --filter "FullyQualifiedName~Piperehabilitering|FullyQualifiedName~KiKontroll"</code></pre>
           <span class="code-label">Alle tester, og start API-et lokalt</span>
           <pre class="code"><code>dotnet test
 dotnet run --project src/Forklaringsmodell.Api</code></pre>
@@ -299,7 +319,7 @@ dotnet run --project src/Forklaringsmodell.Api</code></pre>
 </footer>
 
 <script type="module">
-import { normaliser, byggVisning, tilHtml, tilMarkdown, tilTekst, visningCss } from '../assets/js/forklaring-visning.mjs';
+import { normaliser, byggVisning, tilHtml, tilMarkdown, tilTekst, visningCss, byggPartsvisning, partsHtml } from '../assets/js/forklaring-visning.mjs';
 
 // Stilark for lesevisningen (klassene fv-*), fra modulen selv.
 const stil = document.createElement('style');
@@ -333,7 +353,7 @@ function highlight(text) {
 // ---------------------------------------------------------------------------------------------
 const indeks = hentJson('data/index.json');
 const SAK_FORKLARING = '/api/saker/{sakId}/forklaring';
-const GRUPPE = { a: /^Sak A/, b: /^Sak B/ };
+const GRUPPE = { a: /^Sak A/, b: /^Sak B/, c: /^Sak C/ };
 const lastet = {};
 
 function sak(nokkel) {
@@ -341,7 +361,7 @@ function sak(nokkel) {
     lastet[nokkel] = indeks.then((liste) => {
       const entry = liste.find((e) => e.method === 'GET' && e.path === SAK_FORKLARING && GRUPPE[nokkel].test(e.group));
       if (!entry) throw new Error('Fant ikke sak-forklaringen i oversikten.');
-      return hentJson('data/' + encodeURI(entry.file)).then((doc) => ({ entry, doc, vm: byggVisning(doc), rad: normaliser(doc) }));
+      return hentJson('data/' + encodeURI(entry.file)).then((doc) => ({ entry, doc, vm: byggVisning(doc), pm: byggPartsvisning(doc), rad: normaliser(doc) }));
     });
   }
   return lastet[nokkel];
@@ -392,7 +412,7 @@ sak('a').then(({ vm, rad }) => {
 }).catch(() => feil($('vilkar-box')));
 
 // ---------------------------------------------------------------------------------------------
-// Seksjon 4 og 5: lesevisningen av hver sak
+// Seksjon 4 og 5: lesevisningen av Sak A og Sak B
 // ---------------------------------------------------------------------------------------------
 [['a', 'sak-a'], ['b', 'sak-b']].forEach(([nokkel, seksjon]) => {
   const rot = $(seksjon);
@@ -405,7 +425,42 @@ sak('a').then(({ vm, rad }) => {
 });
 
 // ---------------------------------------------------------------------------------------------
-// Seksjon 6: hele saken i ett kall, med formatbryter
+// Seksjon 6: Sak C, med bryter mellom forvaltningens visning og partsvisningen
+// ---------------------------------------------------------------------------------------------
+(function () {
+  const host = $('c-root');
+  const bryter = $('c-visning');
+  const hint = $('c-hint');
+  if (!host || !bryter) return;
+  const HINT = {
+    full: 'Alt som er registrert, også låsing, eskalering, modellresultat og bidrag som tall.',
+    part: 'Skrevet for den saken gjelder: hva som ble bestemt, hva som var automatisert, hva som var utslagsgivende, og om KI-anbefalingen ble fulgt. Uten interne opplysninger.',
+  };
+  let visning = 'full';
+  function tegn() {
+    sak('c').then(({ vm, pm }) => {
+      $('sak-c').querySelector('h2').textContent = vm.tittel;
+      $('c-intro').innerHTML = vm.sak ? '<span class="sak-id">sak ' + esc(vm.sak.id) + '</span>' : '';
+      host.innerHTML = visning === 'part' ? partsHtml(pm) : tilHtml(vm);
+      hint.textContent = HINT[visning];
+    }).catch(() => feil(host));
+  }
+  bryter.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-visning]');
+    if (!b) return;
+    visning = b.getAttribute('data-visning');
+    bryter.querySelectorAll('button').forEach((x) => {
+      const pa = x === b;
+      x.setAttribute('aria-pressed', pa ? 'true' : 'false');
+      if (pa) x.removeAttribute('data-variant'); else x.setAttribute('data-variant', 'secondary');
+    });
+    tegn();
+  });
+  tegn();
+})();
+
+// ---------------------------------------------------------------------------------------------
+// Seksjon 7: hele saken i ett kall, med formatbryter
 // ---------------------------------------------------------------------------------------------
 (function () {
   const panel = $('sf-panel');
@@ -421,7 +476,7 @@ sak('a').then(({ vm, rad }) => {
     const rd = r.referansedata;
     const rader = [
       ['sak', 'Selve saken', esc(r.sak.tittel) + ' (' + esc(r.sak.status) + ')'],
-      ['oppsummering', 'Tellinger til en oversikt', 'harVedtak ' + r.oppsummering.harVedtak + ', ' + r.oppsummering.antallVurderinger + ' vurderinger, ' + r.oppsummering.antallEskalerteVurderinger + ' eskalerte'],
+      ['oppsummering', 'Tellinger til en oversikt', 'harVedtak ' + r.oppsummering.harVedtak + ', ' + r.oppsummering.antallVurderinger + ' vurderinger, ' + r.oppsummering.antallEskalerteVurderinger + ' eskalerte' + (r.oppsummering.antallAnbefalingerVurdert ? ', ' + r.oppsummering.antallAvvikFraAnbefaling + ' av ' + r.oppsummering.antallAnbefalingerVurdert + ' KI-anbefalinger ikke fulgt' : '')],
       ['relasjoner', 'Koblinger til andre saker', r.relasjoner.length],
       ['faktum', 'Alle faktum i saken', r.faktum.length + ' (' + laast(r.faktum) + ' låst)'],
       ['vurderinger', 'Alle vurderinger, flat liste', r.vurderinger.length + ' (' + laast(r.vurderinger) + ' låst)'],
@@ -447,6 +502,7 @@ sak('a').then(({ vm, rad }) => {
 
   const FORMATER = {
     lese: { ende: null },
+    part: { ende: null },
     md: { ende: 'md', mime: 'text/markdown;charset=utf-8', lag: (vm) => tilMarkdown(vm), merke: 'Markdown' },
     tekst: { ende: 'txt', mime: 'text/plain;charset=utf-8', lag: (vm) => tilTekst(vm), merke: 'Ren tekst' },
     json: { ende: null },
@@ -502,9 +558,13 @@ sak('a').then(({ vm, rad }) => {
     return pre;
   }
 
-  function visUt(vm) {
+  function visUt({ vm, pm }) {
     ut.textContent = '';
-    if (aktivFormat === 'lese') {
+    if (aktivFormat === 'part') {
+      const d = document.createElement('div');
+      d.innerHTML = partsHtml(pm);
+      ut.appendChild(d);
+    } else if (aktivFormat === 'lese') {
       const d = document.createElement('div');
       d.innerHTML = tilHtml(vm);
       ut.appendChild(d);
@@ -521,10 +581,11 @@ sak('a').then(({ vm, rad }) => {
   function render() {
     const mitt = ++teller;
     panel.innerHTML = '<p class="footnote">Laster svaret …</p>';
-    sak(aktivSak).then(({ entry, doc, vm }) => {
+    sak(aktivSak).then((lastetSak) => {
+      const { entry, doc } = lastetSak;
       if (mitt !== teller) return;
       panel.innerHTML = banner(entry, doc) + '<h3>Svarets oppbygning</h3><p class="hint">Alt på toppnivå, og hva det inneholder her.</p>' + oppbygning(doc.response);
-      visUt(vm);
+      visUt(lastetSak);
     }).catch(() => { if (mitt === teller) { feil(panel); ut.textContent = ''; } });
   }
 
@@ -548,14 +609,14 @@ sak('a').then(({ vm, rad }) => {
     if (!b) return;
     aktivFormat = b.getAttribute('data-format');
     marker(formatBryter, 'data-format', aktivFormat);
-    sak(aktivSak).then(({ vm }) => visUt(vm)).catch(() => {});
+    sak(aktivSak).then(visUt).catch(() => {});
   });
 
   render();
 })();
 
 // ---------------------------------------------------------------------------------------------
-// Seksjon 9: filoversikten med alle 28 kall
+// Seksjon 10: filoversikten med alle kallene
 // ---------------------------------------------------------------------------------------------
 (function () {
   const host = $('json-files');

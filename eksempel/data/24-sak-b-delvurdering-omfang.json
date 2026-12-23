@@ -3,33 +3,40 @@
   "path": "/api/saker/{sakId}/vurderinger",
   "status": 201,
   "request": {
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Tiltaket er begrenset til innvendig fôring, ingen utvendig dimensjonsendring => regnes som rehabilitering/reparasjon",
     "eskalert": false,
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "8cb1269a-5960-4317-974b-93849a3aebc4",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "a6a658fb-16f2-4265-a26b-ef0a7b770f5f",
     "faktumIder": [
-      "37b29d8c-9329-42c8-9578-20d5c087bd41"
+      "22c2cc90-a065-4260-9161-926a2afe8f79"
     ]
   },
   "response": {
-    "vurderingId": "ea48bbbd-0a29-4332-af76-9d11ecf10927",
-    "sakId": "79805baa-3a6d-42fa-b3ae-639e5a9f0acb",
-    "regelId": "d28223fb-fad8-4107-bedd-b22e938a4db9",
+    "vurderingId": "bd18e4d9-5467-43f9-8beb-85ddbe2f6e14",
+    "sakId": "de5dd47b-fb8f-4171-bd21-c85cd3267408",
+    "regelId": "bf0af8c8-8884-47ac-ac95-f33c1dc86994",
     "type": "Deterministisk",
     "utfall": "Oppfylt",
     "beregningsspor": "Tiltaket er begrenset til innvendig fôring, ingen utvendig dimensjonsendring => regnes som rehabilitering/reparasjon",
     "konfidens": null,
     "eskalert": false,
+    "modellResultat": null,
+    "modellTerskel": null,
+    "forklaringsmetode": null,
+    "faktumBidrag": [],
+    "anbefalingVurderingId": null,
+    "anbefalingFulgt": null,
+    "avvikBegrunnelse": [],
     "hovedhensyn": [],
     "forkastedeUtfall": [],
-    "vilkarId": "edd70119-f3dd-498e-9fc7-9ec6f64c55f9",
-    "forelderVurderingId": "8cb1269a-5960-4317-974b-93849a3aebc4",
+    "vilkarId": "366adbba-3321-441f-927d-7ba220640a0f",
+    "forelderVurderingId": "a6a658fb-16f2-4265-a26b-ef0a7b770f5f",
     "erLaast": false,
     "faktumIder": [
-      "37b29d8c-9329-42c8-9578-20d5c087bd41"
+      "22c2cc90-a065-4260-9161-926a2afe8f79"
     ],
     "rettskildeIder": [],
     "refererteVurderingIder": [],

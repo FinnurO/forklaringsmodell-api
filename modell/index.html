@@ -274,12 +274,15 @@
 
           <div class="entity-card" id="vurdering">
             <h3>Vurdering</h3>
-            <p>En regel anvendt på faktum i en sak. Dekker deterministisk regel, generativ KI og skjønn, og dokumenterer også vilkår som ikke ble vurdert.</p>
+            <p>En regel anvendt på faktum i en sak. Dekker deterministisk regel, generativ KI, statistisk modell og skjønn, og dokumenterer også vilkår som ikke ble vurdert.</p>
             <dl>
               <dt>Utfall</dt><dd>UtfallType (se kapittel 04)</dd>
               <dt>Type</dt><dd>faktisk brukt VurderingsType, kan avvike fra regelens ved eskalering</dd>
               <dt>Beregningsspor</dt><dd>input, mellomverdier og begrunnelse</dd>
-              <dt>Konfidens</dt><dd>0–1, for generativ KI; Eskalert settes ved lav konfidens</dd>
+              <dt>Konfidens</dt><dd>0–1, bare for generativ KI; Eskalert settes ved lav konfidens</dd>
+              <dt>ModellResultat</dt><dd>bare for statistisk modell, med valgfri terskel; Eskalert settes nær terskelen (regel 3.19)</dd>
+              <dt>Forklaringsmetode</dt><dd>metoden bak bidrag per faktum, f.eks. SHAP; selve bidraget lagres på koblingen til faktumet (regel 3.20)</dd>
+              <dt>AnbefalingFulgt</dt><dd>skjønn som tok stilling til en KI-anbefaling i samme sak; begrunnelse påkrevd når den ikke ble fulgt (regel 3.21)</dd>
               <dt>Hovedhensyn</dt><dd>flerspråklig; obligatorisk ved skjønn</dd>
               <dt>ForelderVurderingId</dt><dd>delvurdering i samme sak</dd>
             </dl>
@@ -358,7 +361,7 @@
 
         </div>
         <div class="prose" style="margin-top:var(--ds-size-5);">
-          <p><code>ForklaringsloggOppforing</code> er en generisk referanserad (type pluss <code>ReferanseId</code>) som gjør at loggen kan peke på tre ulike slags rader uten tre separate koblingstabeller. Koblingstabeller som <code>VurderingFaktum</code> og <code>RegelRettskilde</code> er rene mange-til-mange-tabeller og vises som lister av id-er i API-et (<code>faktumIder</code>, <code>rettskildeIder</code> og så videre).</p>
+          <p><code>ForklaringsloggOppforing</code> er en generisk referanserad (type pluss <code>ReferanseId</code>) som gjør at loggen kan peke på tre ulike slags rader uten tre separate koblingstabeller. Koblingstabeller som <code>VurderingFaktum</code> og <code>RegelRettskilde</code> er mange-til-mange-tabeller og vises som lister av id-er i API-et (<code>faktumIder</code>, <code>rettskildeIder</code> og så videre). Fra v1.9.0 kan <code>VurderingFaktum</code> også ha et bidrag, som vises som <code>faktumBidrag</code> på vurderingen.</p>
         </div>
       </section>
 
@@ -378,7 +381,7 @@
               <tr><td style="white-space:nowrap;"><code>StrukturType</code></td><td>Faktum.Struktur</td><td><code>Strukturert</code>, <code>Ustrukturert</code></td><td></td></tr>
               <tr><td style="white-space:nowrap;"><code>KildeType</code></td><td>Kilde.Type</td><td><code>AutoritativtRegister</code>, <code>Soknad</code>, <code>TredjepartsUttalelse</code>, <code>AnnenKilde</code></td><td>I tillegg har Kilde en egen Autoritativ-flagg</td></tr>
               <tr><td style="white-space:nowrap;"><code>RettskildeType</code></td><td>Rettskilde.Type</td><td><code>Lov</code>, <code>Forskrift</code>, <code>Rundskriv</code>, <code>Forarbeider</code>, <code>Rettspraksis</code>, <code>InternasjonalRett</code>, <code>Forvaltningspraksis</code></td><td>Bare Lov og Forskrift har VersjonDato og EliReferanse</td></tr>
-              <tr><td style="white-space:nowrap;"><code>VurderingsType</code></td><td>Regel.Type, Vurdering.Type</td><td><code>Deterministisk</code>, <code>GenerativKI</code>, <code>Skjonn</code></td><td>Vurderingens faktiske type kan avvike fra regelens ved eskalering</td></tr>
+              <tr><td style="white-space:nowrap;"><code>VurderingsType</code></td><td>Regel.Type, Vurdering.Type</td><td><code>Deterministisk</code>, <code>GenerativKI</code>, <code>Skjonn</code>, <code>StatistiskModell</code></td><td>Vurderingens faktiske type kan avvike fra regelens ved eskalering. <code>StatistiskModell</code> (v1.9.0) har eget modellresultat i stedet for konfidens</td></tr>
               <tr><td style="white-space:nowrap;"><code>UtfallType</code></td><td>Vurdering.Utfall</td><td><code>Oppfylt</code>, <code>IkkeOppfylt</code>, <code>Uaktuelt</code>, <code>IkkeVurdert</code>, <code>Uavklart</code></td><td>Se kapittel 04</td></tr>
               <tr><td style="white-space:nowrap;"><code>GrunnlagsType</code></td><td>Vilkar.Grunnlagstype</td><td><code>Rettslig</code>, <code>InternPraksis</code>, <code>Datakvalitet</code></td><td>Rettslig krever minst én rettskilde (regel 3.15)</td></tr>
               <tr><td style="white-space:nowrap;"><code>AutomatiseringsGrad</code></td><td>Vedtak.AutomatiseringsGrad</td><td><code>Helautomatisert</code>, <code>DelvisAutomatisert</code>, <code>Manuell</code></td><td>Beregnes av serveren, settes ikke av klienten</td></tr>
@@ -423,11 +426,11 @@
           <p>En vurdering skal opprettes selv når vilkåret ikke ble vurdert. Fravær av en rad skal aldri være eneste dokumentasjon på at noe ikke ble vurdert, og årsaken skal fremgå av <code>Beregningsspor</code>.</p>
 
           <h3>Tre pekere som lett forveksles</h3>
-          <p>En vurdering kan merkes med et katalogvilkår, kobles til en forelder i samme sak og sitere vurderinger fra andre saker. Dette er tre ulike ting:</p>
+          <p>En vurdering kan merkes med et katalogvilkår, kobles til en forelder i samme sak, sitere vurderinger fra andre saker og ta stilling til en KI-anbefaling i samme sak. Dette er fire ulike ting:</p>
         </div>
         <div class="table-scroll">
           <table class="ds-table">
-            <caption class="sr-only" style="position:absolute; left:-999px;">Sammenligning av VilkarId, ForelderVurderingId og RefererteVurderingIder</caption>
+            <caption class="sr-only" style="position:absolute; left:-999px;">Sammenligning av VilkarId, ForelderVurderingId, RefererteVurderingIder og AnbefalingVurderingId</caption>
             <thead>
               <tr><th scope="col">Felt</th><th scope="col">Peker til</th><th scope="col">Rekkevidde</th><th scope="col">Regel</th></tr>
             </thead>
@@ -435,6 +438,7 @@
               <tr><td style="white-space:nowrap;"><code>VilkarId</code></td><td>et katalogvilkår (<code>Vilkar</code>)</td><td>Ren merking av hvilket vilkår vurderingen gjelder. Ingen validering av struktur, samme kategori som <code>RettskildeIder</code>.</td><td>3.18</td></tr>
               <tr><td style="white-space:nowrap;"><code>ForelderVurderingId</code></td><td>en annen vurdering i <em>samme</em> sak</td><td>Et tre innad i saken (v1.6.0). Forelderen må tilhøre samme sak, men trenger ikke være frosset. API-et gir også en beregnet liste <code>DelvurderingIder</code>.</td><td>3.18</td></tr>
               <tr><td style="white-space:nowrap;"><code>RefererteVurderingIder</code></td><td>vurderinger i <em>andre</em> saker</td><td>Kryss-sak-sitering. Peker kun til rader som allerede er frosset, og er alltid skrivebeskyttet: en vurdering kan lese fra en annen sak, men aldri endre den.</td><td>3.11</td></tr>
+              <tr><td style="white-space:nowrap;"><code>AnbefalingVurderingId</code></td><td>en KI- eller modellvurdering i <em>samme</em> sak</td><td>Bare på skjønn (v1.9.0). Sier hvilken anbefaling saksbehandleren tok stilling til, sammen med <code>AnbefalingFulgt</code>. Anbefalingen må fryses i samme vedtak.</td><td>3.21</td></tr>
             </tbody>
           </table>
         </div>

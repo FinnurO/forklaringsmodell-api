@@ -1,0 +1,100 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/vurderinger",
+  "status": 201,
+  "request": {
+    "regelId": "801325a3-e6cb-4c21-b55b-bc8677abe036",
+    "type": "Skjonn",
+    "utfall": "Oppfylt",
+    "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+    "faktumIder": [
+      "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+      "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+    ],
+    "rettskildeIder": [
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+    ],
+    "hovedhensyn": [
+      {
+        "spraakKode": "nb",
+        "verdi": "Foretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvikene ved tidligere tilsyn gjaldt våtrom, ikke skorstein, og er lukket."
+      },
+      {
+        "spraakKode": "nn",
+        "verdi": "Føretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvika ved tidlegare tilsyn galdt våtrom, ikkje skorstein, og er lukka."
+      }
+    ],
+    "forkastedeUtfall": [
+      {
+        "spraakKode": "nb",
+        "verdi": "Å be om tilleggsdokumentasjon ble vurdert, men ville ikke gitt mer enn den sentrale godkjenningen allerede viser."
+      }
+    ],
+    "anbefalingVurderingId": "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+    "anbefalingFulgt": false,
+    "avvikBegrunnelse": [
+      {
+        "spraakKode": "nb",
+        "verdi": "Modellen legger stor vekt på tilsynsavvik fra et annet fagområde. De sier lite om kompetansen på skorstein, som den sentrale godkjenningen dokumenterer."
+      },
+      {
+        "spraakKode": "nn",
+        "verdi": "Modellen legg stor vekt på tilsynsavvik frå eit anna fagområde. Dei seier lite om kompetansen på skorstein, som den sentrale godkjenninga dokumenterer."
+      }
+    ]
+  },
+  "response": {
+    "vurderingId": "938d5c25-553c-4e94-b138-0e911a22e600",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "regelId": "801325a3-e6cb-4c21-b55b-bc8677abe036",
+    "type": "Skjonn",
+    "utfall": "Oppfylt",
+    "beregningsspor": null,
+    "konfidens": null,
+    "eskalert": false,
+    "modellResultat": null,
+    "modellTerskel": null,
+    "forklaringsmetode": null,
+    "faktumBidrag": [],
+    "anbefalingVurderingId": "ae027516-0d5d-4f83-a75e-e05a52cc9693",
+    "anbefalingFulgt": false,
+    "avvikBegrunnelse": [
+      {
+        "spraakKode": "nb",
+        "verdi": "Modellen legger stor vekt på tilsynsavvik fra et annet fagområde. De sier lite om kompetansen på skorstein, som den sentrale godkjenningen dokumenterer."
+      },
+      {
+        "spraakKode": "nn",
+        "verdi": "Modellen legg stor vekt på tilsynsavvik frå eit anna fagområde. Dei seier lite om kompetansen på skorstein, som den sentrale godkjenninga dokumenterer."
+      }
+    ],
+    "hovedhensyn": [
+      {
+        "spraakKode": "nb",
+        "verdi": "Foretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvikene ved tidligere tilsyn gjaldt våtrom, ikke skorstein, og er lukket."
+      },
+      {
+        "spraakKode": "nn",
+        "verdi": "Føretaket har gyldig sentral godkjenning for akkurat denne kategorien. Avvika ved tidlegare tilsyn galdt våtrom, ikkje skorstein, og er lukka."
+      }
+    ],
+    "forkastedeUtfall": [
+      {
+        "spraakKode": "nb",
+        "verdi": "Å be om tilleggsdokumentasjon ble vurdert, men ville ikke gitt mer enn den sentrale godkjenningen allerede viser."
+      }
+    ],
+    "vilkarId": null,
+    "forelderVurderingId": "9212b3b9-7a0a-496a-bb55-6ae32981cb29",
+    "erLaast": false,
+    "faktumIder": [
+      "20c0c13d-e94e-4f6a-9024-5f2d2126f282",
+      "6a339ccc-c1ec-4f7c-be7b-0174a3db4ac9"
+    ],
+    "rettskildeIder": [
+      "c5c6faf6-39e3-4e7c-a713-093f2ca3a091"
+    ],
+    "refererteVurderingIder": [],
+    "delvurderingIder": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/faktum",
+  "status": 201,
+  "request": {
+    "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Tiltaket er innvendig fôring av eksisterende skorstein. Ingen endring av utvendige dimensjoner."
+  },
+  "response": {
+    "faktumId": "5a05b128-b8df-4b12-a5eb-378a80bb2f74",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Tiltaket er innvendig fôring av eksisterende skorstein. Ingen endring av utvendige dimensjoner.",
+    "avledetFraFaktumId": null,
+    "innhentetTidspunkt": "2026-12-23T18:56:45.8414146+00:00",
+    "rettskildeIder": [],
+    "erLaast": false
+  }
+}

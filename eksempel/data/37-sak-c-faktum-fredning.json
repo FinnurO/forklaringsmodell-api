@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/saker/{sakId}/faktum",
+  "status": 201,
+  "request": {
+    "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Bygningen er ikke registrert som fredet eller verneverdig i kommunens kulturminneregister."
+  },
+  "response": {
+    "faktumId": "9fbf5338-4f94-49ad-bdd7-c9c38608b534",
+    "sakId": "2aa952ed-b8ab-4c10-b622-124d59f5c901",
+    "kildeId": "ed3d13b3-6fb6-494a-8484-76b91ba05afa",
+    "type": "Raatt",
+    "struktur": "Strukturert",
+    "verdi": "Bygningen er ikke registrert som fredet eller verneverdig i kommunens kulturminneregister.",
+    "avledetFraFaktumId": null,
+    "innhentetTidspunkt": "2026-12-23T18:56:45.8810115+00:00",
+    "rettskildeIder": [],
+    "erLaast": false
+  }
+}
