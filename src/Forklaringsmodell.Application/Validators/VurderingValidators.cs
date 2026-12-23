@@ -90,7 +90,7 @@ public class OpprettVurderingDtoValidator : AbstractValidator<OpprettVurderingDt
 
         RuleFor(x => x.Forklaringsmetode).MaximumLength(200);
 
-        // Regel 3.21: når et menneske tar stilling til en KI-/modellanbefaling, skal det
+        // Regel 3.21: når en vurdering (av hvilken som helst type) tar stilling til en KI-/modellanbefaling, skal det
         // registreres om den ble fulgt, og et avvik skal begrunnes. Selve pekeren (samme
         // sak, riktig type) kontrolleres i VurderingService, som har databasen.
         RuleFor(x => x.AnbefalingFulgt)
@@ -102,11 +102,6 @@ public class OpprettVurderingDtoValidator : AbstractValidator<OpprettVurderingDt
             .NotNull()
             .WithMessage("AnbefalingVurderingId er obligatorisk når AnbefalingFulgt er satt.")
             .When(x => x.AnbefalingFulgt.HasValue);
-
-        RuleFor(x => x.Type)
-            .Equal(VurderingsType.Skjonn)
-            .WithMessage("Bare en skjønnsvurdering (Type == Skjonn) kan ta stilling til en KI-anbefaling.")
-            .When(x => x.AnbefalingVurderingId.HasValue);
 
         RuleFor(x => x.AvvikBegrunnelse)
             .NotEmpty()

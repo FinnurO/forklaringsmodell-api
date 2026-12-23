@@ -148,7 +148,7 @@ Hver node i `vurderinger` har:
 | `eskalert`, `laast`, `konfidens` | Status. `konfidens` er `null` når den ikke er satt. |
 | `modellResultat`, `modellTerskel` | Resultatet fra en statistisk modell og terskelen det ble sammenlignet med (regel 3.19), ellers `null`. |
 | `forklaringsmetode` | Metoden som ga bidragene per faktum, for eksempel SHAP (regel 3.20), ellers `null`. |
-| `anbefaling` | For en skjønnsvurdering som tok stilling til en KI- eller modellanbefaling (regel 3.21): `{ id, fulgt, begrunnelse, type, utfall, modellResultat }`, ellers `null`. |
+| `anbefaling` | For en vurdering som tok stilling til en KI- eller modellanbefaling (regel 3.21): `{ id, fulgt, begrunnelse, type, utfall, modellResultat }`, ellers `null`. |
 | `beregningsspor` | Tekst fra svaret, eller `null`. |
 | `hovedhensyn`, `forkastedeUtfall` | Flerspråklig tekst: `{ tekst, sprak, andre }`, eller `null`. |
 | `vilkar` | Katalogvilkåret vurderingen gjelder: `{ navn, kode, kodeverk, tekst }`, eller `null`. |

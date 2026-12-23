@@ -25,7 +25,7 @@ public class VurderingDto
     /// <summary>Bidrag per faktum (regel 3.20). Hvert FaktumId må også stå i FaktumIder.</summary>
     public List<FaktumBidragDto> FaktumBidrag { get; set; } = new();
 
-    /// <summary>KI- eller modellvurderingen i samme sak denne menneskelige vurderingen tok stilling til (regel 3.21).</summary>
+    /// <summary>KI- eller modellvurderingen i samme sak denne vurderingen tok stilling til (regel 3.21). Alle vurderingstyper.</summary>
     public Guid? AnbefalingVurderingId { get; set; }
 
     /// <summary>Om anbefalingen ble fulgt (regel 3.21). Obligatorisk når AnbefalingVurderingId er satt.</summary>
@@ -72,7 +72,7 @@ public class OpprettVurderingDto
     /// <summary>Bidrag per faktum (regel 3.20). Hvert FaktumId må også stå i FaktumIder.</summary>
     public List<FaktumBidragDto> FaktumBidrag { get; set; } = new();
 
-    /// <summary>KI- eller modellvurderingen i samme sak denne menneskelige vurderingen tok stilling til (regel 3.21).</summary>
+    /// <summary>KI- eller modellvurderingen i samme sak denne vurderingen tok stilling til (regel 3.21). Alle vurderingstyper.</summary>
     public Guid? AnbefalingVurderingId { get; set; }
 
     /// <summary>Om anbefalingen ble fulgt (regel 3.21). Obligatorisk når AnbefalingVurderingId er satt.</summary>

@@ -218,7 +218,7 @@ test('KI-anbefaling: fulgt eller ikke, med begrunnelse og telling (regel 3.21)',
   const md = tilMarkdown(vm);
   assert.match(md, /Fulgte ikke anbefalingen \(Statistisk modell: Ikke oppfylt, modellresultat 0\.83\)/);
   assert.match(md, /Begrunnelse for avvik: Modellen vekter gamle avvik for tungt\./);
-  assert.ok(vm.merknader.some((m) => /1 KI-anbefaling\(er\): 0 fulgt, 1 ikke fulgt/.test(m.tekst)));
+  assert.ok(vm.merknader.some((m) => /1 vurdering tok stilling til en KI- eller modellanbefaling: 0 fulgt, 1 ikke fulgt/.test(m.tekst)));
   assert.match(tilHtml(vm), /fulgte ikke anbefalingen/);
 });
 

@@ -36,13 +36,13 @@ public class Vurdering
     public string? Forklaringsmetode { get; set; }
 
     /// <summary>
-    /// KI- eller modellvurderingen i samme sak som denne menneskelige vurderingen tok
-    /// stilling til (Type GenerativKI eller StatistiskModell). Regel 3.21.
+    /// KI- eller modellvurderingen i samme sak som denne vurderingen tok stilling til
+    /// (Type GenerativKI eller StatistiskModell). Alle vurderingstyper kan peke hit. Regel 3.21.
     /// </summary>
     public Guid? AnbefalingVurderingId { get; set; }
 
     /// <summary>
-    /// Om saksbehandleren fulgte anbefalingen i AnbefalingVurderingId. Obligatorisk når
+    /// Om denne vurderingen fulgte anbefalingen i AnbefalingVurderingId. Obligatorisk når
     /// AnbefalingVurderingId er satt, og bare tillatt da (regel 3.21).
     /// </summary>
     public bool? AnbefalingFulgt { get; set; }

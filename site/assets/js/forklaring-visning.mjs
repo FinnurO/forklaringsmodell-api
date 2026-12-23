@@ -330,7 +330,7 @@ function lagMerknader(d, v, alleNoder, manglende) {
   }
 
   if (t.anbefalingerVurdert > 0) {
-    m.push({ niva: 'info', tekst: `Saksbehandler tok stilling til ${t.anbefalingerVurdert} KI-anbefaling(er): ${t.anbefalingerFulgt} fulgt, ${t.avvikFraAnbefaling} ikke fulgt (regel 3.21).` });
+    m.push({ niva: 'info', tekst: `${t.anbefalingerVurdert} vurdering${t.anbefalingerVurdert === 1 ? '' : 'er'} tok stilling til en KI- eller modellanbefaling: ${t.anbefalingerFulgt} fulgt, ${t.avvikFraAnbefaling} ikke fulgt (regel 3.21).` });
   }
 
   const ikkeAvgjort = alleNoder.filter((n) => !n.erKonklusjon);
@@ -785,9 +785,9 @@ function automatiseringslinjer(a) {
   const totalt = a.kiFulgt + a.kiIkkeFulgt;
   if (totalt) {
     const anb = totalt === 1 ? 'anbefalingen' : `${totalt} anbefalinger`;
-    if (!a.kiIkkeFulgt) l.push(`Saksbehandleren fulgte ${totalt === 1 ? anb : `alle ${anb}`} fra KI eller modell.`);
-    else if (!a.kiFulgt) l.push(`Saksbehandleren fulgte ikke ${totalt === 1 ? anb : `noen av ${anb}`} fra KI eller modell.`);
-    else l.push(`Saksbehandleren fulgte ${a.kiFulgt} av ${anb} fra KI eller modell, og gikk bort fra ${a.kiIkkeFulgt}.`);
+    if (!a.kiIkkeFulgt) l.push(`${totalt === 1 ? 'Anbefalingen' : `Alle ${anb}`} fra KI eller modell ble fulgt.`);
+    else if (!a.kiFulgt) l.push(`${totalt === 1 ? 'Anbefalingen' : `Ingen av ${anb}`} fra KI eller modell ble ${totalt === 1 ? 'ikke ' : ''}fulgt.`);
+    else l.push(`${a.kiFulgt} av ${anb} fra KI eller modell ble fulgt, og ${a.kiIkkeFulgt} ble ikke fulgt.`);
   }
   return l;
 }
@@ -818,7 +818,7 @@ export function partsMarkdown(pm) {
     o.push(`${inn}- **${p.tittel ? `${p.tittel}: ` : ''}${p.utfall}**${p.avgjorende ? ' (avgjørende)' : ''} — ${p.hvordan.toLowerCase()}`);
     if (p.begrunnelse) o.push(`${inn}  Begrunnelse: ${p.begrunnelse}`);
     if (p.ki) {
-      o.push(`${inn}  KI eller en statistisk modell anbefalte «${p.ki.anbefalte}». Saksbehandleren ${p.ki.fulgt ? 'fulgte anbefalingen' : 'fulgte ikke anbefalingen'}.`);
+      o.push(`${inn}  KI eller en statistisk modell anbefalte «${p.ki.anbefalte}». ${p.hvem === SAKSBEHANDLER ? 'Saksbehandleren' : 'Vurderingen'} ${p.ki.fulgt ? 'fulgte anbefalingen' : 'fulgte ikke anbefalingen'}.`);
       if (p.ki.begrunnelse) o.push(`${inn}  Hvorfor anbefalingen ikke ble fulgt: ${p.ki.begrunnelse}`);
       if (p.ki.viktigsteOpplysninger.length) o.push(`${inn}  ${p.ki.medBidrag ? 'Opplysningene som betydde mest for modellen' : 'Opplysninger modellen brukte'}: ${p.ki.viktigsteOpplysninger.map(opplysningTekst).join('; ')}`);
     }

@@ -64,7 +64,8 @@ public class KiAnbefalingValidatorTests
     [InlineData(VurderingsType.Deterministisk)]
     [InlineData(VurderingsType.GenerativKI)]
     [InlineData(VurderingsType.StatistiskModell)]
-    public async Task Bare_skjonn_kan_ta_stilling_til_en_anbefaling(VurderingsType type)
+    [InlineData(VurderingsType.Skjonn)]
+    public async Task Alle_vurderingstyper_kan_ta_stilling_til_en_anbefaling(VurderingsType type)
     {
         var dto = Skjonn(Guid.NewGuid(), true);
         dto.Type = type;
@@ -72,7 +73,8 @@ public class KiAnbefalingValidatorTests
 
         var r = await _validator.ValidateAsync(dto);
 
-        Assert.Contains(r.Errors, e => e.PropertyName == nameof(OpprettVurderingDto.Type));
+        Assert.DoesNotContain(r.Errors, e => e.PropertyName == nameof(OpprettVurderingDto.Type));
+        Assert.DoesNotContain(r.Errors, e => e.PropertyName == nameof(OpprettVurderingDto.AnbefalingVurderingId));
     }
 
     [Fact]
