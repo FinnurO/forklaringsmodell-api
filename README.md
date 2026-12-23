@@ -6,7 +6,7 @@
 
 ASP.NET Core Web API som lar en saksbehandlingsløsning fylle ut og lese ut informasjonsmodellen som **forklarer et vedtak** — kombinasjonen av forvaltningsloven § 25 (begrunnelse) og digital-rettsstats lag for automatisert forklaring (Kildelaget, Datalaget, Regellaget).
 
-Modellen dokumenterer et vedtak uavhengig av om vurderingen bak er deterministisk regelanvendelse, en generativ KI-vurdering eller et menneskelig skjønn — og uavhengig av om faktum er strukturert/ustrukturert eller kommer fra en autoritativ kilde.
+Modellen dokumenterer et vedtak uavhengig av om vurderingen bak er deterministisk regelanvendelse, en generativ KI-vurdering, en statistisk modell eller et menneskelig skjønn — og uavhengig av om faktum er strukturert/ustrukturert eller kommer fra en autoritativ kilde.
 
 **Kjerneprinsipp:** `Sak` er en levende saksmappe. `Vedtak` og `Forklaringslogg` er et frosset øyeblikksbilde. Alt som er referert av et frosset `Vedtak` er *append-only* — korrigeringer skjer ved å legge til nye rader, aldri ved å endre eksisterende.
 
@@ -51,7 +51,7 @@ erDiagram
 | `Faktum` | Rått eller subsumert data om saken, med kildehenvisning og evt. rettslig tilleggshjemmel. |
 | `Kilde` / `Rettskilde` | Hvor et faktum kom fra / hvilken lov, forskrift eller rundskriv som er hjemmel. |
 | `Regel` | Operasjonalisert regelversjon (DMN, Python, LLM-prompt …), koblet til én eller flere rettskilder. |
-| `Vurdering` | Resultatet av å anvende en `Regel` på fakta — deterministisk, generativ KI eller skjønn. Har alltid et `Utfall` (også når vilkåret ikke faktisk ble vurdert). |
+| `Vurdering` | Resultatet av å anvende en `Regel` på fakta — deterministisk, generativ KI, statistisk modell eller skjønn. Har alltid et `Utfall` (også når vilkåret ikke faktisk ble vurdert). |
 | `Vedtak` / `Forklaringslogg` | Det frosne øyeblikksbildet: hvilke faktum/vurderinger/partsmedvirkninger som forklarer utfallet. |
 | `Vedtaksvirkning` | En konkret virkning av vedtaket (tillatelse, plikt, ytelse, gebyr), evt. instans av en katalogført `Vilkar`. |
 | `Vilkar` | Gjenbrukbar vilkårskatalog (som `Regel`) — rettslig, intern praksis eller teknisk/datakvalitet-forankret. |

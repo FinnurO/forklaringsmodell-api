@@ -777,11 +777,18 @@ export function byggPartsvisning(input, valg = {}) {
 
 function automatiseringslinjer(a) {
   const l = [];
-  if (a.automatisk) l.push(`${a.automatisk} vurdering(er) ble gjort automatisk etter faste regler.`);
-  if (a.kiModell) l.push(`${a.kiModell} vurdering(er) ble gjort med KI eller en statistisk modell.`);
-  if (a.sendtVidere) l.push(`${a.sendtVidere} vurdering(er) kunne ikke avgjøres automatisk og ble sendt til en saksbehandler.`);
-  if (a.saksbehandler) l.push(`${a.saksbehandler} vurdering(er) ble gjort av en saksbehandler.`);
-  if (a.kiFulgt || a.kiIkkeFulgt) l.push(`Saksbehandleren fulgte ${a.kiFulgt} og fulgte ikke ${a.kiIkkeFulgt} av anbefalingene fra KI eller modell.`);
+  const ant = (n) => (n === 1 ? 'Én vurdering' : `${n} vurderinger`);
+  if (a.automatisk) l.push(`${ant(a.automatisk)} ble gjort automatisk etter faste regler.`);
+  if (a.kiModell) l.push(`${ant(a.kiModell)} ble gjort med KI eller en statistisk modell.`);
+  if (a.sendtVidere) l.push(`${ant(a.sendtVidere)} kunne ikke avgjøres automatisk og ble sendt til en saksbehandler.`);
+  if (a.saksbehandler) l.push(`${ant(a.saksbehandler)} ble gjort av en saksbehandler.`);
+  const totalt = a.kiFulgt + a.kiIkkeFulgt;
+  if (totalt) {
+    const anb = totalt === 1 ? 'anbefalingen' : `${totalt} anbefalinger`;
+    if (!a.kiIkkeFulgt) l.push(`Saksbehandleren fulgte ${totalt === 1 ? anb : `alle ${anb}`} fra KI eller modell.`);
+    else if (!a.kiFulgt) l.push(`Saksbehandleren fulgte ikke ${totalt === 1 ? anb : `noen av ${anb}`} fra KI eller modell.`);
+    else l.push(`Saksbehandleren fulgte ${a.kiFulgt} av ${anb} fra KI eller modell, og gikk bort fra ${a.kiIkkeFulgt}.`);
+  }
   return l;
 }
 
