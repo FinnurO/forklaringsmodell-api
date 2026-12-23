@@ -2,6 +2,12 @@
 
 Alle vesentlige endringer i dette prosjektet dokumenteres i denne filen.
 
+## [Ikke utgitt]
+
+### Endret
+
+- **Dokumentasjon av `Regel.RegeldefinisjonReferanse`**: pekeren kan være identifikatoren til et regelsett beskrevet med CPRMV (Core Public Rule Management Vocabulary). Ingen endring i felt, API eller validering. Se artikkelen om CPRMV på nettstedet.
+
 ## [1.8.0] — Standard lesevisning (parser)
 
 ### Lagt til

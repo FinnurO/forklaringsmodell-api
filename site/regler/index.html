@@ -251,7 +251,7 @@
           <div>
             <h3>Regeldefinisjonen er en peker, ikke en kopi</h3>
             <p><strong>Regelen.</strong> Selve regelartefaktet (for eksempel DMN-XML) lagres ikke i modellen. Feltet peker bare til hvor det ligger, og sammen med regel 4 gir det sporbarhet til nøyaktig hvilken regelversjon som ble kjørt.</p>
-            <p class="why"><strong>Hvorfor:</strong> Regelmotoren eier regelens innhold; modellen skal ikke duplisere det.<br><strong>Håndheves:</strong> <code>Regel.RegeldefinisjonReferanse</code> er et valgfritt tekstfelt som lagres som det er. Koden sjekker ikke at adressen peker på noe.</p>
+            <p class="why"><strong>Hvorfor:</strong> Regelmotoren eier regelens innhold; modellen skal ikke duplisere det.<br><strong>Håndheves:</strong> <code>Regel.RegeldefinisjonReferanse</code> er et valgfritt tekstfelt som lagres som det er. Koden sjekker ikke at adressen peker på noe. Adressen kan være en fri URI eller identifikatoren til et regelsett i CPRMV.</p>
           </div>
         </div>
       </section>
