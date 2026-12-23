@@ -17,6 +17,7 @@ public class VurderingConfiguration : IEntityTypeConfiguration<Vurdering>
         builder.Property(x => x.Eskalert).IsRequired();
         builder.Property(x => x.ModellResultat).HasPrecision(18, 6); // regel 3.19: skala bestemmes av modellen
         builder.Property(x => x.ModellTerskel).HasPrecision(18, 6);
+        builder.Property(x => x.Forklaringsmetode).HasMaxLength(200);
 
         builder.Ignore(x => x.ErLaast);
 
@@ -54,6 +55,7 @@ public class VurderingFaktumConfiguration : IEntityTypeConfiguration<VurderingFa
     {
         builder.ToTable("VurderingFaktum");
         builder.HasKey(x => new { x.VurderingId, x.FaktumId });
+        builder.Property(x => x.Bidrag).HasPrecision(18, 6); // regel 3.20
 
         builder.HasOne(x => x.Vurdering)
             .WithMany(v => v.VurderingFaktum)

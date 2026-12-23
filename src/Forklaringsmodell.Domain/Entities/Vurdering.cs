@@ -26,6 +26,14 @@ public class Vurdering
     /// Type == StatistiskModell. Brukes til eskaleringsregelen i regel 3.19.
     /// </summary>
     public decimal? ModellTerskel { get; set; }
+
+    /// <summary>
+    /// Metoden som ga bidragene per faktum (VurderingFaktum.Bidrag), for eksempel
+    /// «SHAP (TreeExplainer)». Obligatorisk når minst ett faktum har bidrag, og bare
+    /// tillatt da. Vi lagrer resultatet av forklaringen for denne saken, ikke modellen
+    /// (regel 3.20).
+    /// </summary>
+    public string? Forklaringsmetode { get; set; }
     public Guid? HovedhensynTekstId { get; set; }       // obligatorisk når Type == Skjonn
     public Guid? ForkastedeUtfallTekstId { get; set; }  // kontrastiv forklaring for skjønn
 

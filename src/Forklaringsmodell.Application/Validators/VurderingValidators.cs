@@ -66,5 +66,28 @@ public class OpprettVurderingDtoValidator : AbstractValidator<OpprettVurderingDt
             .Null()
             .WithMessage("ModellTerskel kan bare være satt når Type == StatistiskModell.")
             .When(x => x.Type != VurderingsType.StatistiskModell);
+
+        // Regel 3.20: bidrag per faktum er valgfritt, men skal gjelde faktum vurderingen
+        // faktisk bygger på, og skal alltid si hvilken metode som ga det.
+        RuleFor(x => x.FaktumBidrag)
+            .Must(b => b.Select(x => x.FaktumId).Distinct().Count() == b.Count)
+            .WithMessage("FaktumBidrag kan ha høyst ett bidrag per faktum.");
+
+        RuleFor(x => x)
+            .Must(x => x.FaktumBidrag.All(b => x.FaktumIder.Contains(b.FaktumId)))
+            .OverridePropertyName(nameof(OpprettVurderingDto.FaktumBidrag))
+            .WithMessage("Hvert faktum i FaktumBidrag må også stå i FaktumIder.");
+
+        RuleFor(x => x.Forklaringsmetode)
+            .NotEmpty()
+            .WithMessage("Forklaringsmetode er obligatorisk når FaktumBidrag er fylt ut.")
+            .When(x => x.FaktumBidrag.Count > 0);
+
+        RuleFor(x => x.Forklaringsmetode)
+            .Empty()
+            .WithMessage("Forklaringsmetode kan bare være satt når FaktumBidrag er fylt ut.")
+            .When(x => x.FaktumBidrag.Count == 0);
+
+        RuleFor(x => x.Forklaringsmetode).MaximumLength(200);
     }
 }

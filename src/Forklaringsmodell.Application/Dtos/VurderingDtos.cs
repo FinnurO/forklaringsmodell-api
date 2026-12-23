@@ -18,6 +18,12 @@ public class VurderingDto
 
     /// <summary>Terskelen modellresultatet ble sammenlignet med (regel 3.19). Valgfri.</summary>
     public decimal? ModellTerskel { get; set; }
+
+    /// <summary>Metoden som ga bidragene i <c>FaktumBidrag</c>, for eksempel «SHAP» (regel 3.20).</summary>
+    public string? Forklaringsmetode { get; set; }
+
+    /// <summary>Bidrag per faktum (regel 3.20). Hvert FaktumId må også stå i FaktumIder.</summary>
+    public List<FaktumBidragDto> FaktumBidrag { get; set; } = new();
     public List<TekstVariantDto> Hovedhensyn { get; set; } = new();
     public List<TekstVariantDto> ForkastedeUtfall { get; set; } = new();
     public Guid? VilkarId { get; set; }
@@ -50,6 +56,12 @@ public class OpprettVurderingDto
 
     /// <summary>Terskelen modellresultatet ble sammenlignet med (regel 3.19). Valgfri.</summary>
     public decimal? ModellTerskel { get; set; }
+
+    /// <summary>Metoden som ga bidragene i <c>FaktumBidrag</c>, for eksempel «SHAP» (regel 3.20).</summary>
+    public string? Forklaringsmetode { get; set; }
+
+    /// <summary>Bidrag per faktum (regel 3.20). Hvert FaktumId må også stå i FaktumIder.</summary>
+    public List<FaktumBidragDto> FaktumBidrag { get; set; } = new();
     public List<TekstVariantDto> Hovedhensyn { get; set; } = new();
     public List<TekstVariantDto> ForkastedeUtfall { get; set; } = new();
     public Guid? VilkarId { get; set; }
@@ -57,4 +69,11 @@ public class OpprettVurderingDto
     public List<Guid> FaktumIder { get; set; } = new();
     public List<Guid> RettskildeIder { get; set; } = new();
     public List<Guid> RefererteVurderingIder { get; set; } = new();
+}
+
+/// <summary>Hvor mye ett faktum bidro til resultatet i en vurdering (regel 3.20). Fortegnet viser retningen.</summary>
+public class FaktumBidragDto
+{
+    public Guid FaktumId { get; set; }
+    public decimal Bidrag { get; set; }
 }

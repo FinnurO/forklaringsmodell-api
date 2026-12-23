@@ -118,6 +118,11 @@ public static class DtoMapper
         dto.Eskalert = v.Eskalert;
         dto.ModellResultat = v.ModellResultat;
         dto.ModellTerskel = v.ModellTerskel;
+        dto.Forklaringsmetode = v.Forklaringsmetode;
+        dto.FaktumBidrag = v.VurderingFaktum
+            .Where(vf => vf.Bidrag.HasValue)
+            .Select(vf => new FaktumBidragDto { FaktumId = vf.FaktumId, Bidrag = vf.Bidrag!.Value })
+            .ToList();
         dto.Hovedhensyn = FlerspraakligTekstMapper.TilDto(v.HovedhensynTekst);
         dto.ForkastedeUtfall = FlerspraakligTekstMapper.TilDto(v.ForkastedeUtfallTekst);
         dto.VilkarId = v.VilkarId;

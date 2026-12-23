@@ -171,6 +171,7 @@ public class VurderingService
             Eskalert = eskalert,
             ModellResultat = dto.ModellResultat,
             ModellTerskel = dto.ModellTerskel,
+            Forklaringsmetode = string.IsNullOrWhiteSpace(dto.Forklaringsmetode) ? null : dto.Forklaringsmetode.Trim(),
             HovedhensynTekstId = hovedhensynTekst?.FlerspraakligTekstId,
             HovedhensynTekst = hovedhensynTekst,
             ForkastedeUtfallTekstId = forkastedeUtfallTekst?.FlerspraakligTekstId,
@@ -179,9 +180,16 @@ public class VurderingService
             ForelderVurderingId = dto.ForelderVurderingId
         };
 
+        // Regel 3.20: validatoren har sikret at hvert bidrag gjelder et faktum i FaktumIder.
+        var bidragPerFaktum = dto.FaktumBidrag.ToDictionary(b => b.FaktumId, b => b.Bidrag);
         foreach (var faktum in faktumRader)
         {
-            vurdering.VurderingFaktum.Add(new VurderingFaktum { VurderingId = vurdering.VurderingId, FaktumId = faktum.FaktumId });
+            vurdering.VurderingFaktum.Add(new VurderingFaktum
+            {
+                VurderingId = vurdering.VurderingId,
+                FaktumId = faktum.FaktumId,
+                Bidrag = bidragPerFaktum.TryGetValue(faktum.FaktumId, out var bidrag) ? bidrag : null
+            });
         }
 
         foreach (var rettskilde in rettskilder)

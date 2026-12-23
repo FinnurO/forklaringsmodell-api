@@ -157,6 +157,13 @@ export function byggVisning(input, valg = {}) {
   const noder = (n) => {
     const v = vilkarId(n.vilkarId);
     const rg = n.regelId ? slaaOpp(regler, n.regelId, 'regel') : null;
+    // Regel 3.20: bidrag per faktum. Med bidrag sorteres faktum etter hvor mye de betydde.
+    const bidrag = Object.fromEntries(liste(n.faktumBidrag).map((b) => [b.faktumId, b.bidrag]));
+    const faktumListe = liste(n.faktumIder).map((id) => slaaOpp(faktumPerId, id, 'faktum')).filter(Boolean)
+      .map((f) => ({ ...faktumVisning(f), bidrag: bidrag[f.faktumId] == null ? null : bidrag[f.faktumId] }));
+    if (faktumListe.some((f) => f.bidrag != null)) {
+      faktumListe.sort((a, b) => Math.abs(b.bidrag ?? 0) - Math.abs(a.bidrag ?? 0));
+    }
     return {
       id: n.vurderingId,
       type: etikett('vurderingstype', n.type),
@@ -173,7 +180,8 @@ export function byggVisning(input, valg = {}) {
       forkastedeUtfall: velgTekst(n.forkastedeUtfall, sprak),
       vilkar: v,
       regel: rg ? { teknologi: rg.teknologi, type: etikett('vurderingstype', rg.type), referanse: rg.regeldefinisjonReferanse || null } : null,
-      faktum: liste(n.faktumIder).map((id) => slaaOpp(faktumPerId, id, 'faktum')).filter(Boolean).map(faktumVisning),
+      faktum: faktumListe,
+      forklaringsmetode: n.forklaringsmetode || null,
       hjemler: liste(n.rettskildeIder).map(hjemmel).filter(Boolean),
       siterer: liste(n.refererteVurderingIder).map((id) => {
         const r = slaaOpp(vurderingPerId, id, 'vurdering');
@@ -358,6 +366,9 @@ function modellTekst(n) {
   return `modellresultat ${n.modellResultat}${n.modellTerskel != null ? ` (terskel ${n.modellTerskel})` : ''}`;
 }
 
+/** Bidrag med fortegn, for eksempel «+0.31» eller «-0.04». Regel 3.20. */
+const bidragTekst = (b) => `${b > 0 ? '+' : ''}${b}`;
+
 function statuslinje(n) {
   const d = [n.type];
   if (n.eskalert) d.push('eskalert');
@@ -412,7 +423,8 @@ export function tilMarkdown(vm, valg = {}) {
     if (n.forkastedeUtfall) o.push(`${inn}  Forkastede utfall: ${tekstMedSprak(n.forkastedeUtfall, alle)}`);
     if (n.vilkar && dyp === 0) o.push(`${inn}  Vilkår: ${n.vilkar.navn}${n.vilkar.kode ? ` (${n.vilkar.kode})` : ''}`);
     if (n.regel && !sammeRegel(n, forelder)) o.push(`${inn}  Regel: ${n.regel.teknologi} (${n.regel.type})`);
-    n.faktum.forEach((f) => o.push(`${inn}  Faktum: ${f.verdi}${f.kilde ? ` (${f.kilde.navn})` : ''}${f.annenSak ? ' [annen sak]' : ''}`));
+    n.faktum.forEach((f) => o.push(`${inn}  Faktum: ${f.verdi}${f.kilde ? ` (${f.kilde.navn})` : ''}${f.annenSak ? ' [annen sak]' : ''}${f.bidrag != null ? ` — bidrag ${bidragTekst(f.bidrag)}` : ''}`));
+    if (n.forklaringsmetode) o.push(`${inn}  Bidrag beregnet med: ${n.forklaringsmetode}`);
     n.hjemler.forEach((h) => o.push(`${inn}  Hjemmel: ${h.henvisning}`));
     n.siterer.forEach((s) => o.push(`${inn}  Bygger på: ${s.utfall}${s.beregningsspor ? ` — ${s.beregningsspor}` : ''}${s.annenSak ? ' [annen sak]' : ''}`));
     n.barn.forEach((b) => skriv(b, dyp + 1, n));
@@ -510,7 +522,8 @@ export function tilHtml(vm, valg = {}) {
     const refs = [];
     if (n.vilkar && rot) refs.push(`<div><b>vilkår</b>${esc(n.vilkar.navn)}${n.vilkar.kode ? ` <code>${esc(n.vilkar.kode)}</code>` : ''}</div>`);
     if (n.regel && !sammeRegel(n, forelder)) refs.push(`<div><b>regel</b>${esc(n.regel.teknologi)} (${esc(n.regel.type)})</div>`);
-    n.faktum.forEach((f) => refs.push(`<div><b>faktum</b>${esc(f.verdi)}${f.kilde ? ` <em>(${esc(f.kilde.navn)})</em>` : ''}${f.annenSak ? ' <em>[annen sak]</em>' : ''}</div>`));
+    n.faktum.forEach((f) => refs.push(`<div><b>faktum</b>${esc(f.verdi)}${f.kilde ? ` <em>(${esc(f.kilde.navn)})</em>` : ''}${f.annenSak ? ' <em>[annen sak]</em>' : ''}${f.bidrag != null ? ` <span class="fv-bidrag">bidrag ${esc(bidragTekst(f.bidrag))}</span>` : ''}</div>`));
+    if (n.forklaringsmetode) refs.push(`<div><b>bidrag fra</b>${esc(n.forklaringsmetode)}</div>`);
     n.hjemler.forEach((x) => refs.push(`<div><b>hjemmel</b>${esc(x.henvisning)}</div>`));
     n.siterer.forEach((s) => refs.push(`<div><b>bygger på</b>${esc(s.utfall)}${s.beregningsspor ? ` — ${esc(s.beregningsspor)}` : ''}${s.annenSak ? ' <em>[annen sak]</em>' : ''}</div>`));
     let x = `<div class="fv-kort${rot ? ' fv-rot' : ''}"><div class="fv-hode">${pille(n.utfallTekst, PILL[n.utfall] || 'varsel')}${pille(n.type)}${n.eskalert ? pille('eskalert', 'varsel') : ''}${pille(n.laast ? 'låst' : 'levende', n.laast ? 'info' : '')}${n.konfidens != null ? pille(`konfidens ${n.konfidens}`) : ''}${n.modellResultat != null ? pille(modellTekst(n), 'info') : ''}</div>`;
@@ -574,6 +587,7 @@ export const visningCss = `
 .fv-barn{margin-left:1rem;padding-left:1rem;border-left:2px solid var(--fv-linje)}
 .fv-pille{display:inline-block;font-size:.75rem;font-weight:600;line-height:1;padding:.3em .6em;border-radius:999px;border:1px solid var(--fv-linje);background:var(--fv-tonet)}
 .fv-ok{background:var(--fv-okflate);color:var(--fv-ok)}.fv-bad{background:var(--fv-feilflate);color:var(--fv-feil)}.fv-varsel{background:var(--fv-varselflate);color:var(--fv-varsel)}.fv-info{background:var(--fv-aksentflate);color:var(--fv-aksent)}
+.fv-bidrag{font-variant-numeric:tabular-nums;font-weight:600;color:var(--fv-tekst);white-space:nowrap}
 .fv-kolonner{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 .fv ul{padding-left:1.1rem;margin:.25rem 0}.fv li{margin:.15rem 0}.fv code{font-size:.85em}
 @media (max-width:560px){.fv-barn{margin-left:.4rem;padding-left:.6rem}}

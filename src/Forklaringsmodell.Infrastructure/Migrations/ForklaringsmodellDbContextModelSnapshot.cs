@@ -563,6 +563,10 @@ namespace Forklaringsmodell.Infrastructure.Migrations
                     b.Property<Guid?>("ForkastedeUtfallTekstId")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Forklaringsmetode")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid?>("HovedhensynTekstId")
                         .HasColumnType("TEXT");
 
@@ -620,6 +624,10 @@ namespace Forklaringsmodell.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<Guid>("FaktumId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("Bidrag")
+                        .HasPrecision(18, 6)
                         .HasColumnType("TEXT");
 
                     b.HasKey("VurderingId", "FaktumId");

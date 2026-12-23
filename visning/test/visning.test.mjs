@@ -170,3 +170,30 @@ test('statistisk modell: eget resultat og terskel, ikke konfidens (regel 3.19)',
   assert.match(tilMarkdown(vm), /Statistisk modell · .*modellresultat 0\.83 \(terskel 0\.7\)/);
   assert.match(tilHtml(vm), /modellresultat 0\.83 \(terskel 0\.7\)/);
 });
+
+test('bidrag per faktum: vises med metode og sorteres etter betydning (regel 3.20)', () => {
+  const x = kopi(sakA());
+  const rot = x.response.vurderingstre[0];
+  const barn = rot.delvurderinger.find((b) => b.faktumIder.length >= 1);
+  const id = barn.faktumIder[0];
+  barn.forklaringsmetode = 'SHAP (TreeExplainer)';
+  barn.faktumBidrag = [{ faktumId: id, bidrag: -0.04 }];
+  const vm = byggVisning(x);
+  const n = vm.vurderinger[0].barn.find((b) => b.forklaringsmetode);
+  assert.equal(n.faktum.find((f) => f.id === id).bidrag, -0.04);
+  const md = tilMarkdown(vm);
+  assert.match(md, /bidrag -0\.04/);
+  assert.match(md, /Bidrag beregnet med: SHAP \(TreeExplainer\)/);
+  assert.match(tilHtml(vm), /class="fv-bidrag">bidrag -0\.04</);
+});
+
+test('bidrag: faktum med størst absolutt bidrag kommer først', () => {
+  const x = kopi(sakA());
+  const rot = x.response.vurderingstre[0];
+  const ider = x.response.faktum.map((f) => f.faktumId);
+  rot.faktumIder = ider;
+  rot.forklaringsmetode = 'SHAP';
+  rot.faktumBidrag = [{ faktumId: ider[0], bidrag: 0.05 }, { faktumId: ider[1], bidrag: -0.4 }];
+  const n = byggVisning(x).vurderinger[0];
+  assert.deepEqual(n.faktum.map((f) => f.bidrag), [-0.4, 0.05, null]);
+});
