@@ -268,7 +268,7 @@
               <dt>Type</dt><dd>VurderingsType, regelens konfigurerte type</dd>
               <dt>RettskildeIder</dt><dd>mange-til-mange</dd>
               <dt>CpsvRegelReferanse</dt><dd>valgfri IRI</dd>
-              <dt>RegeldefinisjonReferanse</dt><dd>valgfri URI til selve regelartefaktet</dd>
+              <dt>RegeldefinisjonReferanse</dt><dd>valgfri URI til selve regelartefaktet, for eksempel et regelsett i CPRMV</dd>
             </dl>
           </div>
 
@@ -588,6 +588,7 @@
         <div class="callout" style="margin-top:var(--ds-size-5);">
           <h3>Regeldefinisjonen lagres ikke her</h3>
           <p>Selve regelartefaktet, for eksempel DMN-XML, skal ikke kopieres inn i modellen. <code>RegeldefinisjonReferanse</code> peker bare til hvor det faktisk ligger (regelrepo, versjonskontroll). Siden hver nye regelversjon er en ny <code>Regel</code>-rad (regel 3.4), gir det full sporbarhet til nøyaktig hvilken regelversjon som ble kjørt, uten at regelmotorens eget lagringsansvar dupliseres (regel 3.16).</p>
+          <p>Pekeren kan også være identifikatoren til et regelsett beskrevet med <a class="ds-link" href="../artikler/regelforvaltning-og-cprmv/">CPRMV</a>, et nederlandsk vokabular for regelforvaltning. Da finner leseren derfra hvilken versjon som gjaldt, hvilken metode regelen er laget med, og hvilken lovtekst den bygger på. Modellen lagrer ikke noe av dette, og feltet tolkes ikke.</p>
           <p><code>Kode</code> og <code>Kodeverk</code> er valgfrie, men bør fylles ut når vilkåret stammer fra et kildesystem med eget kodeverk, slik at katalogen kan matches maskinelt mot kildesystemet (regel 3.15).</p>
         </div>
       </section>
